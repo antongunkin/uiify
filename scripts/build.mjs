@@ -2,8 +2,9 @@
 import { mkdir, writeFile, copyFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import { bundle, browserslistToTargets } from "lightningcss";
+import { browserslistToTargets } from "lightningcss";
 import browserslist from "browserslist";
+import { bundleCss } from "./bundle-css.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const targets = browserslistToTargets(browserslist(undefined, { path: root }));
@@ -20,13 +21,7 @@ const entries = [
 await mkdir(resolve(root, "dist/styles"), { recursive: true });
 
 for (const { entry, out } of entries) {
-  const { code } = bundle({
-    filename: resolve(root, entry),
-    targets,
-    minify: true,
-    drafts: { customMedia: true },
-  });
-  await writeFile(resolve(root, out), code);
+  await writeFile(resolve(root, out), bundleCss(resolve(root, entry), targets));
 }
 
 // Tailwind's @theme syntax is consumer input and must remain raw.
