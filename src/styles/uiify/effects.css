@@ -297,8 +297,6 @@
   /* Focus belongs to the native child; the wrapper supplies its visible group ring. */
   .uiify-input-group:focus-within {
     border-color: var(--primary);
-    outline: 2px solid var(--ring);
-    outline-offset: var(--ring-offset);
   }
 
   /* Addon action sizing and passive affix order are relationships between caller-owned nodes. */
@@ -336,12 +334,6 @@
     > :is(input, textarea, select):is([data-invalid], [aria-invalid="true"], :user-invalid)
   ) {
     border-color: var(--destructive);
-  }
-
-  .uiify-input-group:has(
-      > :is(input, textarea, select):is([data-invalid], [aria-invalid="true"], :user-invalid)
-    ):focus-within {
-    outline-color: var(--destructive);
   }
 
   /* The surface has a fixed cap and viewport gutters that must shrink together. */
@@ -514,32 +506,16 @@
     --uiify-button-wash: light-dark(rgb(255 255 255 / 20%), rgb(255 255 255 / 5%));
   }
 
-  /* Outline: no wash; its rim is a full border-width ring laid over the border. Dark mode lights
-     the top edge; light mode shades the bottom one, as a raised edge does under light from above. */
-  .uiify-button[data-variant="outline"] {
-    --uiify-button-rim: light-dark(
-      transparent,
-      color-mix(in oklch, var(--foreground) 25%, transparent)
-    );
-    --uiify-button-rim-end: light-dark(
-      color-mix(in oklch, var(--foreground) 25%, transparent),
-      transparent
-    );
-  }
-
-  .uiify-button[data-variant="outline"]::after {
-    inset: calc(-1 * var(--border-width));
-    padding: var(--border-width);
-  }
-
-  /* Tinted and transparent variants have no light layers: a white wash would glow on a tint. */
-  .uiify-button[data-variant="outline"]::before,
+  /* Outline, tinted and transparent variants have no light layers: a wash or rim gradient would
+     glow on a tint, and outline keeps only its plain border. */
   .uiify-button:is(
+      [data-variant="outline"],
       [data-variant="ghost"],
       [data-variant="link"],
       [data-variant="destructive"]
     )::before,
   .uiify-button:is(
+      [data-variant="outline"],
       [data-variant="ghost"],
       [data-variant="link"],
       [data-variant="destructive"]
@@ -683,15 +659,15 @@
   }
 
   .uiify-dialog[data-size="full"] {
-    padding-block: max(calc(var(--spacing) * 6), env(safe-area-inset-top))
-      max(calc(var(--spacing) * 6), env(safe-area-inset-bottom));
-    padding-inline: max(calc(var(--spacing) * 6), env(safe-area-inset-left))
-      max(calc(var(--spacing) * 6), env(safe-area-inset-right));
+    padding-block: max(calc(var(--spacing) * 8), env(safe-area-inset-top))
+      max(calc(var(--spacing) * 8), env(safe-area-inset-bottom));
+    padding-inline: max(calc(var(--spacing) * 8), env(safe-area-inset-left))
+      max(calc(var(--spacing) * 8), env(safe-area-inset-right));
   }
 
   /* Native backdrop colour has no semantic black token; do not introduce palette utilities. */
   .uiify-dialog::backdrop {
-    background-color: rgb(0 0 0 / 45%);
+    background-color: rgb(0 0 0 / 30%);
   }
 
   /* Presence combines discrete display/overlay and transforms, including @starting-style. */
@@ -751,7 +727,7 @@
     .uiify-dialog:not([data-size="full"]) {
       min-block-size: 50dvh;
       max-block-size: 80dvh;
-      padding-block-end: calc(calc(var(--spacing) * 6) + env(safe-area-inset-bottom));
+      padding-block-end: calc(calc(var(--spacing) * 8) + env(safe-area-inset-bottom));
     }
   }
 
@@ -1135,24 +1111,17 @@
     appearance: base-select;
   }
 
-  /* The browser picker icon is a pseudo-element and needs the custom chevron geometry. */
+  /* The browser picker icon is a pseudo-element: a thin chevron clipped from a fill, the
+     same in both open and closed states and both writing directions. */
   .uiify-native-select::picker-icon {
     content: "";
-    display: inline-block;
-    inline-size: 0.3rem;
-    block-size: 0.3rem;
+    display: block;
+    inline-size: 1rem;
+    block-size: 1rem;
     padding: 0;
-    margin-block-end: 0.1rem;
     margin-inline-start: auto;
-    border-inline-end: 2px solid var(--muted-foreground);
-    border-block-end: 2px solid var(--muted-foreground);
-    rotate: 45deg;
-    transition: rotate var(--duration-fast) var(--ease-out);
-  }
-
-  .uiify-native-select:open::picker-icon {
-    margin-block-end: -0.2rem;
-    rotate: 225deg;
+    background-color: var(--muted-foreground);
+    clip-path: polygon(25.9% 33.5%, 50% 57.6%, 74.1% 33.5%, 82.1% 41.5%, 50% 73.6%, 17.9% 41.5%);
   }
 
   /* The picker is a browser-created top-layer box with anchor-relative placement. It is at
@@ -1184,42 +1153,42 @@
     --uiify-native-select-text: 1em;
   }
 
+  /* Item corners are concentric with the picker: its radius minus the padding and border
+     between the two. The highlighted option is already shown by its accent background, so the
+     browser's own focus ring is removed rather than doubled. */
   .uiify-native-select .uiify-native-select-item {
     font-size: var(--uiify-native-select-text);
+    border-radius: calc(var(--radius-2xl) - var(--spacing) - var(--border-width));
+    outline: none;
   }
 
-  /* Grouped options compensate for optgroup's inline label inset. */
+  /* A group that follows other options or groups needs air above its label. */
+  .uiify-native-select * + .uiify-native-select-group {
+    margin-block-start: calc(var(--spacing) * 2);
+  }
+
+  /* The group label sits on the browser's own inline inset plus the group padding; the
+     padding (px-1.5 in the recipe) is chosen so the label text lines up with the option
+     text. Grouped options cancel that padding to keep their full-width hit area. */
   .uiify-native-select .uiify-native-select-group > .uiify-native-select-item {
-    margin-inline: calc(-1 * calc(var(--spacing) * 3));
-    inline-size: calc(100% + 2 * calc(var(--spacing) * 3));
+    margin-inline: calc(-1 * calc(var(--spacing) * 1.5));
+    inline-size: calc(100% + 2 * calc(var(--spacing) * 1.5));
   }
 
-  /* The browser-generated selection mark needs a clipped, centered check shape. */
+  /* The browser-generated selection mark is a bare tick after the label, in the accent
+     color: a clipped polygon, not a boxed checkbox and not an SVG. The thin two-stroke shape
+     (about 2px at this size) is direction-independent, so RTL keeps a correct tick. */
   .uiify-native-select .uiify-native-select-item::checkmark {
-    order: -1;
+    order: 1;
     box-sizing: border-box;
     inline-size: 1.25rem;
     block-size: 1.25rem;
     flex: 0 0 1.25rem;
+    margin-inline-start: auto;
     display: block;
-    border-radius: var(--radius-sm);
     background: var(--primary);
     content: "";
-    clip-path: polygon(
-      evenodd,
-      0 0,
-      100% 0,
-      100% 100%,
-      0 100%,
-      0 0,
-      32.72% 47.12%,
-      26% 57.2%,
-      44.24% 74%,
-      74% 36.56%,
-      66.32% 28.88%,
-      44.24% 58.64%,
-      32.72% 47.12%
-    );
+    clip-path: polygon(21.4% 48.6%, 39.8% 67%, 78.4% 23.9%, 86.6% 31.2%, 40.2% 82.9%, 13.6% 56.4%);
   }
 
   /* Picker presence transitions use discrete top-layer display and @starting-style. */
@@ -1242,7 +1211,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .uiify-native-select::picker-icon,
     .uiify-native-select::picker(select) {
       transition: none;
     }
@@ -1690,15 +1658,13 @@
   .uiify-color-picker-surface:has(> .uiify-color-picker-native-input:focus-visible)
     > .uiify-color-picker-control {
     border-color: var(--primary);
-    outline: 2px solid var(--ring);
-    outline-offset: var(--ring-offset);
   }
 
   .uiify-color-picker-surface:has(
       > .uiify-color-picker-native-input[aria-invalid="true"]:focus-visible
     )
     > .uiify-color-picker-control {
-    outline-color: var(--destructive);
+    border-color: var(--destructive);
   }
 
   .uiify-color-picker-surface:has(> .uiify-color-picker-native-input:disabled)
@@ -2158,8 +2124,6 @@
 
   .uiify-combobox-control:focus-within {
     border-color: var(--primary);
-    outline: 2px solid var(--ring);
-    outline-offset: var(--ring-offset);
   }
 
   .uiify-combobox-control:has(.uiify-combobox-input:disabled) {
@@ -2178,8 +2142,7 @@
   }
 
   .uiify-combobox-input:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: var(--ring-offset);
+    outline: none;
   }
 
   .uiify-combobox-control .uiify-combobox-input {

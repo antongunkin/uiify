@@ -73,7 +73,8 @@ export function Dialog({
           )}
           <DialogClose
             aria-label={effectiveCloseLabel}
-            data-size="icon"
+            data-variant="secondary"
+            data-size="icon-sm"
             target={id}
             {...slotProps?.close}
           />

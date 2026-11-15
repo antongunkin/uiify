@@ -31,9 +31,6 @@ describe("focus indicator", () => {
 
   it.each([
     ".uiify-button:focus-visible",
-    ".uiify-input:focus-visible",
-    ".uiify-textarea:focus-visible",
-    ".uiify-native-select:focus-visible",
     ".uiify-accordion-trigger:focus-visible",
     ".uiify-collapsible-trigger:focus-visible",
   ])("%s draws a 2px outline in the ring colour", (selector) => {
@@ -43,6 +40,21 @@ describe("focus indicator", () => {
       .join(";");
     expect(body).toContain("outline-width:2px");
     expect(body).toContain("outline-color:var(--color-ring)");
+  });
+
+  // Bordered fields show focus as a single primary-colour border, with no second outline ring.
+  it.each([
+    ".uiify-input:focus-visible",
+    ".uiify-textarea:focus-visible",
+    ".uiify-native-select:focus-visible",
+  ])("%s recolours the border to primary without an outline", (selector) => {
+    const body = focusRules(compiled)
+      .filter((rule) => rule.selector === selector)
+      .map((rule) => rule.body)
+      .join(";");
+    expect(body).toContain("border-color:var(--color-primary)");
+    expect(body).toContain("outline-style:none");
+    expect(body).not.toContain("outline-width");
   });
 });
 

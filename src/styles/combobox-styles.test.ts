@@ -14,13 +14,11 @@ describe("Combobox recipe", () => {
     expect(combobox.parts).toContain("item");
   });
 
-  it("uses the shared solid focus outline on standalone and grouped inputs", () => {
+  it("shows focus on the control as a primary border, with no outline ring", () => {
     expect(css).toMatch(
-      /\.uiify-combobox-input:focus-visible \{[^}]*outline: 2px solid var\(--ring\);\s*outline-offset: var\(--ring-offset\);/,
+      /\.uiify-combobox-control:focus-within \{[^}]*border-color: var\(--primary\);/,
     );
-    expect(css).toMatch(
-      /\.uiify-combobox-control:focus-within \{[^}]*outline: 2px solid var\(--ring\);\s*outline-offset: var\(--ring-offset\);/,
-    );
+    expect(css).toMatch(/\.uiify-combobox-input:focus-visible \{[^}]*outline: none;/);
   });
 
   it("keeps the control corners at the control radius, at most a pill, when tags wrap onto more rows", () => {
