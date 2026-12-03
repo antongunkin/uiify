@@ -54,6 +54,10 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
         { $ref: "#/$defs/CardHeader" },
         { $ref: "#/$defs/CardTitle" },
         { $ref: "#/$defs/Checkbox" },
+        { $ref: "#/$defs/Chip" },
+        { $ref: "#/$defs/ChipRemove" },
+        { $ref: "#/$defs/ChipCheckbox" },
+        { $ref: "#/$defs/ChipGroup" },
         { $ref: "#/$defs/ColorPicker" },
         { $ref: "#/$defs/DatePicker" },
         { $ref: "#/$defs/DescriptionDetails" },
@@ -111,6 +115,12 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
         { $ref: "#/$defs/NativeSelectOption" },
         { $ref: "#/$defs/NativeSelect" },
         { $ref: "#/$defs/NativeSelectSeparator" },
+        { $ref: "#/$defs/NavigationMenu" },
+        { $ref: "#/$defs/NavigationMenuContent" },
+        { $ref: "#/$defs/NavigationMenuItem" },
+        { $ref: "#/$defs/NavigationMenuLink" },
+        { $ref: "#/$defs/NavigationMenuList" },
+        { $ref: "#/$defs/NavigationMenuTrigger" },
         { $ref: "#/$defs/NumberField.Root" },
         { $ref: "#/$defs/NumberField.Group" },
         { $ref: "#/$defs/NumberField.Input" },
@@ -128,7 +138,11 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
         { $ref: "#/$defs/RadioGroup" },
         { $ref: "#/$defs/RadioGroupItem" },
         { $ref: "#/$defs/Rating" },
+        { $ref: "#/$defs/Scroller" },
         { $ref: "#/$defs/Skeleton" },
+        { $ref: "#/$defs/SkipLink" },
+        { $ref: "#/$defs/SkipLinkGroup" },
+        { $ref: "#/$defs/SkipLinkTarget" },
         { $ref: "#/$defs/Slider" },
         { $ref: "#/$defs/Spinner" },
         { $ref: "#/$defs/Switch" },
@@ -375,7 +389,7 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
     },
     Badge: {
       description:
-        "Mark a short status or category beside related content.\nUse when: A short status or category qualifies nearby content and helps people scan it.\nAvoid when: The task does not need this pattern; do not add it for catalog coverage.\nAvoid when: The text is a control, a long explanation, or repeats an adjacent heading without adding meaning.",
+        "Mark a short status or category beside related content.\nUse when: A short status or category qualifies nearby content and helps people scan it.\nAvoid when: The task does not need this pattern; do not add it for catalog coverage.\nAvoid when: The text is a control (use Chip for a removable, link or toggle label), a long explanation, or repeats an adjacent heading without adding meaning.",
       type: "object",
       properties: {
         type: { const: "Badge" },
@@ -597,6 +611,56 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
         "Select one or more independent options.\nUse when: Select one or more independent options.\nAvoid when: The task does not need this pattern; do not add it only for catalog coverage.",
       type: "object",
       properties: { type: { const: "Checkbox" }, props: { $ref: "#/$defs/Checkbox.props" } },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    Chip: {
+      description:
+        "Show a compact value the user can follow, remove or toggle.\nUse when: Active filters or picked items that the user removes one by one.\nUse when: Compact links to topics or collections, or a short multi-select set submitted with a form.\nAvoid when: The label is static (use Badge), triggers an action (use Button) or edits a list of typed values (use TagsInput).\nAvoid when: Exactly one option of a set is chosen in a form (use RadioGroup or ToggleGroup).",
+      type: "object",
+      properties: {
+        type: { const: "Chip" },
+        props: { $ref: "#/$defs/Chip.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    ChipRemove: {
+      type: "object",
+      properties: {
+        type: { const: "ChipRemove" },
+        props: { $ref: "#/$defs/ChipRemove.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    ChipCheckbox: {
+      type: "object",
+      properties: {
+        type: { const: "ChipCheckbox" },
+        props: { $ref: "#/$defs/ChipCheckbox.props" },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    ChipGroup: {
+      type: "object",
+      properties: {
+        type: { const: "ChipGroup" },
+        props: { $ref: "#/$defs/Accordion.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
       required: ["type", "props"],
       additionalProperties: false,
     },
@@ -1336,6 +1400,86 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
       required: ["type", "props"],
       additionalProperties: false,
     },
+    NavigationMenu: {
+      description:
+        "Group a site's top-level destinations under header buttons that open panels of links.\nUse when: A wide-screen site header needs grouped destinations (dropdown or full-width panels of links).\nAvoid when: The panel would hold actions or commands (use DropdownMenu), or every destination fits as a plain link.",
+      type: "object",
+      properties: {
+        type: { const: "NavigationMenu" },
+        props: { $ref: "#/$defs/Accordion.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    NavigationMenuContent: {
+      type: "object",
+      properties: {
+        type: { const: "NavigationMenuContent" },
+        props: { $ref: "#/$defs/NavigationMenuContent.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    NavigationMenuItem: {
+      type: "object",
+      properties: {
+        type: { const: "NavigationMenuItem" },
+        props: { $ref: "#/$defs/BreadcrumbItem.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    NavigationMenuLink: {
+      type: "object",
+      properties: {
+        type: { const: "NavigationMenuLink" },
+        props: { $ref: "#/$defs/NavigationMenuLink.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    NavigationMenuList: {
+      type: "object",
+      properties: {
+        type: { const: "NavigationMenuList" },
+        props: { $ref: "#/$defs/Accordion.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    NavigationMenuTrigger: {
+      type: "object",
+      properties: {
+        type: { const: "NavigationMenuTrigger" },
+        props: { $ref: "#/$defs/AlertDialogAction.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
     "NumberField.Root": {
       description:
         "Enter a numeric quantity with optional bounds and step controls.\nUse when: Enter a numeric quantity with optional bounds and step controls.\nAvoid when: The task does not need this pattern; do not add it only for catalog coverage.",
@@ -1560,6 +1704,21 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
       required: ["type", "props"],
       additionalProperties: false,
     },
+    Scroller: {
+      description:
+        "Scroll a row of content sideways with edge cues, bleed and optional snap, before hydration.\nUse when: Section links, filter chips, a wide table or a timeline must scroll sideways instead of wrapping\nAvoid when: Content is a short slide sequence with dots or autoplay (use Carousel), or a long list that needs windowing (use VirtualScroll)",
+      type: "object",
+      properties: {
+        type: { const: "Scroller" },
+        props: { $ref: "#/$defs/Scroller.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
     Skeleton: {
       description:
         "A known content layout is temporarily loading and a close shape preview can reduce the perception of a blank page\nUse when: A known content layout is temporarily loading and a close shape preview can reduce the perception of a blank page.\nAvoid when: The task does not need skeleton; do not add it for catalog coverage.",
@@ -1567,6 +1726,47 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
       properties: {
         type: { const: "Skeleton" },
         props: { $ref: "#/$defs/Skeleton.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    SkipLink: {
+      description:
+        "Let keyboard users jump past repeated page chrome to the main content, search or navigation.\nUse when: A page repeats a header, navigation or other blocks before its main content (WCAG 2.4.1).\nAvoid when: The link would point to a target that is not on the page, or to the very next focusable element.",
+      type: "object",
+      properties: {
+        type: { const: "SkipLink" },
+        props: { $ref: "#/$defs/SkipLink.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    SkipLinkGroup: {
+      type: "object",
+      properties: {
+        type: { const: "SkipLinkGroup" },
+        props: { $ref: "#/$defs/Accordion.props" },
+        children: {
+          type: "array",
+          items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
+        },
+      },
+      required: ["type", "props"],
+      additionalProperties: false,
+    },
+    SkipLinkTarget: {
+      type: "object",
+      properties: {
+        type: { const: "SkipLinkTarget" },
+        props: { $ref: "#/$defs/Accordion.props" },
         children: {
           type: "array",
           items: { anyOf: [{ $ref: "#/$defs/node" }, { type: "string" }] },
@@ -2574,6 +2774,74 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
       required: ["id"],
       additionalProperties: false,
     },
+    "Chip.props": {
+      type: "object",
+      properties: {
+        size: { enum: ["sm", "lg", "md"] },
+        variant: { enum: ["default", "outline"] },
+        id: { $ref: "#/$defs/attribute.id" },
+        title: { $ref: "#/$defs/attribute.title" },
+        "aria-label": { $ref: "#/$defs/attribute.aria-label" },
+        "aria-labelledby": { $ref: "#/$defs/attribute.aria-labelledby" },
+        "aria-describedby": { $ref: "#/$defs/attribute.aria-describedby" },
+        hidden: { $ref: "#/$defs/attribute.hidden" },
+        dir: { $ref: "#/$defs/attribute.dir" },
+      },
+      additionalProperties: false,
+    },
+    "ChipRemove.props": {
+      type: "object",
+      properties: {
+        label: { $ref: "#/$defs/attribute.layout.Box.aria-label" },
+        id: { $ref: "#/$defs/attribute.id" },
+        title: { $ref: "#/$defs/attribute.title" },
+        "aria-label": { $ref: "#/$defs/attribute.aria-label" },
+        "aria-labelledby": { $ref: "#/$defs/attribute.aria-labelledby" },
+        "aria-describedby": { $ref: "#/$defs/attribute.aria-describedby" },
+        name: { $ref: "#/$defs/attribute.name" },
+        value: { $ref: "#/$defs/attribute.value" },
+        hidden: { $ref: "#/$defs/attribute.hidden" },
+        disabled: { $ref: "#/$defs/attribute.disabled" },
+        dir: { $ref: "#/$defs/attribute.dir" },
+        formAction: { $ref: "#/$defs/attribute.formAction" },
+      },
+      required: ["label"],
+      additionalProperties: false,
+    },
+    "ChipCheckbox.props": {
+      type: "object",
+      properties: {
+        id: { $ref: "#/$defs/attribute.id" },
+        label: { $ref: "#/$defs/attribute.layout.Box.aria-label" },
+        size: { enum: ["sm", "lg", "md"] },
+        variant: { enum: ["default", "outline"] },
+        disabled: { $ref: "#/$defs/attribute.disabled" },
+        defaultChecked: { type: "boolean" },
+        "aria-label": { $ref: "#/$defs/attribute.aria-label" },
+        name: { $ref: "#/$defs/attribute.name" },
+        value: { $ref: "#/$defs/attribute.value" },
+        title: { $ref: "#/$defs/attribute.title" },
+        "aria-labelledby": { $ref: "#/$defs/attribute.aria-labelledby" },
+        "aria-describedby": { $ref: "#/$defs/attribute.aria-describedby" },
+        placeholder: { $ref: "#/$defs/attribute.placeholder" },
+        autoComplete: { $ref: "#/$defs/attribute.autoComplete" },
+        pattern: { $ref: "#/$defs/attribute.pattern" },
+        accept: { $ref: "#/$defs/attribute.accept" },
+        hidden: { $ref: "#/$defs/attribute.hidden" },
+        required: { $ref: "#/$defs/attribute.required" },
+        readOnly: { $ref: "#/$defs/attribute.readOnly" },
+        multiple: { $ref: "#/$defs/attribute.multiple" },
+        minLength: { $ref: "#/$defs/attribute.minLength" },
+        maxLength: { $ref: "#/$defs/attribute.maxLength" },
+        min: { $ref: "#/$defs/attribute.min" },
+        max: { $ref: "#/$defs/attribute.max" },
+        step: { $ref: "#/$defs/attribute.step" },
+        dir: { $ref: "#/$defs/attribute.dir" },
+        src: { $ref: "#/$defs/attribute.src" },
+      },
+      required: ["id", "label"],
+      additionalProperties: false,
+    },
     "ColorPicker.props": {
       type: "object",
       properties: {
@@ -2999,6 +3267,39 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
       },
       additionalProperties: false,
     },
+    "NavigationMenuContent.props": {
+      type: "object",
+      properties: {
+        align: { enum: ["center", "start", "end"] },
+        backdrop: { type: "boolean" },
+        fullWidth: { type: "boolean" },
+        id: { $ref: "#/$defs/attribute.id" },
+        title: { $ref: "#/$defs/attribute.title" },
+        "aria-label": { $ref: "#/$defs/attribute.aria-label" },
+        "aria-labelledby": { $ref: "#/$defs/attribute.aria-labelledby" },
+        "aria-describedby": { $ref: "#/$defs/attribute.aria-describedby" },
+        hidden: { $ref: "#/$defs/attribute.hidden" },
+        dir: { $ref: "#/$defs/attribute.dir" },
+      },
+      required: ["id"],
+      additionalProperties: false,
+    },
+    "NavigationMenuLink.props": {
+      type: "object",
+      properties: {
+        active: { type: "boolean" },
+        id: { $ref: "#/$defs/attribute.id" },
+        title: { $ref: "#/$defs/attribute.title" },
+        "aria-label": { $ref: "#/$defs/attribute.aria-label" },
+        "aria-labelledby": { $ref: "#/$defs/attribute.aria-labelledby" },
+        "aria-describedby": { $ref: "#/$defs/attribute.aria-describedby" },
+        hidden: { $ref: "#/$defs/attribute.hidden" },
+        dir: { $ref: "#/$defs/attribute.dir" },
+        target: { $ref: "#/$defs/attribute.target" },
+        href: { $ref: "#/$defs/attribute.href" },
+      },
+      additionalProperties: false,
+    },
     "NumberField.Root.props": {
       type: "object",
       properties: {
@@ -3190,6 +3491,20 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
       required: ["id"],
       additionalProperties: false,
     },
+    "Scroller.props": {
+      type: "object",
+      properties: {
+        "aria-label": { $ref: "#/$defs/attribute.aria-label" },
+        "aria-labelledby": { $ref: "#/$defs/attribute.aria-labelledby" },
+        snap: { enum: ["proximity", "mandatory"] },
+        id: { $ref: "#/$defs/attribute.id" },
+        title: { $ref: "#/$defs/attribute.title" },
+        "aria-describedby": { $ref: "#/$defs/attribute.aria-describedby" },
+        hidden: { $ref: "#/$defs/attribute.hidden" },
+        dir: { $ref: "#/$defs/attribute.dir" },
+      },
+      additionalProperties: false,
+    },
     "Skeleton.props": {
       type: "object",
       properties: {
@@ -3203,6 +3518,21 @@ export const uiDocumentSchema: Readonly<Record<string, unknown>> = {
         "aria-describedby": { $ref: "#/$defs/attribute.aria-describedby" },
         hidden: { $ref: "#/$defs/attribute.hidden" },
         dir: { $ref: "#/$defs/attribute.dir" },
+      },
+      additionalProperties: false,
+    },
+    "SkipLink.props": {
+      type: "object",
+      properties: {
+        id: { $ref: "#/$defs/attribute.id" },
+        title: { $ref: "#/$defs/attribute.title" },
+        "aria-label": { $ref: "#/$defs/attribute.aria-label" },
+        "aria-labelledby": { $ref: "#/$defs/attribute.aria-labelledby" },
+        "aria-describedby": { $ref: "#/$defs/attribute.aria-describedby" },
+        hidden: { $ref: "#/$defs/attribute.hidden" },
+        dir: { $ref: "#/$defs/attribute.dir" },
+        target: { $ref: "#/$defs/attribute.target" },
+        href: { $ref: "#/$defs/attribute.href" },
       },
       additionalProperties: false,
     },

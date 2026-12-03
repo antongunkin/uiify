@@ -10,7 +10,7 @@ A short visible label helps people scan the state or category of nearby content.
 
 ## Avoid when
 
-Do not use Badge as a control, for long explanations, or for status conveyed by color alone.
+Do not use Badge as a control (a removable, link or toggle label is a `Chip`), for long explanations, or for status conveyed by color alone.
 
 ## Structure
 

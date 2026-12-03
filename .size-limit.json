@@ -2,7 +2,7 @@
   {
     "name": "behavior.css",
     "path": "dist/components/behavior.css",
-    "limit": "1970 B"
+    "limit": "2780 B"
   },
   {
     "name": "enhance",
@@ -18,7 +18,7 @@
   {
     "name": "root convenience export",
     "path": "dist/index.js",
-    "limit": "46250 B",
+    "limit": "51630 B",
     "import": "*"
   },
   {
@@ -48,7 +48,7 @@
   {
     "name": "checkbox",
     "path": "dist/components/checkbox.js",
-    "limit": "1340 B",
+    "limit": "1360 B",
     "import": "*"
   },
   {
@@ -294,6 +294,12 @@
     "import": "*"
   },
   {
+    "name": "skip-link",
+    "path": "dist/components/skip-link.js",
+    "limit": "380 B",
+    "import": "*"
+  },
+  {
     "name": "header",
     "path": "dist/components/header.js",
     "limit": "190 B",
@@ -350,13 +356,37 @@
   {
     "name": "table-of-contents",
     "path": "dist/components/table-of-contents.js",
-    "limit": "750 B",
+    "limit": "780 B",
     "import": "*"
   },
   {
     "name": "table-of-contents/client",
     "path": "dist/components/table-of-contents/client.js",
-    "limit": "4270 B",
+    "limit": "4910 B",
+    "import": "*"
+  },
+  {
+    "name": "navigation-menu",
+    "path": "dist/components/navigation-menu.js",
+    "limit": "510 B",
+    "import": "*"
+  },
+  {
+    "name": "navigation-menu/client",
+    "path": "dist/components/navigation-menu/client.js",
+    "limit": "1450 B",
+    "import": "*"
+  },
+  {
+    "name": "scroller",
+    "path": "dist/components/scroller.js",
+    "limit": "480 B",
+    "import": "*"
+  },
+  {
+    "name": "scroller/client",
+    "path": "dist/components/scroller/client.js",
+    "limit": "1830 B",
     "import": "*"
   },
   {
@@ -369,6 +399,18 @@
     "name": "badge",
     "path": "dist/components/badge.js",
     "limit": "250 B",
+    "import": "*"
+  },
+  {
+    "name": "chip",
+    "path": "dist/components/chip.js",
+    "limit": "1360 B",
+    "import": "*"
+  },
+  {
+    "name": "chip/client",
+    "path": "dist/components/chip/client.js",
+    "limit": "920 B",
     "import": "*"
   },
   {

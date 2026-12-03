@@ -1,9 +1,22 @@
 export { LineChart } from "./LineChart.js";
 export type {
   LineChartAxisLabel,
+  LineChartCompactProps,
+  LineChartCompactSlotProps,
+  LineChartCurve,
+  LineChartDashStyle,
   LineChartData,
+  LineChartDataProps,
+  LineChartLabels,
+  LineChartMark,
   LineChartOwnProps,
   LineChartPointerPosition,
   LineChartProps,
+  LineChartReferenceArea,
+  LineChartReferenceLine,
+  LineChartSeries,
+  LineChartSeriesProps,
   LineChartSlotProps,
+  LineChartVariant,
+  LineChartXScale,
 } from "./types.js";

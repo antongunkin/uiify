@@ -9,7 +9,12 @@ const css = readFileSync(
 
 describe("LineChart styles", () => {
   it("draws constant-thickness segments rotated to their slope, with grid-based geometry", () => {
-    expect(css).not.toContain("clip-path:polygon(");
+    // Only the optional area fill is clipped; segments are rotated bars, not polygons.
+    expect(
+      css
+        .match(/[^{}]*\{[^}]*clip-path:polygon\(/g)
+        ?.every((rule) => rule.includes(".uiify-line-chart-fill")),
+    ).toBe(true);
     expect(css).toContain("inline-size:hypot(var(--uiify-line-dx),var(--uiify-line-dy))");
     expect(css).toContain("rotate:atan2(var(--uiify-line-dy),var(--uiify-line-dx))");
     // The absolutely inset points list gives its size container a definite height.

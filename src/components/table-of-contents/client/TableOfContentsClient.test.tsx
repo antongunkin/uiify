@@ -262,3 +262,56 @@ describe("enhanced TableOfContents", () => {
 });
 
 Contents.displayName = "Contents";
+
+describe("horizontal TableOfContents", () => {
+  const row = (props: TableOfContentsClientRootProps = {}) => (
+    <TableOfContents.Root aria-label="On this page" orientation="horizontal" {...props}>
+      <TableOfContents.List as="ul">
+        <li>
+          <TableOfContents.Link href="#intro">Introduction</TableOfContents.Link>
+        </li>
+        <li>
+          <TableOfContents.Link href="#setup">Setup</TableOfContents.Link>
+        </li>
+      </TableOfContents.List>
+    </TableOfContents.Root>
+  );
+  it("renders plain anchors in a nav before hydration", () => {
+    const html = renderToString(row());
+    expect(html).toContain('data-orientation="horizontal"');
+    expect(html).toContain('href="#setup"');
+    expect(html).not.toMatch(/data-stuck|role="tab/);
+  });
+  it("scrolls only the row to bring the current link into view", () => {
+    let deliver: (() => void) | undefined;
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback: (entries: unknown[]) => void) {
+          deliver = () =>
+            callback([
+              {
+                boundingClientRect: { left: 180, right: 260 },
+                rootBounds: { left: 0, right: 200 },
+              },
+            ]);
+        }
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    const scrollBy = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, "scrollBy", {
+      configurable: true,
+      value: scrollBy,
+    });
+    render(row({ scrollSpy: false, value: "setup" }));
+    act(() => deliver?.());
+    expect(scrollBy).toHaveBeenCalledWith({ left: 60, behavior: "auto" });
+    expect(screen.getByRole("link", { name: "Setup" }).getAttribute("aria-current")).toBe(
+      "location",
+    );
+    Reflect.deleteProperty(HTMLElement.prototype, "scrollBy");
+  });
+});

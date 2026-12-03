@@ -33,6 +33,10 @@ export type UiType =
   | "CardHeader"
   | "CardTitle"
   | "Checkbox"
+  | "Chip"
+  | "ChipRemove"
+  | "ChipCheckbox"
+  | "ChipGroup"
   | "ColorPicker"
   | "DatePicker"
   | "DescriptionDetails"
@@ -90,6 +94,12 @@ export type UiType =
   | "NativeSelectOption"
   | "NativeSelect"
   | "NativeSelectSeparator"
+  | "NavigationMenu"
+  | "NavigationMenuContent"
+  | "NavigationMenuItem"
+  | "NavigationMenuLink"
+  | "NavigationMenuList"
+  | "NavigationMenuTrigger"
   | "NumberField.Root"
   | "NumberField.Group"
   | "NumberField.Input"
@@ -107,7 +117,11 @@ export type UiType =
   | "RadioGroup"
   | "RadioGroupItem"
   | "Rating"
+  | "Scroller"
   | "Skeleton"
+  | "SkipLink"
+  | "SkipLinkGroup"
+  | "SkipLinkTarget"
   | "Slider"
   | "Spinner"
   | "Switch"
@@ -404,7 +418,7 @@ export interface AvatarProps {
  * Mark a short status or category beside related content.
  * Use when: A short status or category qualifies nearby content and helps people scan it.
  * Avoid when: The task does not need this pattern; do not add it for catalog coverage.
- * Avoid when: The text is a control, a long explanation, or repeats an adjacent heading without adding meaning.
+ * Avoid when: The text is a control (use Chip for a removable, link or toggle label), a long explanation, or repeats an adjacent heading without adding meaning.
  */
 export interface BadgeProps {
   readonly size?: "sm" | "md" | "lg";
@@ -639,6 +653,96 @@ export interface CheckboxProps {
   readonly name?: string;
   readonly value?: string;
   readonly "aria-label"?: string;
+}
+
+/**
+ * Show a compact value the user can follow, remove or toggle.
+ * Use when: Active filters or picked items that the user removes one by one.
+ * Use when: Compact links to topics or collections, or a short multi-select set submitted with a form.
+ * Avoid when: The label is static (use Badge), triggers an action (use Button) or edits a list of typed values (use TagsInput).
+ * Avoid when: Exactly one option of a set is chosen in a form (use RadioGroup or ToggleGroup).
+ */
+export interface ChipProps {
+  readonly size?: "sm" | "lg" | "md";
+  readonly variant?: "default" | "outline";
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly hidden?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+}
+
+export interface ChipRemoveProps {
+  readonly label: string;
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly name?: string;
+  readonly value?: string;
+  readonly hidden?: boolean;
+  readonly disabled?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+  readonly formAction?:
+    | `/${string}`
+    | `./${string}`
+    | `../${string}`
+    | `#${string}`
+    | `?${string}`
+    | `http://${string}`
+    | `https://${string}`
+    | `mailto:${string}`;
+}
+
+export interface ChipCheckboxProps {
+  readonly id: string;
+  readonly label: string;
+  readonly size?: "sm" | "lg" | "md";
+  readonly variant?: "default" | "outline";
+  readonly disabled?: boolean;
+  readonly defaultChecked?: boolean;
+  readonly "aria-label"?: string;
+  readonly name?: string;
+  readonly value?: string;
+  readonly title?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly placeholder?: string;
+  readonly autoComplete?: string;
+  readonly pattern?: string;
+  readonly accept?: string;
+  readonly hidden?: boolean;
+  readonly required?: boolean;
+  readonly readOnly?: boolean;
+  readonly multiple?: boolean;
+  readonly minLength?: number;
+  readonly maxLength?: number;
+  readonly min?: number;
+  readonly max?: number;
+  readonly step?: number;
+  readonly dir?: "ltr" | "rtl" | "auto";
+  readonly src?:
+    | `/${string}`
+    | `./${string}`
+    | `../${string}`
+    | `#${string}`
+    | `?${string}`
+    | `http://${string}`
+    | `https://${string}`
+    | `mailto:${string}`;
+}
+
+export interface ChipGroupProps {
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly hidden?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
 }
 
 /**
@@ -1563,6 +1667,101 @@ export interface NativeSelectSeparatorProps {
 }
 
 /**
+ * Group a site's top-level destinations under header buttons that open panels of links.
+ * Use when: A wide-screen site header needs grouped destinations (dropdown or full-width panels of links).
+ * Avoid when: The panel would hold actions or commands (use DropdownMenu), or every destination fits as a plain link.
+ */
+export interface NavigationMenuProps {
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly hidden?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+}
+
+export interface NavigationMenuContentProps {
+  readonly align?: "center" | "start" | "end";
+  readonly backdrop?: boolean;
+  readonly fullWidth?: boolean;
+  readonly id: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly hidden?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+}
+
+export interface NavigationMenuItemProps {
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly value?: string;
+  readonly hidden?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+}
+
+export interface NavigationMenuLinkProps {
+  readonly active?: boolean;
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly hidden?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+  readonly target?: "_self" | "_blank";
+  readonly href?:
+    | `/${string}`
+    | `./${string}`
+    | `../${string}`
+    | `#${string}`
+    | `?${string}`
+    | `http://${string}`
+    | `https://${string}`
+    | `mailto:${string}`;
+}
+
+export interface NavigationMenuListProps {
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly hidden?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+}
+
+export interface NavigationMenuTriggerProps {
+  readonly target: string;
+  readonly command?: string;
+  readonly commandfor?: string;
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly name?: string;
+  readonly value?: string;
+  readonly hidden?: boolean;
+  readonly disabled?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+  readonly formAction?:
+    | `/${string}`
+    | `./${string}`
+    | `../${string}`
+    | `#${string}`
+    | `?${string}`
+    | `http://${string}`
+    | `https://${string}`
+    | `mailto:${string}`;
+}
+
+/**
  * Enter a numeric quantity with optional bounds and step controls.
  * Use when: Enter a numeric quantity with optional bounds and step controls.
  * Avoid when: The task does not need this pattern; do not add it only for catalog coverage.
@@ -1921,6 +2120,22 @@ export interface RatingProps {
 }
 
 /**
+ * Scroll a row of content sideways with edge cues, bleed and optional snap, before hydration.
+ * Use when: Section links, filter chips, a wide table or a timeline must scroll sideways instead of wrapping
+ * Avoid when: Content is a short slide sequence with dots or autoplay (use Carousel), or a long list that needs windowing (use VirtualScroll)
+ */
+export interface ScrollerProps {
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly snap?: "proximity" | "mandatory";
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-describedby"?: string;
+  readonly hidden?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+}
+
+/**
  * A known content layout is temporarily loading and a close shape preview can reduce the perception of a blank page
  * Use when: A known content layout is temporarily loading and a close shape preview can reduce the perception of a blank page.
  * Avoid when: The task does not need skeleton; do not add it for catalog coverage.
@@ -1929,6 +2144,51 @@ export interface SkeletonProps {
   readonly circle?: boolean;
   readonly loading?: boolean;
   readonly variant?: "pulse" | "shimmer" | "none";
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly hidden?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+}
+
+/**
+ * Let keyboard users jump past repeated page chrome to the main content, search or navigation.
+ * Use when: A page repeats a header, navigation or other blocks before its main content (WCAG 2.4.1).
+ * Avoid when: The link would point to a target that is not on the page, or to the very next focusable element.
+ */
+export interface SkipLinkProps {
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly hidden?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+  readonly target?: "_self" | "_blank";
+  readonly href?:
+    | `/${string}`
+    | `./${string}`
+    | `../${string}`
+    | `#${string}`
+    | `?${string}`
+    | `http://${string}`
+    | `https://${string}`
+    | `mailto:${string}`;
+}
+
+export interface SkipLinkGroupProps {
+  readonly id?: string;
+  readonly title?: string;
+  readonly "aria-label"?: string;
+  readonly "aria-labelledby"?: string;
+  readonly "aria-describedby"?: string;
+  readonly hidden?: boolean;
+  readonly dir?: "ltr" | "rtl" | "auto";
+}
+
+export interface SkipLinkTargetProps {
   readonly id?: string;
   readonly title?: string;
   readonly "aria-label"?: string;
@@ -3471,6 +3731,25 @@ export type UiNode =
       readonly key?: never;
     }
   | { readonly type: "Checkbox"; readonly props: CheckboxProps; readonly key?: never }
+  | {
+      readonly type: "Chip";
+      readonly props: ChipProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | {
+      readonly type: "ChipRemove";
+      readonly props: ChipRemoveProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | { readonly type: "ChipCheckbox"; readonly props: ChipCheckboxProps; readonly key?: never }
+  | {
+      readonly type: "ChipGroup";
+      readonly props: ChipGroupProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
   | { readonly type: "ColorPicker"; readonly props: ColorPickerProps; readonly key?: never }
   | { readonly type: "DatePicker"; readonly props: DatePickerProps; readonly key?: never }
   | {
@@ -3787,6 +4066,42 @@ export type UiNode =
       readonly key?: never;
     }
   | {
+      readonly type: "NavigationMenu";
+      readonly props: NavigationMenuProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | {
+      readonly type: "NavigationMenuContent";
+      readonly props: NavigationMenuContentProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | {
+      readonly type: "NavigationMenuItem";
+      readonly props: NavigationMenuItemProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | {
+      readonly type: "NavigationMenuLink";
+      readonly props: NavigationMenuLinkProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | {
+      readonly type: "NavigationMenuList";
+      readonly props: NavigationMenuListProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | {
+      readonly type: "NavigationMenuTrigger";
+      readonly props: NavigationMenuTriggerProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | {
       readonly type: "NumberField.Root";
       readonly props: NumberFieldRootProps;
       readonly children?: readonly (UiNodeInput | string)[];
@@ -3878,8 +4193,32 @@ export type UiNode =
   | { readonly type: "RadioGroupItem"; readonly props: RadioGroupItemProps; readonly key?: never }
   | { readonly type: "Rating"; readonly props: RatingProps; readonly key?: never }
   | {
+      readonly type: "Scroller";
+      readonly props: ScrollerProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | {
       readonly type: "Skeleton";
       readonly props: SkeletonProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | {
+      readonly type: "SkipLink";
+      readonly props: SkipLinkProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | {
+      readonly type: "SkipLinkGroup";
+      readonly props: SkipLinkGroupProps;
+      readonly children?: readonly (UiNodeInput | string)[];
+      readonly key?: never;
+    }
+  | {
+      readonly type: "SkipLinkTarget";
+      readonly props: SkipLinkTargetProps;
       readonly children?: readonly (UiNodeInput | string)[];
       readonly key?: never;
     }
@@ -4331,6 +4670,10 @@ export const uiParts: Readonly<
   CardHeader: { kind: "component", leaf: false },
   CardTitle: { kind: "component", leaf: false },
   Checkbox: { kind: "component", leaf: true },
+  Chip: { kind: "component", leaf: false },
+  ChipRemove: { kind: "component", leaf: false },
+  ChipCheckbox: { kind: "component", leaf: true },
+  ChipGroup: { kind: "component", leaf: false },
   ColorPicker: { kind: "component", leaf: true },
   DatePicker: { kind: "component", leaf: true },
   DescriptionDetails: { kind: "component", leaf: false },
@@ -4388,6 +4731,12 @@ export const uiParts: Readonly<
   NativeSelectOption: { kind: "component", leaf: false, rootType: "NativeSelect" },
   NativeSelect: { kind: "component", leaf: false },
   NativeSelectSeparator: { kind: "component", leaf: true, rootType: "NativeSelect" },
+  NavigationMenu: { kind: "component", leaf: false },
+  NavigationMenuContent: { kind: "component", leaf: false },
+  NavigationMenuItem: { kind: "component", leaf: false },
+  NavigationMenuLink: { kind: "component", leaf: false },
+  NavigationMenuList: { kind: "component", leaf: false },
+  NavigationMenuTrigger: { kind: "component", leaf: false },
   "NumberField.Root": { kind: "component", leaf: false },
   "NumberField.Group": { kind: "component", leaf: false, rootType: "NumberField.Root" },
   "NumberField.Input": { kind: "component", leaf: true, rootType: "NumberField.Root" },
@@ -4405,7 +4754,11 @@ export const uiParts: Readonly<
   RadioGroup: { kind: "component", leaf: false },
   RadioGroupItem: { kind: "component", leaf: true },
   Rating: { kind: "component", leaf: true },
+  Scroller: { kind: "component", leaf: false },
   Skeleton: { kind: "component", leaf: false },
+  SkipLink: { kind: "component", leaf: false },
+  SkipLinkGroup: { kind: "component", leaf: false },
+  SkipLinkTarget: { kind: "component", leaf: false },
   Slider: { kind: "component", leaf: true },
   Spinner: { kind: "component", leaf: false },
   Switch: { kind: "component", leaf: true },

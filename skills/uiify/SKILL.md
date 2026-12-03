@@ -103,7 +103,7 @@ accordion|faq-accordion,disclosure|accordion|references/elements/accordion.md
 alert-dialog|confirmation-dialog,alert-modal|alert-dialog|references/elements/alert-dialog.md
 aspect-ratio|media-frame,responsive-embed|aspect-ratio|references/elements/aspect-ratio.md
 avatar|profile-picture|avatar|references/elements/avatar.md
-badge|chip,tag|badge|references/elements/badge.md
+badge||badge|references/elements/badge.md
 bar-chart|column-chart|gap|references/elements/bar-chart.md
 breadcrumb|breadcrumbs|breadcrumb|references/elements/breadcrumb.md
 button|cta-button,icon-button,primary-button|button|references/elements/button.md
@@ -111,6 +111,7 @@ candle-chart|candlestick-chart|candle-chart|references/elements/candle-chart.md
 card|content-card|card|references/elements/card.md
 carousel|testimonial-carousel,image-slider|carousel|references/elements/carousel.md
 checkbox||checkbox|references/elements/checkbox.md
+chip|tag,filter-chip|chip|references/elements/chip.md
 code-block|code-snippet|gap|references/elements/code-block.md
 collapsible|expandable-section|collapsible|references/elements/collapsible.md
 color-picker||color-picker|references/elements/color-picker.md
@@ -143,6 +144,7 @@ layout|layout-primitives,page-layout|layout|references/elements/layout.md
 line-chart|sparkline|line-chart|references/elements/line-chart.md
 logo-wall|logo-cloud,customer-logos|gap|references/elements/logo-wall.md
 native-select|select|native-select|references/elements/native-select.md
+navigation-menu|mega-menu,site-navigation,nav-dropdown|navigation-menu|references/elements/navigation-menu.md
 number-field|number-input|number-field|references/elements/number-field.md
 pagination||pagination|references/elements/pagination.md
 password-input|show-hide-password|gap|references/elements/password-input.md
@@ -151,11 +153,13 @@ pricing-table|pricing,plan-cards,pricing-plans|gap|references/elements/pricing-t
 progress-bar|progress,linear-progress|progress|references/elements/progress-bar.md
 radio-group|radio|radio-group|references/elements/radio-group.md
 rating|star-rating|rating|references/elements/rating.md
+scroller|horizontal-scroll,overflow-row,scrollable-row|scroller|references/elements/scroller.md
 search-input|search-box|gap|references/elements/search-input.md
 segmented-control||segmented-control|references/elements/segmented-control.md
 separator|divider,rule|separator|references/elements/separator.md
 sidebar|sidebar-nav,side-nav|gap|references/elements/sidebar.md
 skeleton|skeleton-loader|skeleton|references/elements/skeleton.md
+skip-link|skip-to-content,skip-navigation,bypass-blocks|skip-link|references/elements/skip-link.md
 slider|range-slider|slider|references/elements/slider.md
 spinner|loading-indicator|spinner|references/elements/spinner.md
 stats-bar|stat-card,metrics|gap|references/elements/stats-bar.md

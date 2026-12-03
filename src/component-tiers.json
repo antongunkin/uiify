@@ -364,6 +364,14 @@
       "status": "done",
       "note": "Semantic header root; compose native navigation with Dialog. Full functionality without JavaScript; optional header/client adds scroll hide/reveal."
     },
+    "skip-link": {
+      "tier": 0,
+      "state": "none",
+      "element": "a[href=#id] + div + target[tabindex=-1]",
+      "sizeTarget": "0 kB",
+      "status": "pending",
+      "note": "Native fragment links hidden by behavior.css until :focus-visible; the target's tabindex=-1 receives focus without JavaScript. No scroll-margin: one offset owner per scroller."
+    },
     "tabs": {
       "tier": 0,
       "state": "S1",
@@ -443,10 +451,32 @@
       "state": "S1",
       "element": "nav + button[popovertarget] + [popover] + a[href]",
       "status": "done",
-      "sizeTarget": "4230 B compressed (client entry)",
-      "clientDoes": "scrollspy, hover/pinning, controlled selection/open, proximity highlighting and mouse line navigation",
+      "sizeTarget": "4850 B compressed (client entry)",
+      "clientDoes": "scrollspy, hover/pinning, controlled selection/open, proximity highlighting and mouse line navigation, stuck state of a sticky root, horizontal row reveal",
       "note": "Base entry is a server-pure native navigation shell; /client adds enhancements. Native links and popover invocation/dismissal work without JavaScript.",
-      "sizeNow": "4.14 kB compressed (client entry)"
+      "sizeNow": "4.81 kB compressed (client entry)"
+    },
+    "navigation-menu": {
+      "tier": 1,
+      "state": "S1",
+      "element": "nav + button[popovertarget] + [popover] + a[href]",
+      "clientDefault": false,
+      "status": "done",
+      "sizeTarget": "<= 1 kB (client entry, brotli)",
+      "sizeNow": "1.42 kB brotli (client entry, includes the re-exported server parts); 500 B server entry",
+      "clientDoes": "focus-out and SPA-navigation close, aria-expanded sync, optional hover intent",
+      "note": "Root entry is a server-pure native shell (open, Escape, outside press, one open, Tab order work without JavaScript); /client adds focus-out and SPA-navigation close, aria-expanded sync and opt-in openOnHover."
+    },
+    "scroller": {
+      "tier": 0,
+      "state": "none",
+      "element": "div > div[overflow-inline:auto]",
+      "clientDefault": false,
+      "status": "done",
+      "sizeTarget": "0 kB (root entry); <= 1 kB (client entry, brotli)",
+      "sizeNow": "1.79 kB brotli (client entry, includes the shared markup and helpers; over the 1 kB target); 467 B server entry",
+      "clientDoes": "previous/next buttons with aria-disabled ends, focused items scrolled clear of edges and controls, aria-current item kept in view",
+      "note": "Root entry is server-pure: native inline scrolling, scroll-driven edge shades, bleed and snap are CSS; a name makes the viewport a focusable region. /client adds optional named previous/next buttons (hidden until hydration, tabindex -1), focus clearance and keep-current-in-view."
     },
     "aspect-ratio": {
       "tier": 0,
@@ -463,6 +493,14 @@
       "element": "span",
       "sizeTarget": "0 kB",
       "status": "done"
+    },
+    "chip": {
+      "tier": 0,
+      "state": "S1",
+      "element": "ul > li > span + button | a[href] | label > input[type=checkbox]",
+      "sizeTarget": "0 kB",
+      "status": "pending",
+      "note": "Server-pure ChipGroup, Chip, ChipRemove and ChipCheckbox: removal by link or form submit and toggling a checkbox chip work without JavaScript. ChipGroupClient in the /client entry restores focus after a client-side removal."
     },
     "separator": {
       "tier": 0,

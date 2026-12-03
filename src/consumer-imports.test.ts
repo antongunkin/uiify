@@ -14,6 +14,10 @@ describe("uiify consumer entrypoints", () => {
 
     const aspectRatio = await import("@gunkin/uiify/components/aspect-ratio");
     expect(root.AspectRatio).toBe(aspectRatio.AspectRatio);
+    const scroller = await import("@gunkin/uiify/components/scroller");
+    const scrollerClient = await import("@gunkin/uiify/components/scroller/client");
+    expect(root.Scroller).toBe(scroller.Scroller);
+    expect(scrollerClient.ScrollerClient).toBeDefined();
     expect(root.Button).toBeDefined();
     expect(root.Toast).toBeDefined();
     expect(root.useToast).toBeDefined();

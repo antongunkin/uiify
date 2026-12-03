@@ -22,6 +22,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
+// One definition of a banned read, including the `// banned-read-ok:` exception.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore — .mjs import without type declarations.
+import { findBannedReads } from "../../scripts/check-banned-layout-reads.mjs";
 import { isServerComponent, loadTierManifest, type TierManifest } from "./tier-manifest.js";
 
 // Resolve from this file, not process.cwd(): the root vitest.config.mts include
@@ -117,14 +121,10 @@ function collectProductionFiles(): string[] {
 const productionFiles = collectProductionFiles();
 const manifest = loadTierManifest();
 
-const bannedLayoutReadPattern =
-  /\b(getBoundingClientRect|getClientRects|offsetWidth|offsetHeight|offsetLeft|offsetTop|clientWidth|clientHeight|scrollWidth|scrollHeight|innerText)\s*\(|getComputedStyle\s*\(/;
-
 describe("package architecture", () => {
   it("contains no banned synchronous layout reads in production code", () => {
     for (const file of productionFiles) {
-      const source = readFileSync(file, "utf8");
-      expect(source, file).not.toMatch(bannedLayoutReadPattern);
+      expect(findBannedReads(file, readFileSync(file, "utf8")), file).toEqual([]);
     }
   });
 

@@ -8,7 +8,18 @@ export interface NativeCheckControlSlotProps {
   readonly label?: SlotProps<"label">;
 }
 
+/** Class identity of the generated nodes. */
+export interface NativeCheckControlIdentity {
+  readonly label: string;
+  readonly control: string;
+}
+
 export interface NativeCheckControlOwnProps {
+  /**
+   * Internal: another component's identity on this control (`Checkbox`'s when omitted). Public
+   * contracts built on the control do not declare it.
+   */
+  readonly identity?: NativeCheckControlIdentity;
   readonly id: string;
   readonly label?: ReactNode;
   /** Boolean native state only; the mixed state is owned by the client wrapper. */

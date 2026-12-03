@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`preserves default chip DOM 1`] = `
+[
+  "ul aria-label="Filters" class="uiify-chip-group" role="list"",
+  "li class="uiify-chip-group-item"",
+  "span class="uiify-chip"",
+  "button aria-label="Remove OTC" class="uiify-chip-remove" type="button"",
+  "span aria-hidden="true"",
+  "li class="uiify-chip-group-item"",
+  "label class="uiify-chip" id="type-rx-label"",
+  "input aria-labelledby="type-rx-label" checked="" class="uiify-chip-control" id="type-rx" name="type" type="checkbox" value="rx"",
+  "li class="uiify-chip-group-item"",
+  "label class="uiify-chip" data-size="sm" id="type-new-label"",
+  "input aria-labelledby="type-new-label" class="uiify-chip-control" data-disabled="" data-state="unchecked" disabled="" id="type-new" type="checkbox"",
+]
+`;

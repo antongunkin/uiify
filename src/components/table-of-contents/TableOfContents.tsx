@@ -24,12 +24,21 @@ function anchorFor(target: string): string {
 export function TableOfContentsRoot<TAs extends ElementType = "nav">(
   props: TableOfContentsRootProps<TAs>,
 ): ReactElement | null {
-  const { as, render, ...rest } = props as TableOfContentsRootProps<"nav">;
+  const {
+    as,
+    render,
+    orientation = "vertical",
+    ...rest
+  } = props as TableOfContentsRootProps<"nav">;
   return useRenderElement({
     as,
     render,
     defaultTag: "nav",
-    props: { ...rest, className: cn("uiify-table-of-contents", rest.className) },
+    props: {
+      "data-orientation": orientation,
+      ...rest,
+      className: cn("uiify-table-of-contents", rest.className),
+    },
     state: {},
   });
 }

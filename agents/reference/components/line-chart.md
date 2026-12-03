@@ -14,7 +14,15 @@
 ## Exports
 
 - Runtime: `LineChart`
-- Types: `LineChartAxisLabel`, `LineChartData`, `LineChartOwnProps`, `LineChartPointerPosition`, `LineChartProps`, `LineChartSlotProps`
+- Types: `LineChartAxisLabel`, `LineChartCompactProps`, `LineChartCompactSlotProps`, `LineChartCurve`, `LineChartDashStyle`, `LineChartData`, `LineChartDataProps`, `LineChartLabels`, `LineChartMark`, `LineChartOwnProps`, `LineChartPointerPosition`, `LineChartProps`, `LineChartReferenceArea`, `LineChartReferenceLine`, `LineChartSeries`, `LineChartSeriesProps`, `LineChartSlotProps`, `LineChartVariant`, `LineChartXScale`
+
+## Values
+
+- `LineChartCurve`: `"linear" | "stepAfter" | "stepBefore"` — `stepAfter`: a value holds until the next point; `stepBefore`: it holds back to the previous one.
+- `LineChartXScale`: `"point" | "time"` — `point`: equal spacing by order; `time`: spacing proportional to `time`.
+- `LineChartMark`: `"first" | "last" | "min" | "max"`
+- `LineChartDashStyle`: `"solid" | "dashed" | "dotted"`
+- `LineChartVariant`: `"default" | "compact"`
 
 ## Props and shapes
 
@@ -54,13 +62,81 @@
 | `dataTableRow` | `LineChartRepeatedSlotProps<"tr">` | no |  |
 | `dataTableTimeCell` | `LineChartRepeatedSlotProps<"th">` | no |  |
 | `dataTableValueCell` | `LineChartRepeatedSlotProps<"td">` | no |  |
+| `series` | `LineChartRepeatedSlotProps<"ol">` | no | One list per series (`series` mode); `byItemIndex` is the series index. |
+| `pointFill` | `LineChartRepeatedSlotProps<"span">` | no | Area fill under a point's incoming run (`area`); `byItemIndex` is the point index. |
+| `hits` | `SlotProps<"ol">` | no | Per-x hit buttons list (`series` mode with `interactive`); its buttons use `pointHit`. |
+| `areas` | `SlotProps<"ol">` | no |  |
+| `area` | `LineChartRepeatedSlotProps<"li">` | no |  |
+| `referenceLines` | `SlotProps<"ol">` | no |  |
+| `referenceLine` | `LineChartRepeatedSlotProps<"li">` | no |  |
+| `referenceLineLabel` | `LineChartRepeatedSlotProps<"span">` | no |  |
+| `legend` | `SlotProps<"ul">` | no |  |
+| `legendItem` | `LineChartRepeatedSlotProps<"li">` | no |  |
+| `legendSwatch` | `LineChartRepeatedSlotProps<"span">` | no |  |
+| `readoutSeries` | `LineChartRepeatedSlotProps<"span">` | no | Per-series readout entry; `byItemIndex` is the series index. |
+| `dataTableSeriesHeader` | `LineChartRepeatedSlotProps<"th">` | no | Per-series column header; `byItemIndex` is the series index. |
+| `dataTableSeriesCell` | `LineChartRepeatedSlotProps<"td">` | no | Per-series value cell; `byItemIndex` is the series index. |
+
+### LineChartCompactSlotProps
+
+Slots of `variant="compact"`: every part is a phrasing `span`.
+
+| Member | Type | Required | Description |
+| --- | --- | --- | --- |
+| `points` | `SlotProps<"span">` | no |  |
+| `point` | `LineChartIndexedSlotProps<LineChartPointElementProps>` | no |  |
+| `pointFill` | `LineChartRepeatedSlotProps<"span">` | no |  |
+| `referenceLines` | `SlotProps<"span">` | no |  |
+| `referenceLine` | `LineChartRepeatedSlotProps<"span">` | no |  |
 
 ### LineChartData
 
 | Member | Type | Required | Description |
 | --- | --- | --- | --- |
-| `time` | `string \| number` | yes |  |
+| `time` | `string \| number` | yes | A number, or an ISO 8601 date/date-time string (UTC when it has no offset) for `xScale="time"`. |
+| `value` | `number \| null` | yes | `null` is a gap: no dot and no segment; the table prints `labels.noData`. |
+
+### LineChartSeries
+
+| Member | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | yes | Stable key; rendered as `data-series`. |
+| `label` | `string` | yes | Legend text, table column header and readout entry. |
+| `data` | `readonly LineChartData[]` | yes |  |
+| `color` | `string` | no | Any CSS color. Defaults to the `--chart-1`…`--chart-5` cycle. |
+| `dashStyle` | `LineChartDashStyle` | no | Defaults to `solid`, `dashed`, `dotted` by series index when there are several series. |
+
+### LineChartReferenceArea
+
+| Member | Type | Required | Description |
+| --- | --- | --- | --- |
+| `from` | `string \| number` | yes |  |
+| `to` | `string \| number` | yes |  |
+| `label` | `string` | no | Shown in the legend and appended to table row headers inside the area. |
+
+### LineChartReferenceLine
+
+| Member | Type | Required | Description |
+| --- | --- | --- | --- |
 | `value` | `number` | yes |  |
+| `label` | `string` | no | Shown at the line's end and in the legend. |
+
+### LineChartLabels
+
+| Member | Type | Required | Description |
+| --- | --- | --- | --- |
+| `chart` | `string` | yes | Accessible name when `aria-label` is not set. |
+| `points` | `string` | yes |  |
+| `dates` | `string` | yes |  |
+| `values` | `string` | yes |  |
+| `data` | `string` | yes |  |
+| `time` | `string` | yes |  |
+| `value` | `string` | yes |  |
+| `point` | `string` | yes |  |
+| `noData` | `string` | yes |  |
+| `legend` | `string` | yes |  |
+| `summary` | `string` | yes | Compact accessible name: `{label}`, `{first}`, `{last}`, `{min}`, `{max}`, `{start}`, `{end}`. |
+| `empty` | `string` | yes | Compact accessible name when nothing is plotted. |
 
 ### LineChartAxisLabel
 
@@ -76,37 +152,51 @@
 | `index` | `number` | yes |  |
 | `offsetY` | `number` | yes | Pointer offset inside the point hit area, in CSS pixels. |
 
-### LineChartOwnProps
+### LineChartDataProps
+
+Extends: `LineChartDefaultProps`
 
 | Member | Type | Required | Description |
 | --- | --- | --- | --- |
-| `"aria-label"` | `string \| undefined` | no |  |
-| `activePointIndex` | `number` | no |  |
-| `cursorY` | `number` | no |  |
 | `data` | `readonly LineChartData[]` | yes |  |
-| `interactive` | `boolean` | no |  |
-| `locale` | `string` | no | BCP 47 locale for default axis labels. Defaults to `"en-US"`. |
-| `onPointClick` | `(index: number) => void` | no |  |
-| `onPointPointerLeave` | `() => void` | no |  |
-| `onPointPointerMove` | `(position: LineChartPointerPosition) => void` | no |  |
-| `selectedPointIndex` | `number` | no |  |
-| `slotProps` | `LineChartSlotProps` | no |  |
-| `xAxis` | `readonly LineChartAxisLabel[]` | no |  |
-| `yAxis` | `readonly LineChartAxisLabel[]` | no |  |
+| `series` | `never` | no |  |
 
-### LineChartClientOwnProps
+### LineChartSeriesProps
 
-Extends: `LineChartOwnProps`
+Extends: `LineChartDefaultProps`
 
 | Member | Type | Required | Description |
 | --- | --- | --- | --- |
-| `visibleCount` | `number` | no | Live mode: sizes point slots so `visibleCount` fill the viewport and virtualizes the full history with a horizontal VirtualScroll. The chart follows new points while the reader is at the newest one; the value scale, axes, readout, and data table follow the visible points. Zoom is disabled. |
+| `series` | `readonly LineChartSeries[]` | yes | Several series; point indices (`activePointIndex`…) address distinct x positions. |
+| `data` | `never` | no |  |
 
-### LineChartViewProps
+### LineChartCompactProps
+
+A word-sized chart (`span[role=img]`) named by `labels.summary`; no axes, legend or table.
+
+Extends: `LineChartCommonProps`
+
+| Member | Type | Required | Description |
+| --- | --- | --- | --- |
+| `variant` | `"compact"` | yes |  |
+| `data` | `readonly LineChartData[]` | yes |  |
+| `slotProps` | `LineChartCompactSlotProps` | no |  |
+| `series` | `never` | no |  |
+| `activePointIndex` | `never` | no |  |
+| `cursorY` | `never` | no |  |
+| `interactive` | `never` | no |  |
+| `legend` | `never` | no |  |
+| `onPointClick` | `never` | no |  |
+| `onPointPointerLeave` | `never` | no |  |
+| `onPointPointerMove` | `never` | no |  |
+| `referenceAreas` | `never` | no |  |
+| `selectedPointIndex` | `never` | no |  |
+| `xAxis` | `never` | no |  |
+| `yAxis` | `never` | no |  |
+
+### LineChartViewExtraProps
 
 Internal props the client entry passes to `LineChart`; not part of the public API.
-
-Extends: `LineChartOwnProps`
 
 | Member | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -119,9 +209,12 @@ Extends: `LineChartOwnProps`
 
 | Member | Type | Required | Description |
 | --- | --- | --- | --- |
-| `as` | `"div" \| "li"` | yes |  |
+| `as` | `"div" \| "li" \| "span"` | yes |  |
 | `point` | `LineChartData` | yes |  |
 | `previousPoint` | `LineChartData \| undefined` | yes |  |
+| `curve` | `LineChartCurve \| undefined` | no | Defaults to `"linear"`. |
+| `geometry` | `LinePointGeometry \| undefined` | no | Precomputed geometry (static lists); live rows derive it from `previousPoint`. |
+| `fill` | `boolean \| undefined` | no | Render a `pointFill` child under a solid incoming run. |
 | `index` | `number` | yes | Index reported to the pointer and click callbacks, and used for x in the static list. |
 | `count` | `number` | yes |  |
 | `min` | `number` | yes |  |
@@ -133,16 +226,22 @@ Extends: `LineChartOwnProps`
 | `onPointClick` | `((index: number) => void) \| undefined` | no |  |
 | `onPointPointerLeave` | `(() => void) \| undefined` | no |  |
 | `onPointPointerMove` | `((position: LineChartPointerPosition) => void) \| undefined` | no |  |
-| `slotProps` | `Pick<LineChartSlotProps, "point" \| "pointHit"> \| undefined` | no |  |
+| `slotProps` | `Pick<LineChartSlotProps, "point" \| "pointHit" \| "pointFill"> \| undefined` | no |  |
+| `hitLabel` | `string \| undefined` | no | Hit button name; defaults to `Point {time}`. |
+| `mark` | `string \| undefined` | no | Space-separated mark kinds (`data-mark`). |
+| `trend` | `boolean \| undefined` | no | Write `data-trend` (single-series charts). Defaults to `true`. |
 
 ## Other types
 
+- `LineChartOwnProps`: `LineChartDataProps | LineChartSeriesProps | LineChartCompactProps`
 - `LineChartProps<TAs>`: `RenderableProps<TAs, LineChartOwnProps, Record<string, never>, HTMLElement>`
+- `LineChartClientOwnProps`: `(LineChartDataProps & LineChartLiveProps) | (LineChartSeriesProps & { readonly visibleCount?: never }) | (LineChartCompactProps & { readonly visibleCount?: never })`
 - `LineChartClientProps<TAs>`: `RenderableProps<TAs, LineChartClientOwnProps, Record<string, never>, HTMLElement>`
+- `LineChartViewProps`: `LineChartOwnProps & LineChartViewExtraProps`
 
 ## Sub-entries
 
 ### `@gunkin/uiify/components/line-chart/client`
 
 - Runtime: `LineChartClient`
-- Types: `LineChartAxisLabel`, `LineChartClientOwnProps`, `LineChartClientProps`, `LineChartData`, `LineChartOwnProps`, `LineChartPointerPosition`, `LineChartProps`, `LineChartSlotProps`
+- Types: `LineChartAxisLabel`, `LineChartClientOwnProps`, `LineChartClientProps`, `LineChartCompactProps`, `LineChartCompactSlotProps`, `LineChartCurve`, `LineChartDashStyle`, `LineChartData`, `LineChartDataProps`, `LineChartLabels`, `LineChartMark`, `LineChartOwnProps`, `LineChartPointerPosition`, `LineChartProps`, `LineChartReferenceArea`, `LineChartReferenceLine`, `LineChartSeries`, `LineChartSeriesProps`, `LineChartSlotProps`, `LineChartVariant`, `LineChartXScale`

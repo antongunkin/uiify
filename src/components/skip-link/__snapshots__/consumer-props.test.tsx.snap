@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`preserves default skip-link DOM 1`] = `
+[
+  "div class="uiify-skip-link-group"",
+  "a class="uiify-skip-link" href="#main-content"",
+  "a class="uiify-skip-link" href="#search"",
+  "main class="uiify-skip-link-target" id="main-content" tabindex="-1"",
+]
+`;

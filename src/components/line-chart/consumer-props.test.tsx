@@ -296,3 +296,106 @@ it("keeps consumer live scroll styles on mount and scroll, including undefined r
   unmount();
   vi.unstubAllGlobals();
 });
+
+it("forwards new series, legend, area, reference and fill parts and lets consumer markers win", () => {
+  render(
+    <LineChart
+      series={[
+        {
+          id: "a",
+          label: "A",
+          data: [
+            { time: 0, value: 2 },
+            { time: 1, value: 1 },
+            { time: 2, value: null },
+            { time: 3, value: 3 },
+          ],
+        },
+        { id: "b", label: "B", data: [{ time: 2, value: 2 }] },
+      ]}
+      connectNulls
+      area
+      interactive
+      showMark={["last"]}
+      referenceAreas={[{ from: 1, to: 2, label: "Sale" }]}
+      referenceLines={[{ value: 2, label: "Regular" }]}
+      slotProps={{
+        series: {
+          className: "series",
+          byItemIndex: { 0: { "data-series": "custom", "data-testid": "series" } },
+        },
+        point: {
+          byItemIndex: {
+            2: { "data-missing": "custom", "data-testid": "missing" },
+            3: { "data-bridge": "custom", "data-mark": "custom", "data-testid": "bridge" },
+          },
+        },
+        pointFill: { className: "fill", "data-testid": "fill" },
+        hits: { className: "hits", "data-testid": "hits" },
+        pointHit: { byItemIndex: { 0: { "aria-label": "First", "data-testid": "hit" } } },
+        areas: { "data-testid": "areas" },
+        area: {
+          style: { "--uiify-line-area-start": "7%" } as CSSProperties,
+          "data-testid": "area",
+        },
+        referenceLines: { className: "lines", "data-testid": "lines" },
+        referenceLine: { byItemIndex: { 0: { "data-testid": "line" } } },
+        referenceLineLabel: { className: "line-label", "data-testid": "line-label" },
+        legend: { "aria-label": "Key", "data-testid": "legend" },
+        legendItem: { byItemIndex: { 0: { "data-kind": "custom", "data-testid": "item" } } },
+        legendSwatch: { className: "swatch", "data-testid": "swatch" },
+        readoutSeries: { byItemIndex: { 1: { "data-series": "custom", "data-testid": "entry" } } },
+        dataTableSeriesHeader: { byItemIndex: { 1: { scope: undefined, "data-testid": "th" } } },
+        dataTableSeriesCell: { className: "cell", byItemIndex: { 0: { "data-testid": "td" } } },
+      }}
+    />,
+  );
+  expect(screen.getByTestId("series").getAttribute("data-series")).toBe("custom");
+  expect(screen.getByTestId("series").className).toContain("series");
+  expect(screen.getByTestId("series").className).toContain("uiify-line-chart-series");
+  expect(screen.getByTestId("missing").getAttribute("data-missing")).toBe("custom");
+  expect(screen.getByTestId("bridge").getAttribute("data-bridge")).toBe("custom");
+  expect(screen.getByTestId("bridge").getAttribute("data-mark")).toBe("custom");
+  expect(screen.getAllByTestId("fill")[0]?.className).toContain("uiify-line-chart-fill fill");
+  expect(screen.getByTestId("hits").className).toContain("uiify-line-chart-hits hits");
+  expect(screen.getByTestId("hit").getAttribute("aria-label")).toBe("First");
+  expect(screen.getByTestId("areas").getAttribute("aria-hidden")).toBe("true");
+  expect(screen.getByTestId("area").style.getPropertyValue("--uiify-line-area-start")).toBe("7%");
+  expect(screen.getByTestId("lines").className).toContain("lines");
+  expect(screen.getByTestId("line").className).toContain("uiify-line-chart-reference-line");
+  expect(screen.getByTestId("line-label").className).toContain("line-label");
+  expect(screen.getByTestId("legend").getAttribute("aria-label")).toBe("Key");
+  expect(screen.getByTestId("item").getAttribute("data-kind")).toBe("custom");
+  expect(screen.getAllByTestId("swatch")[0]?.className).toContain("swatch");
+  expect(screen.getByTestId("entry").getAttribute("data-series")).toBe("custom");
+  expect(screen.getByTestId("th").hasAttribute("scope")).toBe(false);
+  expect(screen.getAllByTestId("td")[0]?.className).toBe("cell");
+});
+
+it("forwards compact parts and lets consumer props replace the summary role", () => {
+  render(
+    <LineChart
+      variant="compact"
+      data={data}
+      area
+      referenceLines={[{ value: 15 }]}
+      role="presentation"
+      data-variant="custom"
+      data-testid="compact"
+      slotProps={{
+        points: { className: "line", "data-testid": "points" },
+        point: { byItemIndex: { 1: { "data-testid": "point" } } },
+        pointFill: { "data-testid": "fill" },
+        referenceLines: { "data-testid": "lines" },
+        referenceLine: { className: "ref", "data-testid": "line" },
+      }}
+    />,
+  );
+  expect(screen.getByTestId("compact").getAttribute("role")).toBe("presentation");
+  expect(screen.getByTestId("compact").getAttribute("data-variant")).toBe("custom");
+  expect(screen.getByTestId("points").className).toBe("uiify-line-chart-points line");
+  expect(screen.getByTestId("point").tagName).toBe("SPAN");
+  expect(screen.getByTestId("fill").tagName).toBe("SPAN");
+  expect(screen.getByTestId("lines").tagName).toBe("SPAN");
+  expect(screen.getByTestId("line").className).toContain("ref");
+});

@@ -44,3 +44,26 @@ TableOfContents — API and behavior research (clean-room; no code copied):
 - Mantine (MIT) — https://github.com/mantinedev/mantine
 - Fumadocs (MIT) — https://github.com/fuma-nama/fumadocs
 - Tocbot (MIT) — https://github.com/tscanlin/tocbot
+
+NavigationMenu — API and behavior research (clean-room; no code copied):
+- Radix UI, Base UI and Zag.js (MIT, listed above) — NavigationMenu / navigation-menu
+- W3C WAI-ARIA Authoring Practices Guide, Disclosure Navigation Menu example
+  (W3C Software and Document License) — https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
+
+Scroller — API and behavior research (clean-room; no code copied):
+- Radix UI and Base UI (MIT, listed above) — ScrollArea
+- Radix Themes (MIT) — https://github.com/radix-ui/themes
+- MUI Material UI (MIT) — https://github.com/mui/material-ui — Tabs (scrollable)
+
+SkipLink — API and behavior research (clean-room; no code copied):
+- GOV.UK Frontend (MIT) — https://github.com/alphagov/govuk-frontend
+- Carbon Design System (Apache-2.0) — https://github.com/carbon-design-system/carbon
+- Atlassian Design System (Apache-2.0) — https://bitbucket.org/atlassian/atlassian-frontend-mirror
+- Chakra UI (MIT) — https://github.com/chakra-ui/chakra-ui
+
+Chip — API and behavior research (clean-room; no code copied):
+- MUI (MIT) — https://github.com/mui/material-ui
+- Material Web (Apache-2.0) — https://github.com/material-components/material-web
+- MOJ Frontend (MIT) — https://github.com/ministryofjustice/moj-frontend
+- Carbon Design System (Apache-2.0) and Mantine (MIT), listed above — Tag, Chip and Pill
+- React Aria / Spectrum (Apache-2.0), Ark UI, Zag.js and Base UI (MIT), listed above

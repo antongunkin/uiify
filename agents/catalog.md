@@ -49,6 +49,10 @@ Geometry props on Box, Section, Stack, Grid, GridItem: padding?: none|xs|sm|md|l
 - CardTitle
 - Checkbox: id: string; label?: node; checked?: boolean; defaultChecked?: boolean; disabled?: boolean; name?: string; value?: string; aria-label?: string
 - CheckboxGroup: id: string; label?: node; items: { value: string; label: node; disabled?: boolean }[]; defaultValue?: readonly string[]; name?: string; disabled?: boolean; required?: boolean; invalid?: boolean; orientation?: horizontal|vertical
+- Chip: size?: sm|lg|md; variant?: default|outline
+- ChipRemove: label: string
+- ChipCheckbox: id: string; label: node; size?: sm|lg|md; variant?: default|outline; disabled?: boolean; defaultChecked?: boolean; aria-label?: string; checked?: boolean; name?: string; value?: string
+- ChipGroup
 - Collapsible: id: string; label: node; content: node; defaultOpen?: boolean; disabled?: boolean
 - DatePicker: invalid?: boolean; size?: sm|md|lg
 - DescriptionDetails
@@ -104,15 +108,25 @@ Geometry props on Box, Section, Stack, Grid, GridItem: padding?: none|xs|sm|md|l
 - NativeSelectOption: disabled?: boolean; value: string
 - NativeSelect: defaultValue?: string | readonly string[]; multiple?: boolean; value?: string | readonly string[]; disabled?: boolean; name?: string; size?: sm|md|lg
 - NativeSelectSeparator
+- NavigationMenu
+- NavigationMenuContent: align?: center|start|end; backdrop?: boolean; fullWidth?: boolean; id: string
+- NavigationMenuItem
+- NavigationMenuLink: active?: boolean
+- NavigationMenuList
+- NavigationMenuTrigger: target: string
 - PopoverClose: target: string
 - PopoverContent: align?: start|center|end; id: string; mode?: auto|manual; side?: top|right|bottom|left
 - PopoverTrigger: target: string
 - Progress
 - RadioGroup: orientation?: horizontal|vertical
 - RadioGroupItem: name: string; value: string
+- Scroller: aria-label?: string; aria-labelledby?: string; bleed?: ScrollerBleed; snap?: proximity|mandatory
 - SegmentedControl: id: string; items: { value: string; label: node; disabled?: boolean }[]; defaultValue?: string; disabled?: boolean; orientation?: horizontal|vertical; fullWidth?: boolean; size?: sm|md|lg
 - Separator: orientation?: horizontal|vertical
 - Skeleton: circle?: boolean; height?: string | number; loading?: boolean; variant?: pulse|shimmer|none; width?: string | number
+- SkipLink
+- SkipLinkGroup
+- SkipLinkTarget
 - Slider: value?: number; defaultValue?: number; min?: number; max?: number; step?: number; disabled?: boolean
 - Spinner: align?: center|fixed|absolute; delay?: number; label?: string; showLabel?: boolean; size?: sm|md|lg; value?: number
 - Switch: checked?: boolean; defaultChecked?: boolean; disabled?: boolean

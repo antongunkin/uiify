@@ -7,6 +7,7 @@ import { button } from "./button.js";
 import { tabs } from "./tabs.js";
 import { lineChart } from "./line-chart.js";
 import { badge } from "./badge.js";
+import { chip, chipGroup } from "./chip.js";
 import { separator } from "./separator.js";
 import { fieldSeparator } from "./field-separator.js";
 import { avatar } from "./avatar.js";
@@ -41,6 +42,7 @@ import { inputOtp } from "./input-otp.js";
 import { datePicker } from "./date-picker.js";
 import { popover, hoverCard, tooltip } from "./popover.js";
 import { pagination } from "./pagination.js";
+import { skipLink, skipLinkGroup, skipLinkTarget } from "./skip-link.js";
 import { menu, dropdownMenuBar } from "./menu.js";
 import { colorPicker } from "./color-picker.js";
 import { alertDialog } from "./alert-dialog.js";
@@ -53,6 +55,8 @@ import { tagsInput } from "./tags-input.js";
 import { accordion } from "./accordion.js";
 import { table } from "./table.js";
 import { tableOfContents } from "./table-of-contents.js";
+import { navigationMenu } from "./navigation-menu.js";
+import { scroller } from "./scroller.js";
 import { combobox } from "./combobox.js";
 import { carousel } from "./carousel.js";
 import { candleChart, virtualScroll } from "./candle-chart.js";
@@ -67,6 +71,8 @@ export const uiify = defineStyle("uiify", [
   tabs,
   lineChart,
   badge,
+  chip,
+  chipGroup,
   separator,
   fieldSeparator,
   avatar,
@@ -104,6 +110,9 @@ export const uiify = defineStyle("uiify", [
   hoverCard,
   tooltip,
   pagination,
+  skipLink,
+  skipLinkGroup,
+  skipLinkTarget,
   menu,
   dropdownMenuBar,
   colorPicker,
@@ -117,6 +126,8 @@ export const uiify = defineStyle("uiify", [
   accordion,
   table,
   tableOfContents,
+  navigationMenu,
+  scroller,
   combobox,
   carousel,
   virtualScroll,

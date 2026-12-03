@@ -11,13 +11,21 @@ import {
 } from "../../internal/live-chart/use-live-chart-window.js";
 import { useScrollbarReserve } from "../../internal/chart-scrollbar/use-scrollbar-reserve.js";
 import { VirtualScroll } from "../../virtual-scroll/VirtualScroll.js";
-import { LineChart, LineChartPoint } from "../LineChart.js";
-import { getValueBounds } from "../line-chart-geometry.js";
+import {
+  DEFAULT_LINE_CHART_LABELS,
+  LineChart,
+  LineChartPoint,
+  lineChartFormatters,
+} from "../LineChart.js";
+import { valueBoundsFor } from "../line-chart-geometry.js";
+import { formatLabel } from "@gunkin/uiify/core/format-label";
 import type {
   LineChartClientProps,
   LineChartData,
+  LineChartDataProps,
   LineChartPointerPosition,
   LineChartProps,
+  LineChartSeries,
   LineChartViewProps,
 } from "../types.js";
 
@@ -43,11 +51,30 @@ interface LivePoint {
  */
 const Y_AXIS_COLUMN_WIDTH = 72 + 12;
 
+const NO_DATA: readonly LineChartData[] = [];
+
+/** Distinct times across series: the number of per-x hit slots. */
+function columnCount(series: readonly LineChartSeries[]): number {
+  return new Set(
+    series.flatMap((entry) => entry.data.map((point) => `${typeof point.time}:${point.time}`)),
+  ).size;
+}
+
 export function LineChartClient<TAs extends ElementType = "figure">(
   props: LineChartClientProps<TAs>,
 ): ReactElement | null {
+  // Compact charts have no interaction: the client entry renders them like the server one.
+  if ((props as { variant?: string }).variant === "compact") {
+    return <LineChart {...(props as LineChartProps<TAs>)} />;
+  }
+  return <LineChartInteractive {...(props as LineChartClientProps<"figure">)} />;
+}
+LineChartClient.displayName = "LineChartClient";
+
+function LineChartInteractive(props: LineChartClientProps<"figure">): ReactElement | null {
   const {
-    data,
+    data: dataProp,
+    series,
     visibleCount,
     xAxis,
     ref: consumerRef,
@@ -57,11 +84,16 @@ export function LineChartClient<TAs extends ElementType = "figure">(
     onPointPointerMove: consumerOnPointPointerMove,
     slotProps,
     ...consumerProps
-  } = props as LineChartClientProps<"figure"> & {
+  } = props as Omit<LineChartDataProps, "series" | "data"> & {
+    data?: readonly LineChartData[];
+    series?: readonly LineChartSeries[];
+    visibleCount?: number;
     ref?: Ref<HTMLElement>;
     style?: CSSProperties;
   };
-  const live = visibleCount !== undefined && visibleCount > 0;
+  const data = dataProp ?? NO_DATA;
+  const itemCount = series ? columnCount(series) : data.length;
+  const live = series === undefined && visibleCount !== undefined && visibleCount > 0;
   const viewport = useChartViewport(
     live
       ? {
@@ -70,7 +102,7 @@ export function LineChartClient<TAs extends ElementType = "figure">(
           itemCount: visibleCount,
           measuredWidthOffset: Y_AXIS_COLUMN_WIDTH,
         }
-      : { itemCount: data.length, measuredWidthOffset: Y_AXIS_COLUMN_WIDTH, minItemWidth: 24 },
+      : { itemCount, measuredWidthOffset: Y_AXIS_COLUMN_WIDTH, minItemWidth: 24 },
   );
   const figureSize = useResizeObserver(viewport.ref);
   const liveWindow = useLiveChartWindow({
@@ -123,7 +155,7 @@ export function LineChartClient<TAs extends ElementType = "figure">(
     const chartProps = {
       ...consumerProps,
       ...(xAxis ? { xAxis } : {}),
-      data,
+      ...(series ? { series } : { data }),
       activePointIndex: cursor?.index,
       cursorY: cursor?.offsetY,
       interactive: true,
@@ -140,7 +172,18 @@ export function LineChartClient<TAs extends ElementType = "figure">(
 
   const { sliceStart, sliceEnd, contentSize, plotHeight } = liveWindow;
   const slice = data.slice(sliceStart, sliceEnd);
-  const { min, max } = getValueBounds(slice);
+  const { min, max } = valueBoundsFor(
+    [slice],
+    (consumerProps.referenceLines ?? []).map((line) => line.value),
+    consumerProps.yDomain,
+  );
+  const labels = { ...DEFAULT_LINE_CHART_LABELS, ...consumerProps.labels };
+  const formatters = lineChartFormatters(
+    consumerProps.locale ?? "en-US",
+    labels.noData,
+    consumerProps.valueFormat,
+    consumerProps.timeFormat,
+  );
   const toSliceIndex = (index: number | undefined): number | undefined =>
     index !== undefined && index >= sliceStart && index < sliceEnd ? index - sliceStart : undefined;
   const { ref: liveScrollportRef, ...liveScrollportProps } = slotProps?.liveScrollport ?? {};
@@ -162,6 +205,13 @@ export function LineChartClient<TAs extends ElementType = "figure">(
             as="div"
             point={point}
             previousPoint={data[index - 1]}
+            curve={consumerProps.curve}
+            fill={consumerProps.area}
+            hitLabel={formatLabel(
+              labels.point,
+              { time: formatters.time(point.time) },
+              consumerProps.locale,
+            )}
             index={index}
             count={data.length}
             min={min}
@@ -213,4 +263,4 @@ export function LineChartClient<TAs extends ElementType = "figure">(
 
   return <LineChart {...chartProps} />;
 }
-LineChartClient.displayName = "LineChartClient";
+LineChartInteractive.displayName = "LineChartInteractive";

@@ -10,6 +10,7 @@ export {
 } from "./TableOfContents.js";
 export type {
   TableOfContentsLevel,
+  TableOfContentsOrientation,
   TableOfContentsRootOwnProps,
   TableOfContentsRootProps,
   TableOfContentsTriggerOwnProps,

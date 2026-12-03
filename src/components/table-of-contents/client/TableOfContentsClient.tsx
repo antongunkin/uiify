@@ -20,6 +20,8 @@ import {
 import { TableOfContentsContext } from "./table-of-contents-context.js";
 import { attachTableOfContentsInteractions } from "./table-of-contents-interactions.js";
 import { attachTableOfContentsPointer } from "./table-of-contents-pointer.js";
+import { attachTableOfContentsRow } from "./table-of-contents-row.js";
+import { observeTableOfContentsStuck } from "./table-of-contents-stuck.js";
 import type { TableOfContentsClientRootProps, TableOfContentsInteractions } from "../types.js";
 
 export function TableOfContentsClientRoot<TAs extends ElementType = "nav">(
@@ -34,7 +36,8 @@ export function TableOfContentsClientRoot<TAs extends ElementType = "nav">(
     scrollSpy = true,
     scrollTarget,
     contentTarget,
-    offset = 0,
+    offset,
+    orientation = "vertical",
     value: controlledValue,
     defaultValue = null,
     onValueChange,
@@ -105,17 +108,30 @@ export function TableOfContentsClientRoot<TAs extends ElementType = "nav">(
       root: rootRef.current,
       scrollTarget,
       contentTarget,
-      offset: Math.max(0, offset),
+      offset: offset === undefined ? undefined : Math.max(0, offset),
       onValueChange: setValue,
     });
     return () => controller.destroy();
   }, [scrollSpy, scrollTarget, contentTarget, offset, setValue]);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (orientation === "horizontal" && root) return attachTableOfContentsRow(root);
+    return undefined;
+  }, [orientation, value, documentUrl, as]);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    return observeTableOfContentsStuck({ root, scrollTarget, onStuckChange: setStuck });
+  }, [scrollTarget, as]);
   const element = useRenderElement({
     as,
     render,
     defaultTag: "nav",
     props: {
       "data-state": ready && open ? "open" : "closed",
+      "data-orientation": orientation,
+      "data-stuck": stuck ? "" : undefined,
       ...rest,
       children,
       ref: mergedRef,
@@ -125,7 +141,7 @@ export function TableOfContentsClientRoot<TAs extends ElementType = "nav">(
         interactions.current?.click(event.nativeEvent);
       },
     },
-    state: { value, open: ready && open },
+    state: { value, open: ready && open, stuck },
   });
   return (
     <TableOfContentsContext value={{ value, open: ready && open, documentUrl }}>

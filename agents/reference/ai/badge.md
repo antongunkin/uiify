@@ -9,7 +9,7 @@ Every node is `{ type, props, children? }`; `props` is required, even when empty
 Mark a short status or category beside related content.
 Use when: A short status or category qualifies nearby content and helps people scan it.
 Avoid when: The task does not need this pattern; do not add it for catalog coverage.
-Avoid when: The text is a control, a long explanation, or repeats an adjacent heading without adding meaning.
+Avoid when: The text is a control (use Chip for a removable, link or toggle label), a long explanation, or repeats an adjacent heading without adding meaning.
 
 Optional `children`: nodes or strings.
 

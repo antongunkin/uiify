@@ -43,6 +43,10 @@ export const uiLoaders: Readonly<Partial<Record<UiType, () => Promise<ComponentT
   CardHeader: () => import("../components/card/index.js").then((m) => m.CardHeader),
   CardTitle: () => import("../components/card/index.js").then((m) => m.CardTitle),
   Checkbox: () => import("../components/checkbox/index.js").then((m) => m.Checkbox),
+  Chip: () => import("../components/chip/index.js").then((m) => m.Chip),
+  ChipRemove: () => import("../components/chip/index.js").then((m) => m.ChipRemove),
+  ChipCheckbox: () => import("../components/chip/index.js").then((m) => m.ChipCheckbox),
+  ChipGroup: () => import("../components/chip/index.js").then((m) => m.ChipGroup),
   ColorPicker: () => import("../components/color-picker/index.js").then((m) => m.ColorPicker),
   DatePicker: () => import("../components/date-picker/index.js").then((m) => m.DatePicker),
   DescriptionDetails: () =>
@@ -115,6 +119,18 @@ export const uiLoaders: Readonly<Partial<Record<UiType, () => Promise<ComponentT
   NativeSelect: () => import("../components/native-select/index.js").then((m) => m.NativeSelect),
   NativeSelectSeparator: () =>
     import("../components/native-select/index.js").then((m) => m.NativeSelectSeparator),
+  NavigationMenu: () =>
+    import("../components/navigation-menu/index.js").then((m) => m.NavigationMenu),
+  NavigationMenuContent: () =>
+    import("../components/navigation-menu/index.js").then((m) => m.NavigationMenuContent),
+  NavigationMenuItem: () =>
+    import("../components/navigation-menu/index.js").then((m) => m.NavigationMenuItem),
+  NavigationMenuLink: () =>
+    import("../components/navigation-menu/index.js").then((m) => m.NavigationMenuLink),
+  NavigationMenuList: () =>
+    import("../components/navigation-menu/index.js").then((m) => m.NavigationMenuList),
+  NavigationMenuTrigger: () =>
+    import("../components/navigation-menu/index.js").then((m) => m.NavigationMenuTrigger),
   "NumberField.Root": () =>
     import("../components/number-field/index.js").then((m) => m.NumberFieldRoot),
   "NumberField.Group": () =>
@@ -142,7 +158,11 @@ export const uiLoaders: Readonly<Partial<Record<UiType, () => Promise<ComponentT
   RadioGroup: () => import("../components/radio-group/index.js").then((m) => m.RadioGroup),
   RadioGroupItem: () => import("../components/radio-group/index.js").then((m) => m.RadioGroupItem),
   Rating: () => import("../components/rating/index.js").then((m) => m.Rating),
+  Scroller: () => import("../components/scroller/index.js").then((m) => m.Scroller),
   Skeleton: () => import("../components/skeleton/index.js").then((m) => m.Skeleton),
+  SkipLink: () => import("../components/skip-link/index.js").then((m) => m.SkipLink),
+  SkipLinkGroup: () => import("../components/skip-link/index.js").then((m) => m.SkipLinkGroup),
+  SkipLinkTarget: () => import("../components/skip-link/index.js").then((m) => m.SkipLinkTarget),
   Slider: () => import("../components/slider/index.js").then((m) => m.Slider),
   Spinner: () => import("../components/spinner/index.js").then((m) => m.Spinner),
   Switch: () => import("../components/switch/index.js").then((m) => m.Switch),

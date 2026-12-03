@@ -2,7 +2,12 @@ import type { ChangeEvent, ReactElement } from "react";
 import { composeEventHandlers } from "@gunkin/uiify/core/compose-event-handlers";
 import { cn } from "@gunkin/uiify/core/render";
 import { mergeRepeatedSlotProps } from "../../../core/slot-props.js";
-import type { NativeCheckControlProps } from "./types.js";
+import type { NativeCheckControlIdentity, NativeCheckControlProps } from "./types.js";
+
+const CHECKBOX_IDENTITY: NativeCheckControlIdentity = {
+  label: "uiify-checkbox",
+  control: "uiify-checkbox-control",
+};
 
 /**
  * Hook-free native checkbox base shared by the Tier 0 `Checkbox`, the client wrapper and
@@ -15,6 +20,7 @@ export function NativeCheckControl(props: NativeCheckControlProps): ReactElement
     defaultChecked,
     disabled = false,
     id,
+    identity = CHECKBOX_IDENTITY,
     label,
     name,
     onCheckedChange,
@@ -59,7 +65,7 @@ export function NativeCheckControl(props: NativeCheckControlProps): ReactElement
       {...nativeProps}
       {...inputProps}
       className={cn(
-        "uiify-checkbox-control",
+        identity.control,
         label === undefined ? className : undefined,
         inputProps.className,
       )}
@@ -70,11 +76,7 @@ export function NativeCheckControl(props: NativeCheckControlProps): ReactElement
   return label === undefined ? (
     input
   ) : (
-    <label
-      id={`${id}-label`}
-      {...labelProps}
-      className={cn("uiify-checkbox", labelProps.className)}
-    >
+    <label id={`${id}-label`} {...labelProps} className={cn(identity.label, labelProps.className)}>
       {input}
       {label}
     </label>

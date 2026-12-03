@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`preserves the default scroller DOM 1`] = `
+[
+  "div class="uiify-scroller" data-snap="proximity" id="row" style="--uiify-scroller-bleed-end:1rem"",
+  "span aria-hidden="true" class="uiify-scroller-edge" data-edge="start"",
+  "div aria-label="Brands" class="uiify-scroller-viewport" id="row--viewport" role="region" tabindex="0"",
+  "span",
+  "span aria-hidden="true" class="uiify-scroller-edge" data-edge="end"",
+]
+`;

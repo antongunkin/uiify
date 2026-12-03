@@ -34,6 +34,12 @@ export function observeTableOfContents({
       onValueChange(value);
     }
   };
+  let padding = 0;
+  const readPadding = () => {
+    // banned-read-ok: A computed style value, read once per observer delivery, after layout.
+    const value = view.getComputedStyle(scrollNode ?? doc.documentElement).scrollPaddingTop;
+    return value.endsWith("px") ? Math.max(0, Number.parseFloat(value) || 0) : 0;
+  };
   const position = () => {
     // banned-read-ok: A scroll offset is the required input, not a layout measurement; geometry comes from observers.
     return scrollNode ? scrollNode.scrollTop : view.scrollY;
@@ -49,7 +55,7 @@ export function observeTableOfContents({
         }),
         viewportStart: start,
         viewportEnd: start + viewportSize,
-        offset,
+        offset: offset ?? padding,
         contentEnd,
       }),
     );
@@ -113,6 +119,7 @@ export function observeTableOfContents({
     observer = new view.IntersectionObserver(
       (entries) => {
         if (destroyed || generation !== current) return;
+        if (offset === undefined) padding = readPadding();
         const start = position();
         for (const entry of entries) {
           const rect = entry.boundingClientRect;

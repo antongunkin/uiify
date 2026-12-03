@@ -10,8 +10,15 @@ import type { NativeButtonProps, RenderableProps } from "../../core/render.js";
 import type { AnchorAlign, AnchorSide } from "../../core/anchor-position/types.js";
 
 export type TableOfContentsLevel = 1 | 2 | 3 | 4 | 5 | 6;
+export type TableOfContentsOrientation = "vertical" | "horizontal";
 export interface TableOfContentsRootOwnProps {
   readonly children?: ReactNode;
+  /**
+   * Layout of the links. `horizontal` makes `List` a single row that scrolls sideways, for sticky
+   * section links; compose it from `List` and `Link` only.
+   * @default "vertical"
+   */
+  readonly orientation?: TableOfContentsOrientation;
 }
 export type TableOfContentsRootProps<TAs extends ElementType = "nav"> = RenderableProps<
   TAs,
@@ -104,12 +111,19 @@ export interface TableOfContentsObserverOptions {
   readonly root: HTMLElement;
   readonly scrollTarget?: string | undefined;
   readonly contentTarget?: string | undefined;
-  readonly offset: number;
+  /** Omitted: the scroller's `scroll-padding-top` in pixels, else 0. */
+  readonly offset?: number | undefined;
   readonly onValueChange: (value: string | null) => void;
 }
 export interface TableOfContentsObserver {
   readonly refresh: () => void;
   readonly destroy: () => void;
+}
+
+export interface TableOfContentsStuckOptions {
+  readonly root: HTMLElement;
+  readonly scrollTarget?: string | undefined;
+  readonly onStuckChange: (stuck: boolean) => void;
 }
 
 export interface TableOfContentsClientRootOwnProps extends TableOfContentsRootOwnProps {
@@ -122,6 +136,10 @@ export interface TableOfContentsClientRootOwnProps extends TableOfContentsRootOw
   readonly scrollTarget?: string;
   /** Content element ID used for target scope and end-of-content selection. */
   readonly contentTarget?: string;
+  /**
+   * Distance in pixels from the scroller's top at which a section becomes current. Omitted: the
+   * scroller's `scroll-padding-top` when it resolves to pixels, else 0.
+   */
   readonly offset?: number;
   readonly value?: string | null;
   readonly defaultValue?: string | null;
@@ -137,7 +155,7 @@ export interface TableOfContentsClientRootOwnProps extends TableOfContentsRootOw
 export type TableOfContentsClientRootProps<TAs extends ElementType = "nav"> = RenderableProps<
   TAs,
   TableOfContentsClientRootOwnProps,
-  { value: string | null; open: boolean },
+  { value: string | null; open: boolean; stuck: boolean },
   HTMLElement
 >;
 export interface TableOfContentsClientContextValue {

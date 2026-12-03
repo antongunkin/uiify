@@ -787,6 +787,9 @@
     );
     --uiify-line-width: 0.12rem;
 
+    /* Print keeps the background-drawn segments and dots. */
+    print-color-adjust: exact;
+
     /* No color-scheme declaration: it inherits, so light-dark() colors and the
        live scrollbar follow the page theme. An explicit `inherit` is rewritten
        to `normal` by Lightning CSS in consumer bundlers such as Next. */
@@ -850,7 +853,11 @@
       100% calc((100% - 2rem) / 5);
   }
 
+  /* --uiify-line-stroke: border-drawn runs (steps, dashed series, gap bridges) match the
+     rotated segment bar's thickness. */
   .uiify-line-chart-point {
+    --uiify-line-stroke: calc(var(--uiify-line-width) * 2);
+
     color: var(--uiify-line-flat);
   }
 
@@ -1035,6 +1042,282 @@
     background: var(--uiify-line-axis);
     color: Canvas;
     transform: translateY(-50%);
+  }
+
+  /* Gap bridges are thinner and dashed, so a gap never reads as data. */
+  .uiify-line-chart-point[data-bridge] {
+    --uiify-line-stroke: var(--uiify-line-width);
+    --uiify-line-dash: dashed;
+  }
+
+  .uiify-line-chart-point[data-missing]::after {
+    display: none;
+  }
+
+  /* Series lists stack in one viewport: the grid is painted by the first only, and each list
+     takes its colour from the --chart-1…5 cycle unless the series sets
+     --uiify-line-series-color inline. Legend swatches and readout entries follow the same cycle. */
+  .uiify-line-chart-series ~ .uiify-line-chart-series {
+    background-image: none;
+  }
+
+  .uiify-line-chart-series > .uiify-line-chart-point {
+    color: var(--uiify-line-series-color);
+  }
+
+  .uiify-line-chart-series[data-dash="dashed"],
+  .uiify-line-chart-legend-item[data-dash="dashed"] {
+    --uiify-line-dash: dashed;
+  }
+
+  .uiify-line-chart-series[data-dash="dotted"],
+  .uiify-line-chart-legend-item[data-dash="dotted"] {
+    --uiify-line-dash: dotted;
+  }
+
+  .uiify-line-chart
+    :is(
+      .uiify-line-chart-series,
+      .uiify-line-chart-legend-item[data-kind="series"],
+      .uiify-line-chart-readout-series
+    ):nth-child(
+      5n + 1 of .uiify-line-chart-series,
+      [data-kind="series"],
+      .uiify-line-chart-readout-series
+    ) {
+    --uiify-line-series-color: var(--chart-1);
+  }
+
+  .uiify-line-chart
+    :is(
+      .uiify-line-chart-series,
+      .uiify-line-chart-legend-item[data-kind="series"],
+      .uiify-line-chart-readout-series
+    ):nth-child(
+      5n + 2 of .uiify-line-chart-series,
+      [data-kind="series"],
+      .uiify-line-chart-readout-series
+    ) {
+    --uiify-line-series-color: var(--chart-2);
+  }
+
+  .uiify-line-chart
+    :is(
+      .uiify-line-chart-series,
+      .uiify-line-chart-legend-item[data-kind="series"],
+      .uiify-line-chart-readout-series
+    ):nth-child(
+      5n + 3 of .uiify-line-chart-series,
+      [data-kind="series"],
+      .uiify-line-chart-readout-series
+    ) {
+    --uiify-line-series-color: var(--chart-3);
+  }
+
+  .uiify-line-chart
+    :is(
+      .uiify-line-chart-series,
+      .uiify-line-chart-legend-item[data-kind="series"],
+      .uiify-line-chart-readout-series
+    ):nth-child(
+      5n + 4 of .uiify-line-chart-series,
+      [data-kind="series"],
+      .uiify-line-chart-readout-series
+    ) {
+    --uiify-line-series-color: var(--chart-4);
+  }
+
+  .uiify-line-chart
+    :is(
+      .uiify-line-chart-series,
+      .uiify-line-chart-legend-item[data-kind="series"],
+      .uiify-line-chart-readout-series
+    ):nth-child(
+      5n of .uiify-line-chart-series,
+      [data-kind="series"],
+      .uiify-line-chart-readout-series
+    ) {
+    --uiify-line-series-color: var(--chart-5);
+  }
+
+  .uiify-line-chart-readout-series {
+    color: var(--uiify-line-series-color);
+  }
+
+  /* The time scale has no index slots, so only the horizontal value grid is drawn. */
+  .uiify-line-chart[data-x-scale="time"] .uiify-line-chart-points {
+    background-image: linear-gradient(to bottom, var(--uiify-line-grid) 1px, transparent 1px);
+    background-size: 100% 20%;
+  }
+
+  /* Dashed/dotted series and gap bridges on a linear curve: the rotated bar draws a border
+     instead of a fill, so the dash survives forced colors and print. */
+  .uiify-line-chart-series:is([data-dash="dashed"], [data-dash="dotted"])
+    > .uiify-line-chart-point::before,
+  .uiify-line-chart-point[data-bridge]::before {
+    box-sizing: border-box;
+    inset-block-start: calc(var(--uiify-line-prev-y) - var(--uiify-line-stroke) / 2);
+    block-size: var(--uiify-line-stroke);
+    border: 0 var(--uiify-line-dash, solid) currentcolor;
+    border-block-start-width: var(--uiify-line-stroke);
+    border-radius: 0;
+    background: none;
+  }
+
+  .uiify-line-chart-point[data-bridge]::before {
+    opacity: 0.7;
+  }
+
+  /* Step curves: the point box spans the previous x to this x; ::before is the L between the
+     two values (top min(prev-y, y), height |rise|, border-box so strokes meet the dots).
+     --uiify-line-rise > 0 means the value fell (y moves down). stepAfter draws the horizontal
+     run at the previous value and the vertical at this x; stepBefore draws the vertical at the
+     previous x and the run at this value. A flat run (rise 0) keeps only the top border. */
+  .uiify-line-chart:is([data-curve="stepAfter"], [data-curve="stepBefore"])
+    .uiify-line-chart-point::before {
+    --uiify-line-rising: max(0, sign(-1 * var(--uiify-line-rise, 0)));
+    --uiify-line-falling: max(0, sign(var(--uiify-line-rise, 0)));
+
+    box-sizing: border-box;
+    inset-block-start: calc(
+      var(--uiify-line-prev-y) + min(0, var(--uiify-line-rise, 0)) * 1% - var(--uiify-line-stroke) /
+        2
+    );
+    inset-inline-start: calc(var(--uiify-line-stroke) / -2);
+    inline-size: calc(100% + var(--uiify-line-stroke));
+    block-size: calc(abs(var(--uiify-line-rise, 0)) * 1% + var(--uiify-line-stroke));
+    border: 0 var(--uiify-line-dash, solid) currentcolor;
+    border-radius: 0;
+    background: none;
+    rotate: none;
+  }
+
+  .uiify-line-chart[data-curve="stepAfter"] .uiify-line-chart-point::before {
+    border-block-start-width: calc(var(--uiify-line-stroke) * (1 - var(--uiify-line-rising)));
+    border-block-end-width: calc(var(--uiify-line-stroke) * var(--uiify-line-rising));
+    border-inline-end-width: var(--uiify-line-stroke);
+  }
+
+  .uiify-line-chart[data-curve="stepBefore"] .uiify-line-chart-point::before {
+    border-block-start-width: calc(var(--uiify-line-stroke) * (1 - var(--uiify-line-falling)));
+    border-block-end-width: calc(var(--uiify-line-stroke) * var(--uiify-line-falling));
+    border-inline-start-width: var(--uiify-line-stroke);
+  }
+
+  /* Area fill (`area`): the point box clipped to the region under its incoming run. */
+  .uiify-line-chart-fill {
+    clip-path: polygon(0 var(--uiify-line-prev-y), 100% var(--uiify-line-y), 100% 100%, 0 100%);
+  }
+
+  .uiify-line-chart[data-curve="stepAfter"] .uiify-line-chart-fill {
+    clip-path: polygon(
+      0 var(--uiify-line-prev-y),
+      100% var(--uiify-line-prev-y),
+      100% 100%,
+      0 100%
+    );
+  }
+
+  .uiify-line-chart[data-curve="stepBefore"] .uiify-line-chart-fill {
+    clip-path: polygon(0 var(--uiify-line-y), 100% var(--uiify-line-y), 100% 100%, 0 100%);
+  }
+
+  /* Marks: `showMark={false}` hides every dot; a list keeps only the marked points' dots,
+     drawn larger with a ring. Active and selected points keep theirs. */
+  .uiify-line-chart[data-show-mark="none"] .uiify-line-chart-point::after,
+  .uiify-line-chart[data-show-mark="some"]
+    .uiify-line-chart-point:not(
+      [data-mark],
+      [data-point-selected],
+      [data-crosshair-active]
+    )::after {
+    display: none;
+  }
+
+  .uiify-line-chart[data-show-mark="some"] .uiify-line-chart-point[data-mark]::after {
+    outline: var(--uiify-line-width) solid color-mix(in srgb, currentcolor 35%, transparent);
+    outline-offset: var(--uiify-line-width);
+  }
+
+  /* A marked end point sits on the plot edge; without zoom or scrolling nothing needs clipping. */
+  .uiify-line-chart[data-show-mark="some"]:not([data-interactive])
+    :is(.uiify-line-chart-scroll-viewport, .uiify-line-chart-viewport) {
+    overflow: visible;
+  }
+
+  /* Reference areas and per-x hit buttons are placed by server-computed x percentages. */
+  .uiify-line-chart-area {
+    inset-inline-start: var(--uiify-line-area-start);
+    inline-size: calc(var(--uiify-line-area-end) - var(--uiify-line-area-start));
+  }
+
+  .uiify-line-chart-reference-line {
+    inset-block-start: var(--uiify-line-y);
+  }
+
+  .uiify-line-chart-hits > li {
+    display: contents;
+  }
+
+  .uiify-line-chart-hits .uiify-line-chart-point-hit {
+    inset-inline-start: var(--uiify-line-hit-start);
+    inline-size: calc(var(--uiify-line-hit-end) - var(--uiify-line-hit-start));
+  }
+
+  .uiify-line-chart-legend-swatch {
+    border-block-start-style: var(--uiify-line-dash, solid);
+    border-block-start-color: var(--uiify-line-series-color, currentcolor);
+  }
+
+  .uiify-line-chart-legend-item[data-kind="area"] > .uiify-line-chart-legend-swatch {
+    block-size: calc(var(--spacing) * 3);
+    border: 0;
+    background: color-mix(in srgb, currentcolor 18%, transparent);
+  }
+
+  .uiify-line-chart-legend-item[data-kind="reference-line"] > .uiify-line-chart-legend-swatch {
+    border-block-start-style: dashed;
+  }
+
+  /* Compact: a word-sized line. No grid; the root carries the colour (data-trend) and the
+     stroke is half the default chart's. */
+  .uiify-line-chart[data-variant="compact"] {
+    --uiify-line-width: calc(var(--spacing) / 4);
+  }
+
+  .uiify-line-chart[data-variant="compact"][data-trend="up"] {
+    color: var(--uiify-line-up);
+  }
+
+  .uiify-line-chart[data-variant="compact"][data-trend="down"] {
+    color: var(--uiify-line-down);
+  }
+
+  .uiify-line-chart[data-variant="compact"] .uiify-line-chart-points {
+    background-image: none;
+  }
+
+  .uiify-line-chart[data-variant="compact"] .uiify-line-chart-point {
+    color: inherit;
+  }
+
+  .uiify-line-chart[data-variant="compact"] .uiify-line-chart-point::after {
+    inline-size: calc(var(--uiify-line-width) * 5);
+    block-size: calc(var(--uiify-line-width) * 5);
+  }
+
+  /* Forced colors keep the background-drawn segments and dots as CanvasText (borders are
+     forced automatically), and reference areas get a dashed edge instead of a fill. */
+  @media (forced-colors: active) {
+    .uiify-line-chart-point::before,
+    .uiify-line-chart-point::after {
+      background-color: CanvasText;
+    }
+
+    .uiify-line-chart-area {
+      border-inline: var(--uiify-line-width) dashed CanvasText;
+      background: none;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -2090,6 +2373,41 @@
       0.75rem;
   }
 
+  /* Horizontal section links: geometry scoped by the root's orientation, and an underline drawn
+     as a border so that forced colours keep it. */
+  .uiify-table-of-contents[data-orientation="horizontal"] {
+    background-color: var(--background);
+    border-block-end: 1px solid var(--border);
+  }
+
+  .uiify-table-of-contents[data-orientation="horizontal"][data-stuck] {
+    box-shadow: var(--shadow-1);
+  }
+
+  .uiify-table-of-contents[data-orientation="horizontal"] .uiify-table-of-contents-list {
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 0.25rem;
+    list-style: none;
+    scrollbar-width: thin;
+  }
+
+  .uiify-table-of-contents[data-orientation="horizontal"] .uiify-table-of-contents-link {
+    position: relative;
+    box-sizing: border-box;
+    block-size: var(--uiify-toc-link-size, 2.75rem);
+    padding-inline: 0.75rem;
+  }
+
+  .uiify-table-of-contents[data-orientation="horizontal"]
+    .uiify-table-of-contents-link[data-selected]::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0.75rem;
+    border-block-end: var(--uiify-toc-line-thickness) solid var(--primary);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .uiify-table-of-contents-indicator {
       transition: none;
@@ -2563,5 +2881,277 @@
   .uiify-candle-chart-caption:lang(zh),
   .uiify-candle-chart-caption:lang(ar) {
     text-transform: none;
+  }
+}
+
+@layer components.uiify {
+  /* NavigationMenu trigger chevron is generated content (NativeSelect's clipped-fill chevron), so a
+     trigger needs no icon markup. It sits one step into the trigger's inline-end padding. */
+  .uiify-navigation-menu-trigger::after {
+    content: "";
+    flex: none;
+    inline-size: calc(var(--spacing) * 3.5);
+    block-size: calc(var(--spacing) * 3.5);
+    margin-inline-end: calc(var(--spacing) * -1);
+    background-color: var(--muted-foreground);
+    clip-path: polygon(25.9% 33.5%, 50% 57.6%, 74.1% 33.5%, 82.1% 41.5%, 50% 73.6%, 17.9% 41.5%);
+  }
+
+  /* Open state is readable only from the item: Content follows its Trigger, so no `peer-*`
+     variant reaches the trigger, and `aria-expanded` is absent before hydration. The open trigger
+     keeps the hover fill and turns its chevron. */
+  .uiify-navigation-menu-item:has(> :popover-open) > .uiify-navigation-menu-trigger {
+    background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+
+  .uiify-navigation-menu-item:has(> :popover-open) > .uiify-navigation-menu-trigger::after {
+    rotate: 180deg;
+  }
+
+  /* A dropdown keeps a one-step gap under its trigger. It is a variable that behavior.css reads,
+     so a stylesheet that layers behavior.css above the recipes still keeps the gap. */
+  .uiify-navigation-menu-content[data-align] {
+    --uiify-navigation-menu-offset: calc(var(--spacing) * 2);
+  }
+
+  /* A link inside a panel is a row. A relationship to the panel, which no variant can express
+     without matching any ancestor's `data-align`. The focus ring is inset because a panel is a
+     scroll box that would clip an outer one. */
+  .uiify-navigation-menu-content .uiify-navigation-menu-link {
+    --uiify-row-radius: --theme(--radius-lg);
+    --uiify-row-font: --theme(--text-sm);
+    --uiify-row-weight: --theme(--font-weight-normal);
+    --uiify-row-weight-current: --theme(--font-weight-medium);
+
+    display: grid;
+    gap: calc(var(--spacing) * 0.5);
+    min-block-size: 0;
+    padding-block: calc(var(--spacing) * 2);
+    padding-inline: calc(var(--spacing) * 3);
+    border-radius: var(--uiify-row-radius);
+    font-size: var(--uiify-row-font);
+    font-weight: var(--uiify-row-weight);
+    line-height: calc(var(--spacing) * 5);
+    white-space: normal;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    &[aria-current="page"] {
+      font-weight: var(--uiify-row-weight-current);
+    }
+
+    @media (any-hover: hover) and (any-pointer: fine) {
+      &:not([aria-current="page"]):hover {
+        background-color: color-mix(in oklab, var(--accent) 60%, transparent);
+        color: var(--accent-foreground);
+      }
+    }
+  }
+
+  /* The backdrop must darken the page in both themes and no semantic token is dark in both:
+     Dialog's scrim value in light, a deeper one in dark (owner decision 2026-12-02). It is painted
+     by generated content because behavior.css clears the backdrop button's own background. */
+  .uiify-navigation-menu-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: light-dark(rgb(0 0 0 / 30%), rgb(0 0 0 / 60%));
+  }
+
+  /* Enter: fade and a one-step slide with `@starting-style`. Exit animates only where `display`
+     and `overlay` transition discretely (Chromium); elsewhere the panel hides at once. The
+     backdrop is a child, so it fades with its panel. */
+  @media (prefers-reduced-motion: no-preference) {
+    .uiify-navigation-menu-trigger::after {
+      transition: rotate var(--duration-fast) var(--ease-out);
+    }
+
+    .uiify-navigation-menu-content {
+      transition:
+        opacity var(--duration-fast) var(--ease-out),
+        translate var(--duration-fast) var(--ease-out),
+        display var(--duration-fast) allow-discrete,
+        overlay var(--duration-fast) allow-discrete;
+    }
+
+    .uiify-navigation-menu-content:not(:popover-open) {
+      opacity: 0;
+      translate: 0 calc(var(--spacing) * -1);
+    }
+
+    @starting-style {
+      .uiify-navigation-menu-content:popover-open {
+        opacity: 0;
+        translate: 0 calc(var(--spacing) * -1);
+      }
+    }
+  }
+}
+
+@layer components.uiify {
+  /* The ring belongs to the chip when the chip is the target: around its transparent toggle input,
+     or around a remove control stretched over it. Both cross recipe parts; the stretch condition is
+     the one in behavior.css, so a chip with a second control keeps the ring on the control. */
+  .uiify-chip:has(> .uiify-chip-control:focus-visible),
+  .uiify-chip:not(
+      :has(
+        :is(
+          a[href],
+          button,
+          input:not([type="hidden"]),
+          select,
+          textarea,
+          summary,
+          label,
+          audio[controls],
+          video[controls],
+          [tabindex],
+          [contenteditable]
+        ):not(.uiify-chip-remove)
+      )
+    ):has(> .uiify-chip-remove:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: var(--ring-offset);
+  }
+
+  .uiify-chip:not(
+      :has(
+        :is(
+          a[href],
+          button,
+          input:not([type="hidden"]),
+          select,
+          textarea,
+          summary,
+          label,
+          audio[controls],
+          video[controls],
+          [tabindex],
+          [contenteditable]
+        ):not(.uiify-chip-remove)
+      )
+    )
+    > .uiify-chip-remove:focus-visible {
+    outline: none;
+  }
+
+  /* The non-colour cue of the selected state is generated content. Its empty alternative text keeps
+     it out of the accessible name; as text it stays visible in forced colors. */
+  .uiify-chip:is(
+      [aria-current]:not([aria-current="false"]),
+      [aria-pressed="true"],
+      :has(> .uiify-chip-control:checked)
+    )::before {
+    content: "✓" / "";
+  }
+
+  /* Forced colors replace the selected fill with the canvas, so checked would look unchecked.
+     System colors need the opt-out, which also removes the text backplate over the fill. */
+  @media (forced-colors: active) {
+    .uiify-chip:is(
+      [aria-current]:not([aria-current="false"]),
+      [aria-pressed="true"],
+      :has(> .uiify-chip-control:checked)
+    ) {
+      border-color: SelectedItem;
+      outline-color: Highlight;
+      background-color: SelectedItem;
+      color: SelectedItemText;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+@layer components.uiify {
+  /* Scroller geometry read by behavior.css (edge size for the shade and its animation range,
+     control size and inset for the controls), and ring room as a default bleed: an item
+     at either scroll end keeps its whole focus ring while content stays aligned with the column.
+     The inline `bleed` prop and a consumer `style` win. */
+  .uiify-scroller {
+    --uiify-scroller-edge-size: calc(var(--spacing) * 6);
+    --uiify-scroller-control-size: --theme(--spacing-control-sm);
+    --uiify-scroller-control-inset: var(--spacing);
+    --uiify-scroller-bleed-start: var(--spacing);
+    --uiify-scroller-bleed-end: var(--spacing);
+  }
+
+  /* The fade is the edge's own surface colour (a `bg-*` utility) cut by a mask whose direction
+     is logical, which gradient utilities cannot express. */
+  .uiify-scroller-edge {
+    mask-image: linear-gradient(var(--uiify-scroller-fade, to right), #000 15%, #0000);
+  }
+
+  .uiify-scroller-edge[data-edge="end"] {
+    --uiify-scroller-fade: to left;
+  }
+
+  .uiify-scroller-edge[data-edge="start"]:dir(rtl) {
+    --uiify-scroller-fade: to left;
+  }
+
+  .uiify-scroller-edge[data-edge="end"]:dir(rtl) {
+    --uiify-scroller-fade: to right;
+  }
+
+  /* The edges sit above the viewport: step them inside its inset focus ring. */
+  .uiify-scroller:has(> .uiify-scroller-viewport:focus-visible) > .uiify-scroller-edge {
+    margin: 2px;
+  }
+
+  /* With live controls the fade runs on past the control: solid under it, soft beside it. The
+     box matches the zone the client `focusin` rule keeps clear (edge size + control); behavior.css
+     reads the size for the shade's width and its animation range. */
+  .uiify-scroller:has(> .uiify-scroller-button:not([hidden])) {
+    @media not (pointer: coarse) {
+      --uiify-scroller-edge-size: calc(var(--spacing) * 6 + var(--uiify-scroller-control-size));
+    }
+  }
+
+  .uiify-scroller:has(> .uiify-scroller-button:not([hidden])) > .uiify-scroller-edge {
+    @media not (pointer: coarse) {
+      mask-image: linear-gradient(var(--uiify-scroller-fade, to right), #000 50%, #0000);
+    }
+  }
+
+  /* Live controls replace the scrollbar (Carousel precedent). Server HTML keeps it: the hidden
+     buttons do not match, so a row is never without both before hydration. */
+  .uiify-scroller:has(> .uiify-scroller-button:not([hidden])) > .uiify-scroller-viewport {
+    @media not (pointer: coarse) {
+      scrollbar-width: none;
+    }
+  }
+
+  /* Icon-less controls draw a chevron in the free pseudo-element, mirrored in RTL. */
+  .uiify-scroller > .uiify-scroller-button:empty::before {
+    all: unset;
+    content: "";
+    box-sizing: border-box;
+    inline-size: calc(var(--spacing) * 2);
+    block-size: calc(var(--spacing) * 2);
+    border: 0 solid currentcolor;
+    rotate: calc(-45deg * var(--uiify-scroller-turn, 1));
+    translate: calc(
+      var(--spacing) * 0.5 * var(--uiify-scroller-shift, 1) * var(--uiify-scroller-turn, 1)
+    );
+  }
+
+  .uiify-scroller > .uiify-scroller-button:dir(rtl) {
+    --uiify-scroller-turn: -1;
+  }
+
+  .uiify-scroller > .uiify-scroller-button[data-edge="start"]:empty::before {
+    border-block-start-width: 2px;
+    border-inline-start-width: 2px;
+  }
+
+  .uiify-scroller > .uiify-scroller-button[data-edge="end"] {
+    --uiify-scroller-shift: -1;
+  }
+
+  .uiify-scroller > .uiify-scroller-button[data-edge="end"]:empty::before {
+    border-block-end-width: 2px;
+    border-inline-end-width: 2px;
   }
 }

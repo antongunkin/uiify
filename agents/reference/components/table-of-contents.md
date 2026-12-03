@@ -14,11 +14,12 @@
 ## Exports
 
 - Runtime: `TableOfContents`, `TableOfContentsRoot`, `TableOfContentsTrigger`, `TableOfContentsRail`, `TableOfContentsIndicator`, `TableOfContentsContent`, `TableOfContentsList`, `TableOfContentsLink`
-- Types: `TableOfContentsLevel`, `TableOfContentsRootOwnProps`, `TableOfContentsRootProps`, `TableOfContentsTriggerOwnProps`, `TableOfContentsTriggerProps`, `TableOfContentsRailOwnProps`, `TableOfContentsRailProps`, `TableOfContentsIndicatorOwnProps`, `TableOfContentsIndicatorProps`, `TableOfContentsContentOwnProps`, `TableOfContentsContentProps`, `TableOfContentsListOwnProps`, `TableOfContentsListProps`, `TableOfContentsLinkOwnProps`, `TableOfContentsLinkProps`
+- Types: `TableOfContentsLevel`, `TableOfContentsOrientation`, `TableOfContentsRootOwnProps`, `TableOfContentsRootProps`, `TableOfContentsTriggerOwnProps`, `TableOfContentsTriggerProps`, `TableOfContentsRailOwnProps`, `TableOfContentsRailProps`, `TableOfContentsIndicatorOwnProps`, `TableOfContentsIndicatorProps`, `TableOfContentsContentOwnProps`, `TableOfContentsContentProps`, `TableOfContentsListOwnProps`, `TableOfContentsListProps`, `TableOfContentsLinkOwnProps`, `TableOfContentsLinkProps`
 
 ## Values
 
 - `TableOfContentsLevel`: `1 | 2 | 3 | 4 | 5 | 6`
+- `TableOfContentsOrientation`: `"vertical" | "horizontal"`
 
 ## Props and shapes
 
@@ -27,6 +28,7 @@
 | Member | Type | Required | Description |
 | --- | --- | --- | --- |
 | `children` | `ReactNode` | no |  |
+| `orientation` | `TableOfContentsOrientation` | no | Layout of the links. `horizontal` makes `List` a single row that scrolls sideways, for sticky section links; compose it from `List` and `Link` only. |
 
 ### TableOfContentsTriggerOwnProps
 
@@ -103,7 +105,7 @@
 | `root` | `HTMLElement` | yes |  |
 | `scrollTarget` | `string \| undefined` | no |  |
 | `contentTarget` | `string \| undefined` | no |  |
-| `offset` | `number` | yes |  |
+| `offset` | `number \| undefined` | no | Omitted: the scroller's `scroll-padding-top` in pixels, else 0. |
 | `onValueChange` | `(value: string \| null) => void` | yes |  |
 
 ### TableOfContentsObserver
@@ -112,6 +114,14 @@
 | --- | --- | --- | --- |
 | `refresh` | `() => void` | yes |  |
 | `destroy` | `() => void` | yes |  |
+
+### TableOfContentsStuckOptions
+
+| Member | Type | Required | Description |
+| --- | --- | --- | --- |
+| `root` | `HTMLElement` | yes |  |
+| `scrollTarget` | `string \| undefined` | no |  |
+| `onStuckChange` | `(stuck: boolean) => void` | yes |  |
 
 ### TableOfContentsClientRootOwnProps
 
@@ -126,7 +136,7 @@ Extends: `TableOfContentsRootOwnProps`
 | `scrollSpy` | `boolean` | no |  |
 | `scrollTarget` | `string` | no | Scroll-container element ID; omitted tracks the owning window. |
 | `contentTarget` | `string` | no | Content element ID used for target scope and end-of-content selection. |
-| `offset` | `number` | no |  |
+| `offset` | `number` | no | Distance in pixels from the scroller's top at which a section becomes current. Omitted: the scroller's `scroll-padding-top` when it resolves to pixels, else 0. |
 | `value` | `string \| null` | no |  |
 | `defaultValue` | `string \| null` | no |  |
 | `onValueChange` | `(value: string \| null) => void` | no |  |
@@ -179,7 +189,7 @@ Extends: `TableOfContentsRootOwnProps`
 - `TableOfContentsContentProps<TAs>`: `RenderableProps<TAs, TableOfContentsContentOwnProps, Record<string, never>, HTMLElement>`
 - `TableOfContentsListProps<TAs>`: `RenderableProps<TAs, TableOfContentsListOwnProps, Record<string, never>, HTMLElement>`
 - `TableOfContentsLinkProps<TAs>`: `RenderableProps<TAs, TableOfContentsLinkOwnProps, { selected: boolean }, HTMLAnchorElement>`
-- `TableOfContentsClientRootProps<TAs>`: `RenderableProps<TAs, TableOfContentsClientRootOwnProps, { value: string | null; open: boolean }, HTMLElement>`
+- `TableOfContentsClientRootProps<TAs>`: `RenderableProps<TAs, TableOfContentsClientRootOwnProps, { value: string | null; open: boolean; stuck: boolean }, HTMLElement>`
 
 ## Sub-entries
 

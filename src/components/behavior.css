@@ -6,6 +6,23 @@
 @layer ui.reset, ui.behavior, ui.tokens, ui.theme, app;
 
 @layer ui.behavior {
+  /* A horizontal table of contents is one row of links that scrolls sideways, with or without JS.
+     The negative scroll margin keeps focus inside a stuck row from scrolling the page under the
+     consumer's `scroll-padding-top`; it matters only when `--uiify-toc-link-size` is set. */
+  .uiify-table-of-contents[data-orientation="horizontal"] .uiify-table-of-contents-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    /* stylelint-disable-next-line logical-css/require-logical-properties -- Safari lacks overflow-inline. */
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .uiify-table-of-contents[data-orientation="horizontal"] .uiify-table-of-contents-link {
+    white-space: nowrap;
+    scroll-margin-block-start: calc(-1 * var(--uiify-toc-link-size, 0px));
+  }
+
   .uiify-aspect-ratio {
     display: block;
     position: relative;
@@ -44,6 +61,77 @@
     .uiify-header[data-placement="sticky"][data-state] {
       transition: translate 200ms ease-out;
     }
+  }
+
+  /* SkipLink: a standalone link or a group sits fixed at the inline-start corner above sticky
+     layers. Hidden it stays in Tab order and the a11y tree as a 1px clip with no padding, border
+     or margin (recipes add surfaces only in the revealed state). Keyboard focus reveals it;
+     `:active` keeps it painted while WebKit blurs the link on mousedown, so the click still
+     navigates. No transition: an animated reveal is invisible while it runs. The target gets
+     no scroll-margin: the page owns its sticky-header offset. */
+  .uiify-skip-link:not(.uiify-skip-link-group *),
+  .uiify-skip-link-group {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 50;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .uiify-skip-link:not(.uiify-skip-link-group *):is(:focus-visible, :active),
+  .uiify-skip-link-group:has(:focus-visible, :active) {
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  /* Chip: a chip whose only control is its remove control is one target — the control's
+     `::after` covers the chip. With another interactive element in the chip the stretch is off and
+     the control keeps its own box, never under 24×24 CSS pixels (WCAG 2.5.8). The control stays
+     unpositioned, so the stretch resolves against the chip. */
+  .uiify-chip {
+    position: relative;
+  }
+
+  .uiify-chip-remove:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+  }
+
+  .uiify-chip:not(
+      :has(
+        :is(
+          a[href],
+          button,
+          input:not([type="hidden"]),
+          select,
+          textarea,
+          summary,
+          label,
+          audio[controls],
+          video[controls],
+          [tabindex],
+          [contenteditable]
+        ):not(.uiify-chip-remove)
+      )
+    )
+    > .uiify-chip-remove::after {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0;
+    content: "";
   }
 
   /* Closed popovers and dialogs stay hidden even when a recipe or `className` sets display (the
@@ -149,6 +237,71 @@
   [data-positioning="native"][data-side="left"][data-align="end"] {
     align-self: end;
     position-area: left span-top;
+  }
+
+  /*
+   * NavigationMenu. A full-width panel anchors to the Header that contains the menu, or to the
+   * menu itself when no Header does. It must be the default anchor (`position-anchor`): only that
+   * one tracks a sticky header once it sticks. `anchor-scope` keeps each name inside its own
+   * subtree, so two headers or menus never share it; a menu inside a Header declares no name,
+   * otherwise the later element (the menu) would win.
+   */
+  .uiify-header:has(.uiify-navigation-menu),
+  .uiify-navigation-menu:not(.uiify-header *) {
+    anchor-name: --uiify-navigation-menu;
+    anchor-scope: --uiify-navigation-menu;
+  }
+
+  /* Panels live in the top layer; `100%` is the position-area cell, so a long panel stops at the
+     viewport end and scrolls inside. A style sets the gap under the trigger through the offset
+     variable; behavior.css reads it but does not set it. */
+  .uiify-navigation-menu-content {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    margin-block-start: var(--uiify-navigation-menu-offset, 0);
+    max-block-size: calc(100% - var(--uiify-navigation-menu-offset, 0%));
+    overflow: auto;
+  }
+
+  /* Dropdown panels use the trigger as their implicit anchor; logical keywords mirror in RTL. */
+  .uiify-navigation-menu-content[data-align="start"] {
+    position-area: block-end span-inline-end;
+  }
+
+  .uiify-navigation-menu-content[data-align="center"] {
+    position-area: block-end;
+  }
+
+  .uiify-navigation-menu-content[data-align="end"] {
+    position-area: block-end span-inline-start;
+  }
+
+  .uiify-navigation-menu-content[data-full-width] {
+    position-anchor: --uiify-navigation-menu;
+    position-area: block-end span-all;
+    justify-self: stretch;
+    inline-size: auto;
+  }
+
+  /* A scroll box would clip the backdrop that hangs below the panel. */
+  .uiify-navigation-menu-content:has(> .uiify-navigation-menu-backdrop) {
+    overflow: visible;
+  }
+
+  /* The backdrop is a hide invoker inside the top-layer panel: it covers the page from the panel's
+     bottom edge down, above any page stacking, and its press closes the panel without reaching the
+     page. Its native button chrome is removed so the unstyled shield stays invisible. */
+  .uiify-navigation-menu-backdrop {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    block-size: 100dvb;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    appearance: none;
   }
 
   /*
@@ -354,6 +507,131 @@
       > .uiify-carousel-slide {
       transition: opacity var(--uiify-carousel-fade-duration, 300ms) ease;
     }
+  }
+
+  /* Scroller: a native inline scroll row. Bleed values arrive on the root (inline, or the style's
+     default); they do not inherit, so a nested row never takes its parent's, and the parts read
+     them explicitly. A `%` value is invalid here and falls back to 0. The style supplies the
+     edge size (0 headless). */
+  @property --uiify-scroller-bleed-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --uiify-scroller-bleed-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .uiify-scroller {
+    position: relative;
+    min-inline-size: 0;
+    timeline-scope: --uiify-scroller;
+  }
+
+  .uiify-scroller > :is(.uiify-scroller-viewport, .uiify-scroller-edge, .uiify-scroller-button) {
+    --uiify-scroller-bleed-start: inherit;
+    --uiify-scroller-bleed-end: inherit;
+  }
+
+  .uiify-scroller > .uiify-scroller-viewport {
+    display: flex;
+    min-inline-size: 0;
+    overflow-inline: auto;
+    overflow-block: hidden;
+    overscroll-behavior-inline: contain;
+    margin-inline: calc(-1 * var(--uiify-scroller-bleed-start))
+      calc(-1 * var(--uiify-scroller-bleed-end));
+    padding-inline: var(--uiify-scroller-bleed-start) var(--uiify-scroller-bleed-end);
+    scroll-padding-inline: var(--uiify-scroller-bleed-start) var(--uiify-scroller-bleed-end);
+    scroll-timeline: --uiify-scroller inline;
+  }
+
+  /* Direct children are the items: they keep their size (a table stays max-content wide). */
+  .uiify-scroller > .uiify-scroller-viewport > * {
+    flex: none;
+  }
+
+  .uiify-scroller[data-snap="proximity"] > .uiify-scroller-viewport {
+    scroll-snap-type: inline proximity;
+  }
+
+  .uiify-scroller[data-snap="mandatory"] > .uiify-scroller-viewport {
+    scroll-snap-type: inline mandatory;
+  }
+
+  .uiify-scroller[data-snap] > .uiify-scroller-viewport > * {
+    scroll-snap-align: start;
+  }
+
+  /* Shades over the viewport's visible box, shown while there is more to scroll on their side.
+     No overflow leaves the timeline inactive, so both stay transparent; engines without
+     scroll-driven animations show none. Scroll-linked state, so reduced motion keeps it. Later
+     in the tree than the viewport, they paint above its items without a z-index. */
+  .uiify-scroller > .uiify-scroller-edge {
+    position: absolute;
+    inset-block: 0;
+    inline-size: var(--uiify-scroller-edge-size, 0);
+    pointer-events: none;
+    opacity: 0;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --uiify-scroller;
+  }
+
+  .uiify-scroller > .uiify-scroller-edge[data-edge="start"] {
+    inset-inline-start: calc(-1 * var(--uiify-scroller-bleed-start));
+    animation-name: uiify-scroller-edge-start;
+    animation-range: 0 var(--uiify-scroller-edge-size, 0);
+  }
+
+  .uiify-scroller > .uiify-scroller-edge[data-edge="end"] {
+    inset-inline-end: calc(-1 * var(--uiify-scroller-bleed-end));
+    animation-name: uiify-scroller-edge-end;
+
+    /* 1px short of 100%: Chromium in RTL stops that far from the end its timeline measures. */
+    animation-range: calc(100% - var(--uiify-scroller-edge-size, 0px)) calc(100% - 1px);
+  }
+
+  @keyframes uiify-scroller-edge-start {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes uiify-scroller-edge-end {
+    from {
+      opacity: 1;
+    }
+  }
+
+  /* Client controls overlay the shades, `--uiify-scroller-control-inset` inside the visible box.
+     At an end a control stays rendered, focusable and in the accessibility tree; it only turns
+     transparent and lets clicks through until keyboard focus. */
+  .uiify-scroller > .uiify-scroller-button {
+    position: absolute;
+    inset-block: 0;
+    block-size: fit-content;
+    margin-block: auto;
+  }
+
+  .uiify-scroller > .uiify-scroller-button[data-edge="start"] {
+    inset-inline-start: calc(
+      var(--uiify-scroller-control-inset, 0px) - var(--uiify-scroller-bleed-start)
+    );
+  }
+
+  .uiify-scroller > .uiify-scroller-button[data-edge="end"] {
+    inset-inline-end: calc(
+      var(--uiify-scroller-control-inset, 0px) - var(--uiify-scroller-bleed-end)
+    );
+  }
+
+  .uiify-scroller > .uiify-scroller-button[aria-disabled="true"]:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .uiify-virtual-scroll {
