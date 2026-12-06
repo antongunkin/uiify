@@ -4,19 +4,8 @@
 - Never style UIify internals: no `.uiify-*` or `[data-ui-*]` selectors and no `--control-*`/`--uiify-*` variables in the project's CSS, `className` or `style`; `check-screens` fails on them. Change the instance's `className` or props, or ask before changing a shadcn/Tailwind theme token (`--primary`, `--radius`).
 - Take component names and props from the catalog below. Do not read the package types for them.
 - Before composing a piece the catalog has no part for (a footer, a card form, a configurator), read `node_modules/@gunkin/uiify/agents/examples/index.md` and start from the closest example.
-- A feature with several designs keeps its slots in one contract; switching designs never changes the page:
-  - `contract.ts`: `export type PaywallSlots = { title: string; plans: readonly ReactElement[]; faq?: ReactNode };`, a plain object type (no `&`, `extends` or `interface`). A slot the designs put inside a text part (`Heading`, `Text`, `EmptyTitle`, `Button`…) is `string`: the design picks the part. Any other slot is `ReactNode`, rendered bare or in a layout part; a repeated slot is `readonly ReactElement[]`. No state flags.
-  - `designs/<name>.tsx`: `export default function Compact({ title, plans, faq }: PaywallSlots)`. Destructure and render every slot, optional ones too; no `...rest`, no props type of its own.
-  - Wrap an optional slot only under a condition: `{faq && <Card>{faq}</Card>}`; a bare wrapper renders empty without it.
-  - Render a repeated slot directly in its container: `<Stack gap="md">{plans}</Stack>`. If each row needs a wrapper, write `key={plan.key ?? index}`, never `key={plan.key}`.
-  - `sample.tsx`: one object per state, `export const full = { ... } satisfies PaywallSlots;`.
-  - `designs/index.ts` lists every design: `export const designs = { compact, split } satisfies Record<string, FC<PaywallSlots>>;`. Only the preview imports it.
-  - `active.ts` picks the product's design: `import design from "./designs/compact"; const active: FC<PaywallSlots> = design; export default active;`. Switch designs by changing that import only; never import `./designs` there, it puts every design into the bundle.
-  - Every design of a feature posts its forms to the same `action` and `method`.
-  - To show the designs, read `.agents/skills/uiify/references/guides/preview.md`.
-  - Never delete a design that is not connected; the person decides.
-- Roles. To create, change or choose a feature as the PM, read `.agents/skills/uiify/references/guides/feature.md`; to connect, extend or ship one as the developer, read `feature-dev.md` next to it. The role comes from the request or a `uiify role:` line in the person's own instructions; without either, work as the developer. Do not ask.
+- A screen is one file, `<dir>/<name>.tsx`: a component that takes its texts and data as props and has no data fetching. Pieces that screens share go to `<dir>/parts/`. The route loads the data and renders the screen.
+- A feature with several designs is a folder with `contract.ts`. Create one only when the person asks to compare, switch or test designs of a screen, or works as the PM. Before creating or changing one, read `.agents/skills/uiify/references/guides/designs.md`; then `feature.md` next to it for the PM, `feature-dev.md` for the developer. The role comes from the request or a `uiify role:` line in the person's own instructions; without either, work as the developer. Do not ask.
 - A request about a selected element (from a visual editor): first read `.agents/skills/uiify/references/guides/visual-edits.md`.
-- The project's `tsconfig` has `strict` and `noUnusedParameters`; without them `tsc` misses a slot that a design takes but does not render.
 - When the edits are done, run `node .agents/skills/uiify/scripts/check-screens.mjs <dir>` once: it runs the project's `tsc` too and ends with `screens: ok, tsc: ok`.
 - Report a check as passed only if you ran it in this session. When the checks pass, answer in one line.

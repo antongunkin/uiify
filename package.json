@@ -1,6 +1,6 @@
 {
   "name": "@gunkin/uiify",
-  "version": "0.0.38-alpha",
+  "version": "0.0.1-alpha",
   "description": "Native-first, accessible React 19 components that work before hydration.",
   "keywords": [
     "accessibility",
@@ -52,9 +52,6 @@
       ],
       "elements/*": [
         "dist/elements/*"
-      ],
-      "ai": [
-        "dist/ai/index.d.ts"
       ]
     }
   },
@@ -111,17 +108,11 @@
     "./styles/uiify.css": "./dist/styles/uiify.css",
     "./styles/uiify.scoped.css": "./dist/styles/uiify.scoped.css",
     "./styles/uiify/*.css": "./dist/styles/uiify/*.css",
-    "./ai": {
-      "types": "./dist/ai/index.d.ts",
-      "import": "./dist/ai/index.js"
-    },
     "./styles": "./dist/styles/index.css",
     "./styles/index.css": "./dist/styles/index.css",
     "./styles.css": "./dist/styles/index.css",
     "./styles/tokens": "./dist/styles/tokens.css",
     "./styles/tokens.css": "./dist/styles/tokens.css",
-    "./styles/tailwind": "./dist/styles/tailwind-legacy.css",
-    "./styles/tailwind.css": "./dist/styles/tailwind-legacy.css",
     "./styles/layout": "./dist/styles/layout.css",
     "./styles/layout.css": "./dist/styles/layout.css",
     "./styles/controls": "./dist/styles/controls.css",
@@ -154,7 +145,7 @@
     "lint": "oxlint --config .oxlintrc.json bin src scripts",
     "stylelint": "stylelint \"src/**/*.css\"",
     "check:layout-reads": "node scripts/check-banned-layout-reads.mjs",
-    "check:package": "publint . && attw --pack . --profile esm-only --exclude-entrypoints ./components/behavior.css ./behavior.css ./tailwind.css ./themes/*.css ./styles/uiify.css ./styles/uiify.scoped.css ./styles/uiify/*.css ./elements/behavior.css ./styles ./styles/index.css ./styles.css ./styles/tokens ./styles/tokens.css ./styles/tailwind ./styles/tailwind.css ./styles/layout ./styles/layout.css ./styles/controls ./styles/controls.css ./styles/reset ./styles/reset.css",
+    "check:package": "publint . && attw --pack . --profile esm-only --exclude-entrypoints ./components/behavior.css ./behavior.css ./tailwind.css ./themes/*.css ./styles/uiify.css ./styles/uiify.scoped.css ./styles/uiify/*.css ./elements/behavior.css ./styles ./styles/index.css ./styles.css ./styles/tokens ./styles/tokens.css ./styles/layout ./styles/layout.css ./styles/controls ./styles/controls.css ./styles/reset ./styles/reset.css",
     "verify:tarball": "node scripts/verify-tarball.mjs",
     "check": "npm run format:check && npm run lint && npm run stylelint && npm run typecheck && npm run build && npm test && npm run check:layout-reads && npm run check:package && npm run size",
     "release:check": "npm run check && npm run verify:tarball",

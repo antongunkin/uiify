@@ -68,7 +68,7 @@ describe("one layout declaration compiler", () => {
     const result = layoutTailwindClasses("Stack", { direction: { md: "inline", lg: "block" } });
     expect(result).toContain("@min-[48rem]:[&>");
     expect(result).toContain(":[max-inline-size:revert-layer]");
-    expect(result).toContain("@min-[72rem]:[&>");
+    expect(result).toContain("@min-[64rem]:[&>");
     expect(result).toContain(":[max-inline-size:none]");
   });
   it("keeps approved type defaults and semantic-independent responsive appearance in both outputs", () => {
@@ -106,7 +106,7 @@ describe("one layout declaration compiler", () => {
     expect(result.base).not.toHaveProperty("font-family");
     expect(result.base).not.toHaveProperty("letter-spacing");
     expect(layoutTailwindClasses("Heading", { size: { lg: "4xl" } })).toContain(
-      "@min-[72rem]:[font-size:var(--text-4xl,_2.25rem)]",
+      "@min-[64rem]:[font-size:var(--text-4xl,_2.25rem)]",
     );
   });
   it("puts text sizes on Tailwind's scale, read from the host's --text-* (M13 D3)", () => {

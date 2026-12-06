@@ -29,7 +29,7 @@
       "fixture": "element-popover",
       "docs": "/elements/native-popover",
       "consumers": ["popover"],
-      "cssRules": ["[popover]:not(:popover-open) { display: none !important; }"]
+      "cssRules": ["[popover]:not(:popover-open, .uiify-sidebar) { display: none !important; }"]
     },
     "native-details": {
       "native": "details/summary",

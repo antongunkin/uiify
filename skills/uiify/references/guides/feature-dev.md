@@ -1,5 +1,7 @@
 # A feature for the developer
 
+The file rules of a feature are in `designs.md` next to this file; read it first.
+
 The developer may write everything. Read the feature's `brief.md` first: its `Open requests` are yours.
 
 ## Connect

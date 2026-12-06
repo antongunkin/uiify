@@ -2,7 +2,7 @@
   {
     "name": "behavior.css",
     "path": "dist/components/behavior.css",
-    "limit": "2780 B"
+    "limit": "3930 B"
   },
   {
     "name": "enhance",
@@ -18,7 +18,7 @@
   {
     "name": "root convenience export",
     "path": "dist/index.js",
-    "limit": "51630 B",
+    "limit": "63230 B",
     "import": "*"
   },
   {
@@ -214,6 +214,12 @@
     "import": "*"
   },
   {
+    "name": "tree",
+    "path": "dist/components/tree.js",
+    "limit": "7110 B",
+    "import": "*"
+  },
+  {
     "name": "file-upload",
     "path": "dist/components/file-upload.js",
     "limit": "2370 B",
@@ -222,7 +228,7 @@
   {
     "name": "color-picker",
     "path": "dist/components/color-picker.js",
-    "limit": "1460 B",
+    "limit": "2870 B",
     "import": "*"
   },
   {
@@ -284,7 +290,7 @@
   {
     "name": "form",
     "path": "dist/components/form.js",
-    "limit": "240 B",
+    "limit": "260 B",
     "import": "*"
   },
   {
@@ -386,7 +392,19 @@
   {
     "name": "scroller/client",
     "path": "dist/components/scroller/client.js",
-    "limit": "1830 B",
+    "limit": "1840 B",
+    "import": "*"
+  },
+  {
+    "name": "sidebar",
+    "path": "dist/components/sidebar.js",
+    "limit": "1810 B",
+    "import": "*"
+  },
+  {
+    "name": "sidebar/client",
+    "path": "dist/components/sidebar/client.js",
+    "limit": "2880 B",
     "import": "*"
   },
   {
@@ -399,6 +417,24 @@
     "name": "badge",
     "path": "dist/components/badge.js",
     "limit": "250 B",
+    "import": "*"
+  },
+  {
+    "name": "kbd",
+    "path": "dist/components/kbd.js",
+    "limit": "470 B",
+    "import": "*"
+  },
+  {
+    "name": "resizable",
+    "path": "dist/components/resizable.js",
+    "limit": "4500 B",
+    "import": "*"
+  },
+  {
+    "name": "typography",
+    "path": "dist/components/typography.js",
+    "limit": "1230 B",
     "import": "*"
   },
   {

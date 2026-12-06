@@ -13,6 +13,12 @@ export type PolymorphicProps<TAs extends ElementType, OwnProps extends object> =
   };
 
 export interface RenderCallbackProps<TState, TElement extends Element> {
+  /**
+   * Draws the part's element yourself: spread `props` (handlers, ARIA, ids, ref) onto the DOM element. `props.className`
+   * carries the part's look: a trigger that looks like a Button (Tooltip, HoverCard, DropdownMenu, FileUpload) hands
+   * over the Button's `uiify-button`, so a plain `<button {...props} />` still looks like one. An element with a look of
+   * its own drops it: `render={({ className: _button, ...props }) => <SidebarMenuButton {...props} />}`.
+   */
   render: (
     props: Record<string, unknown> & { ref?: Ref<TElement> },
     state: TState,

@@ -50,9 +50,9 @@
     "typography": {
       "tier": 0,
       "state": "none",
-      "element": "p/h1-h6",
+      "element": "p/h1-h6/code",
       "status": "pending",
-      "note": "Stateless Text and Heading; semantic tag independent of token-based optional appearance."
+      "note": "Stateless Text and Heading, and Code (inline `code`); semantic tag independent of token-based optional appearance."
     },
     "accordion": {
       "tier": 0,
@@ -431,11 +431,11 @@
     "color-picker": {
       "tier": 1,
       "state": "S1",
-      "element": "input[type=color]",
+      "element": "input[type=text] + input[type=color]",
       "sizeNow": "n/a",
       "sizeTarget": "1 kB",
       "status": "done",
-      "clientDoes": "synchronizes the displayed CSS value and preview with the native color input; the browser owns the OS picker UI."
+      "clientDoes": "synchronizes the displayed CSS value and preview with the native color input; the browser owns the OS picker UI. In editable mode: validates the typed CSS color, keeps the swatch and the native field in sync with it, adopts edits made before hydration."
     },
     "virtual-scroll": {
       "tier": 2,
@@ -478,6 +478,16 @@
       "clientDoes": "previous/next buttons with aria-disabled ends, focused items scrolled clear of edges and controls, aria-current item kept in view",
       "note": "Root entry is server-pure: native inline scrolling, scroll-driven edge shades, bleed and snap are CSS; a name makes the viewport a focusable region. /client adds optional named previous/next buttons (hidden until hydration, tabindex -1), focus clearance and keep-current-in-view."
     },
+    "sidebar": {
+      "tier": 0,
+      "state": "S1",
+      "element": "nav + input[type=checkbox][role=switch] + [popover] + details",
+      "clientDefault": false,
+      "sizeTarget": "0 kB (root entry); <= 1 kB (client entry, brotli)",
+      "clientDoes": "Ctrl/Cmd+B, open/onOpenChange, cookie write, sheet close on focus-out/navigation/resize, aria-expanded on the narrow opener",
+      "sizeNow": "1.78 kB brotli (root entry: 24 parts and native-details; over the 1.2 kB target); 2.82 kB brotli (client entry, includes the re-exported server parts; client code about 1.05 kB, over the 1 kB target)",
+      "status": "done"
+    },
     "aspect-ratio": {
       "tier": 0,
       "state": "none",
@@ -493,6 +503,22 @@
       "element": "span",
       "sizeTarget": "0 kB",
       "status": "done"
+    },
+    "kbd": {
+      "tier": 0,
+      "state": "none",
+      "element": "kbd > kbd",
+      "sizeTarget": "0 kB",
+      "status": "done"
+    },
+    "resizable": {
+      "tier": 2,
+      "state": "none",
+      "element": "div[flex] > div[panel] + div[handle: role=separator after hydration]",
+      "sizeTarget": "<= 3 kB brotli (D1), <= 4 kB with collapse",
+      "status": "pending",
+      "clientDoes": "pointer and keyboard resizing, ARIA values, double-click reset, Escape restore, controlled layout; collapse (D2)",
+      "ariaGap": "before hydration the handle is aria-hidden and not focusable; layout, limits and window resizing are CSS"
     },
     "chip": {
       "tier": 0,
@@ -583,6 +609,16 @@
       "element": "dl + dt + dd",
       "sizeTarget": "0 kB",
       "status": "done"
+    },
+    "tree": {
+      "tier": 2,
+      "state": "S1",
+      "element": "ul > li > details/summary (SSR) \u2192 ul[role=tree] > li[role=treeitem] (client)",
+      "sizeTarget": "<= 9 kB brotli",
+      "sizeNow": "6.96 kB brotli (client entry)",
+      "status": "done",
+      "clientDoes": "flat role=tree rows, roving focus, selection (single/multiple), expansion state, typeahead, Alt-arrow moves, HTML drag and drop reordering with drop indicator, auto-expand and auto-scroll, live move announcements",
+      "note": "Before hydration nested lists with native details branches expand and links work without JavaScript; selection, arrows and reordering need hydration."
     }
   }
 }

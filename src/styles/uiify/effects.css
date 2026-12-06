@@ -397,6 +397,16 @@
     );
   }
 
+  /* Kbd: a consumer icon sits at key text size. A child-by-tag rule (with `label` the glyph is
+     wrapped in the symbol span) that utilities cannot express, and preflight makes svg block. */
+  .uiify-kbd > svg,
+  .uiify-kbd > .uiify-kbd-symbol > svg {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: -0.125em;
+  }
+
   /* Status symbols mix a semantic tone with the opaque card foreground. Each root
      resets the tone so nested alerts do not inherit the enclosing alert's variant. */
   .uiify-alert {
@@ -1871,14 +1881,11 @@
     block-size: 100%;
   }
 
-  .uiify-menu-item:is(:hover, :focus-visible, [data-highlighted]) .uiify-menu-item-description {
-    color: inherit;
-    opacity: 0.8;
-  }
-
+  /* A highlighted row's secondary text takes the row's accent colour at full strength: opacity
+     on 12px text fell below AA (3.8-4.3:1 on accent) and also dimmed Kbd keys in the shortcut. */
+  .uiify-menu-item:is(:hover, :focus-visible, [data-highlighted]) .uiify-menu-item-description,
   .uiify-menu-item:is(:hover, :focus-visible, [data-highlighted]) .uiify-menu-shortcut {
     color: inherit;
-    opacity: 0.85;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -1938,19 +1945,42 @@
     background: linear-gradient(var(--uiify-color-picker-value), var(--uiify-color-picker-value));
   }
 
-  .uiify-color-picker-surface:has(> .uiify-color-picker-native-input:focus-visible)
+  .uiify-color-picker:not([data-editable])
+    .uiify-color-picker-surface:has(> .uiify-color-picker-native-input:focus-visible)
     > .uiify-color-picker-control {
     border-color: var(--primary);
   }
 
-  .uiify-color-picker-surface:has(
+  .uiify-color-picker:not([data-editable])
+    .uiify-color-picker-surface:has(
       > .uiify-color-picker-native-input[aria-invalid="true"]:focus-visible
     )
     > .uiify-color-picker-control {
     border-color: var(--destructive);
   }
 
-  .uiify-color-picker-surface:has(> .uiify-color-picker-native-input:disabled)
+  /* Editable: the native field shrinks to the swatch; the text field keeps its own focus style. */
+  .uiify-color-picker[data-editable] .uiify-color-picker-native-input {
+    inset-block: 0;
+    inset-inline: auto 11px;
+    inline-size: 24px;
+    block-size: 24px;
+    margin-block: auto;
+    border-radius: var(--radius-2xl);
+  }
+
+  .uiify-color-picker[data-editable] .uiify-color-picker-control:enabled {
+    cursor: text;
+  }
+
+  .uiify-color-picker[data-editable]
+    .uiify-color-picker-surface:has(> .uiify-color-picker-native-input:focus-visible)::after {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .uiify-color-picker:not([data-editable])
+    .uiify-color-picker-surface:has(> .uiify-color-picker-native-input:disabled)
     > .uiify-color-picker-control {
     cursor: not-allowed;
   }
@@ -3153,5 +3183,313 @@
   .uiify-scroller > .uiify-scroller-button[data-edge="end"]:empty::before {
     border-block-end-width: 2px;
     border-inline-end-width: 2px;
+  }
+}
+
+/*
+ * Sidebar (concept docs/research/2026-12-05-sidebar/concept/, accepted). Rules that need behavior's
+ * fixed 48rem, parent/sibling relations, generated content or multi-property motion.
+ */
+@layer components.uiify {
+  /* Row content is consumer markup, so no part class reaches it (Menu precedent
+     `.uiify-menu-item-icon > svg`): icons are 16px and never shrink; text spans truncate. A
+     consumer size utility on an icon or logo still wins (utilities layer). */
+  .uiify-sidebar-menu-button > svg,
+  .uiify-sidebar-menu-trigger > svg,
+  .uiify-sidebar-menu-sub-button > svg {
+    flex: none;
+    inline-size: calc(var(--spacing) * 4);
+    block-size: calc(var(--spacing) * 4);
+  }
+
+  .uiify-sidebar-menu-button > span:not(.uiify-sidebar-menu-badge),
+  .uiify-sidebar-menu-trigger > span:not(.uiify-sidebar-menu-badge),
+  .uiify-sidebar-menu-sub-button > span:not(.uiify-sidebar-menu-badge) {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Chevron (NavigationMenu's clipped-fill polygon) at a trigger's inline end: down when open,
+     toward the inline end when closed (mirrored in RTL). Open state is the parent details'
+     `[open]`, and the mark is generated content. */
+  .uiify-sidebar-group-trigger::after,
+  .uiify-sidebar-menu-trigger::after {
+    content: "";
+    flex: none;
+    inline-size: calc(var(--spacing) * 4);
+    block-size: calc(var(--spacing) * 4);
+    background-color: var(--muted-foreground);
+    clip-path: polygon(25.9% 33.5%, 50% 57.6%, 74.1% 33.5%, 82.1% 41.5%, 50% 73.6%, 17.9% 41.5%);
+  }
+
+  .uiify-sidebar-group-trigger:not(:has(> .uiify-sidebar-menu-badge))::after,
+  .uiify-sidebar-menu-trigger:not(:has(> .uiify-sidebar-menu-badge))::after {
+    margin-inline-start: auto;
+  }
+
+  .uiify-sidebar-group:not([open]) > .uiify-sidebar-group-trigger::after,
+  .uiify-sidebar-menu-collapsible:not([open]) > .uiify-sidebar-menu-trigger::after {
+    rotate: -90deg;
+  }
+
+  .uiify-sidebar-group:not([open]) > .uiify-sidebar-group-trigger:dir(rtl)::after,
+  .uiify-sidebar-menu-collapsible:not([open]) > .uiify-sidebar-menu-trigger:dir(rtl)::after {
+    rotate: 90deg;
+  }
+
+  /* Row actions are the row's siblings, so their place in the row is a relationship through the
+     item. An action that is always shown reserves the row's end (24px action + 4px offset + 8px
+     clear = 36px); `showOnHover` (fine pointers only) appears while its item is hovered or holds
+     focus and covers the in-row badge's place. */
+  .uiify-sidebar-menu-item:has(> .uiify-sidebar-menu-action:not([data-show-on-hover]))
+    > :is(.uiify-sidebar-menu-button, .uiify-sidebar-menu-trigger) {
+    padding-inline-end: calc(var(--spacing) * 9);
+  }
+
+  @media (any-hover: hover) and (any-pointer: fine) {
+    .uiify-sidebar-menu-action[data-show-on-hover]:not([aria-expanded="true"]) {
+      opacity: 0;
+    }
+
+    .uiify-sidebar-menu-item:is(:hover, :focus-within) .uiify-sidebar-menu-action {
+      opacity: 1;
+    }
+
+    .uiify-sidebar-menu-item:is(:hover, :focus-within):has(
+        .uiify-sidebar-menu-action[data-show-on-hover]
+      )
+      > .uiify-sidebar-menu-button
+      > .uiify-sidebar-menu-badge {
+      opacity: 0;
+    }
+  }
+
+  @media not ((any-hover: hover) and (any-pointer: fine)) {
+    .uiify-sidebar-menu-item:has(.uiify-sidebar-menu-action[data-show-on-hover])
+      > .uiify-sidebar-menu-button {
+      padding-inline-end: calc(var(--spacing) * 9);
+    }
+  }
+
+  /* A badge placed beside the row (shadcn placement) sits at the row's end over the 32px row: a
+     sibling relation through the item. It is not part of the row's name, unlike an in-row badge. */
+  .uiify-sidebar-menu-item > .uiify-sidebar-menu-badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: calc(var(--spacing) * 2);
+    display: flex;
+    align-items: center;
+    block-size: calc(var(--spacing) * 8);
+    pointer-events: none;
+  }
+
+  /* A group inside a group (canvas features, Blocks) adds no second inset, and its heading reads
+     as a sub-heading (foreground, not muted): an ancestor relation between two parts. */
+  .uiify-sidebar-group .uiify-sidebar-group {
+    padding: 0;
+  }
+
+  .uiify-sidebar-group
+    .uiify-sidebar-group
+    > :is(.uiify-sidebar-group-label, .uiify-sidebar-group-trigger) {
+    color: var(--foreground);
+  }
+
+  /* Icon rail: every row size (`sm`, default, `lg`) becomes the same 32px square, the icon centred
+     by an 8px padding (`lg`: none, its 32px logo or avatar fills it). Collapse state is behavior,
+     but behavior.css sits below the recipe layer, whose `block-7`, `block-12` and `p-2` would win. */
+  @media (width >= 48rem) {
+    .uiify-sidebar-provider:has(.uiify-sidebar-trigger-input[data-side="start"]:not(:checked))
+      > .uiify-sidebar[data-side="start"][data-collapsible="icon"]:not(:popover-open)
+      :is(.uiify-sidebar-menu-button, .uiify-sidebar-menu-trigger),
+    .uiify-sidebar-provider:has(.uiify-sidebar-trigger-input[data-side="end"]:not(:checked))
+      > .uiify-sidebar[data-side="end"][data-collapsible="icon"]:not(:popover-open)
+      :is(.uiify-sidebar-menu-button, .uiify-sidebar-menu-trigger) {
+      inline-size: calc(var(--spacing) * 8);
+      block-size: calc(var(--spacing) * 8);
+      padding: calc(var(--spacing) * 2);
+    }
+
+    .uiify-sidebar-provider:has(.uiify-sidebar-trigger-input[data-side="start"]:not(:checked))
+      > .uiify-sidebar[data-side="start"][data-collapsible="icon"]:not(:popover-open)
+      :is(.uiify-sidebar-menu-button, .uiify-sidebar-menu-trigger)[data-size="lg"],
+    .uiify-sidebar-provider:has(.uiify-sidebar-trigger-input[data-side="end"]:not(:checked))
+      > .uiify-sidebar[data-side="end"][data-collapsible="icon"]:not(:popover-open)
+      :is(.uiify-sidebar-menu-button, .uiify-sidebar-menu-trigger)[data-size="lg"] {
+      padding: 0;
+    }
+  }
+
+  /* Rail tooltips: a Tooltip composed around a row speaks only in the icon rail. Elsewhere (an
+     expanded panel, a panel that cannot collapse, the narrow sheet) the row shows its own label. */
+  .uiify-sidebar:not([data-collapsible="icon"]) .uiify-tooltip,
+  .uiify-sidebar-provider:not(:has(.uiify-sidebar-trigger-input[data-side="start"]:not(:checked)))
+    > .uiify-sidebar[data-side="start"]
+    .uiify-tooltip,
+  .uiify-sidebar-provider:not(:has(.uiify-sidebar-trigger-input[data-side="end"]:not(:checked)))
+    > .uiify-sidebar[data-side="end"]
+    .uiify-tooltip,
+  .uiify-sidebar:popover-open .uiify-tooltip {
+    display: none;
+  }
+
+  @media (width < 48rem) {
+    .uiify-sidebar .uiify-tooltip {
+      display: none;
+    }
+  }
+
+  /* Floating card: only the in-flow panel on wide screens. The open sheet and the panel stacked
+     below 48rem keep the plain surface, or their margins would push them past the viewport or the
+     provider; the margins come off the block size. In effects, not `md:` utilities: the breakpoint
+     must be behavior.css's fixed 48rem, while `md:` follows the host theme. */
+  @media (width >= 48rem) {
+    .uiify-sidebar[data-variant="floating"]:not(:popover-open) {
+      block-size: calc(100dvb - var(--spacing) * 4);
+      max-block-size: calc(100% - var(--spacing) * 4);
+      margin: calc(var(--spacing) * 2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+
+      /* Tailwind inlines shadows; `--theme()` is valid only as a custom property value here. */
+      --uiify-sidebar-shadow: --theme(--shadow-sm);
+
+      box-shadow: var(--uiify-sidebar-shadow);
+    }
+
+    .uiify-sidebar-provider:has(.uiify-sidebar-trigger-input[data-side="start"]:not(:checked))
+      > .uiify-sidebar[data-side="start"][data-collapsible="offcanvas"]:not(:popover-open),
+    .uiify-sidebar-provider:has(.uiify-sidebar-trigger-input[data-side="end"]:not(:checked))
+      > .uiify-sidebar[data-side="end"][data-collapsible="offcanvas"]:not(:popover-open) {
+      /* Off canvas takes the inline margin and border away with the panel: the default variant's
+         inner-edge border and the floating card's margin and border (behavior's own reset sits in
+         a lower layer, below the recipe's `border-e`). */
+      margin-inline: 0;
+      border-inline-width: 0;
+    }
+  }
+
+  /* Scrim: it must darken the page in both themes and no semantic token is dark in both
+     (NavigationMenu owner decision 2026-12-02). Painted by generated content because behavior.css
+     clears the backdrop button's own background. */
+  .uiify-sidebar-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: light-dark(rgb(0 0 0 / 30%), rgb(0 0 0 / 60%));
+  }
+
+  /* Inset variant: the provider becomes a muted frame and the inset a card. A parent and a sibling
+     styled from a child's attribute, which no recipe utility can express. */
+  .uiify-sidebar-provider:has(> .uiify-sidebar[data-variant="inset"]) {
+    background-color: var(--muted);
+  }
+
+  .uiify-sidebar-provider:has(> .uiify-sidebar[data-variant="inset"]) > .uiify-sidebar-inset {
+    margin: calc(var(--spacing) * 2);
+    border-radius: var(--radius-2xl);
+    background-color: var(--background);
+
+    --uiify-sidebar-shadow: --theme(--shadow-sm);
+
+    box-shadow: var(--uiify-sidebar-shadow);
+  }
+
+  @media (width >= 48rem) {
+    .uiify-sidebar-provider:has(> .uiify-sidebar[data-variant="inset"][data-side="start"])
+      > .uiify-sidebar-inset {
+      margin-inline-start: 0;
+    }
+
+    .uiify-sidebar-provider:has(> .uiify-sidebar[data-variant="inset"][data-side="end"])
+      > .uiify-sidebar-inset {
+      margin-inline-end: 0;
+    }
+  }
+
+  /* Motion only when the user has not asked for less: width collapse, chevron turn, and the sheet
+     sliding in from its edge (`@starting-style`; no exit animation). */
+  @media (prefers-reduced-motion: no-preference) {
+    .uiify-sidebar {
+      transition:
+        max-inline-size var(--duration-base) var(--ease-out),
+        visibility var(--duration-base) allow-discrete;
+    }
+
+    .uiify-sidebar-group-trigger::after,
+    .uiify-sidebar-menu-trigger::after {
+      transition: rotate var(--duration-fast) var(--ease-out);
+    }
+
+    .uiify-sidebar[popover]:popover-open {
+      transition: translate var(--duration-base) var(--ease-out);
+    }
+
+    @starting-style {
+      .uiify-sidebar[popover]:popover-open {
+        translate: -100% 0;
+      }
+
+      .uiify-sidebar[popover]:popover-open:is(:dir(rtl), [data-side="end"]) {
+        translate: 100% 0;
+      }
+
+      .uiify-sidebar[popover][data-side="end"]:popover-open:dir(rtl) {
+        translate: -100% 0;
+      }
+    }
+  }
+}
+
+@layer components.uiify {
+  /* Tree chevron is generated content (NativeSelect's clipped-fill chevron), so a row needs no
+     icon markup; only branch rows draw it, leaves keep the empty box. behavior.css turns it. */
+  .uiify-tree-item:is([data-state], summary) > .uiify-tree-item-indicator::before,
+  .uiify-tree-item-indicator:is(summary)::before {
+    content: "";
+    inline-size: calc(var(--spacing) * 3.5);
+    block-size: calc(var(--spacing) * 3.5);
+    background-color: currentcolor;
+    clip-path: polygon(25.9% 33.5%, 50% 57.6%, 74.1% 33.5%, 82.1% 41.5%, 50% 73.6%, 17.9% 41.5%);
+  }
+
+  /* Before hydration a link branch's toggle is a separate summary laid over the row's empty
+     indicator box, so it has its own hover; one recipe string serves every indicator. */
+  @media (any-hover: hover) and (any-pointer: fine) {
+    .uiify-tree-item-indicator:is(summary):hover {
+      background-color: color-mix(in oklab, var(--accent) 60%, transparent);
+    }
+  }
+
+  /* Drop indicator paint on behavior.css's pseudo-elements (generated content, so no utility):
+     a 2 px primary line centred on the row edge and an 8 px start dot at the target depth. */
+  .uiify-tree-item[data-drop-position]::after {
+    block-size: calc(var(--spacing) * 0.5);
+    border-radius: calc(infinity * 1px);
+    background-color: var(--primary);
+  }
+
+  .uiify-tree-item[data-drop-position]::before {
+    inline-size: calc(var(--spacing) * 2);
+    block-size: calc(var(--spacing) * 2);
+    border-radius: calc(infinity * 1px);
+    background-color: var(--primary);
+  }
+
+  .uiify-tree-item[data-drop-position="before"]::after {
+    inset-block-start: calc(var(--spacing) * -0.25);
+  }
+
+  .uiify-tree-item[data-drop-position="before"]::before {
+    inset-block-start: calc(var(--spacing) * -1);
+  }
+
+  .uiify-tree-item[data-drop-position="after"]::after {
+    inset-block-end: calc(var(--spacing) * -0.25);
+  }
+
+  .uiify-tree-item[data-drop-position="after"]::before {
+    inset-block-end: calc(var(--spacing) * -1);
   }
 }

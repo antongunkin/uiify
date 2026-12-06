@@ -4,14 +4,14 @@ Visual editors send a request together with the element the person selected: its
 
 ## Find the code
 
-The route renders a feature's `active.ts`, which picks a design in `designs/<name>.tsx`; texts and data are in `sample.tsx`. Match the selection by its text and its place in the design. Take names and props from the catalog in the uiify section of `AGENTS.md`, not from the package types.
+The route renders a screen file. In a feature (a folder with `contract.ts`) it renders `active.ts`, which picks a design in `designs/<name>.tsx`; texts and data are in `sample.tsx`. Match the selection by its text and its place in the screen. Take names and props from the catalog in the uiify section of `AGENTS.md`, not from the package types.
 
 ## Scope
 
 Decide what the request covers before editing:
 
 - this element: "this button", "here", a selection with no "all";
-- this design: every instance in the design file;
+- this screen: every instance in the screen or design file;
 - every screen: "all buttons", "every card", the brand color; that is a theme token.
 
 When the selection is one item of a repeated list (a card from `sample.tsx`), change that item only. When the scope is unclear, ask in one line first; never widen it silently.
@@ -23,10 +23,10 @@ Take the first that does the job:
 1. A prop or variant of the component: `size`, `variant`, `tone`, `gap`.
 2. `slotProps` for a part of a component that has them.
 3. `className` with theme classes on Tailwind's default scale.
-4. The design file: reorder or add catalog parts.
+4. The screen or design file: reorder or add catalog parts.
 5. A theme token in the project's CSS (`--primary` also fills the default `Button`; `--radius` sets the corners of every control and card) or a project component. Ask first: it changes every screen.
 
-Never style `uiify-*` classes, edit `node_modules`, copy a UIify component into the project or set a raw color. To show another design, change only the import in `active.ts`, or open the preview route; leave the other designs alone.
+Never style `uiify-*` classes, edit `node_modules`, copy a UIify component into the project or set a raw color. To show another design of a feature, change only the import in `active.ts`, or open the preview route; leave the other designs alone.
 
 ## Examples
 

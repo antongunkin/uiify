@@ -69,4 +69,51 @@ describe("Tailwind adapter cascade layers", () => {
     expect(geometry).toContain('[data-ui-layout="stack"] @ components.layout');
     expect(geometry).toContain('[data-ui-text="heading"] @ components.layout');
   });
+
+  it("lets a consumer utility change a closed Sidebar panel's display (brief D1)", async () => {
+    const compiler = await compile(consumerEntry, { base: import.meta.dirname, onDependency() {} });
+    const css = compiler.build(["hidden", "md:grid"]);
+    const order = layerOrder(css);
+    const found: { selector: string; layer: string; value: string; important: boolean }[] = [];
+    postcss.parse(css).walkDecls("display", (decl) => {
+      const rule = decl.parent as { selector?: string; parent?: AtRule["parent"] };
+      const selector = rule.selector ?? "";
+      if (
+        !/\.uiify-sidebar(?![-\w])|^\.hidden$|^\.md\\:grid$|:popover-open, \.uiify-sidebar\)/.test(
+          selector,
+        )
+      )
+        return;
+      const layers: string[] = [];
+      for (let node = rule.parent; node; node = node.parent as AtRule["parent"])
+        if (node.type === "atrule" && (node as AtRule).name === "layer")
+          layers.unshift((node as AtRule).params);
+      found.push({
+        selector,
+        layer: layers.join("."),
+        value: decl.value,
+        important: decl.important === true,
+      });
+    });
+    // The panel's own display is a normal declaration in the behavior layer…
+    expect(found).toContainEqual({
+      selector: ".uiify-sidebar",
+      layer: "components.ui.behavior",
+      value: "flex",
+      important: false,
+    });
+    // …the global closed-popover hide leaves the panel out…
+    expect(
+      found.some((rule) => rule.selector.includes(":not(:popover-open, .uiify-sidebar)")),
+    ).toBe(true);
+    // …only state hides on the panel are important…
+    for (const rule of found.filter(
+      (item) => item.important && /\.uiify-sidebar(?![-\w])/.test(item.selector),
+    ))
+      expect(rule.value, rule.selector).toBe("none");
+    // …and utilities come after components, so `className="hidden md:grid"` wins.
+    const utility = found.find((rule) => rule.selector === ".hidden");
+    expect(utility).toMatchObject({ layer: "utilities", important: false });
+    expect(order.indexOf("utilities")).toBeGreaterThan(order.indexOf("components"));
+  });
 });

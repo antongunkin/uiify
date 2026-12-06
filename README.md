@@ -107,8 +107,8 @@ for agents that do not expand `@AGENTS.md` imports, such as Onlook's. Commit the
 
 A screen arranges UIify parts and never sets a raw color; `className` and `style` customize a part
 (`className` with theme classes on Tailwind's default scale: no palette colors; arbitrary values like
-`p-[13px]` only when no step fits, the check warns). A feature with
-several designs keeps its slots in `contract.ts`, and the check makes every design take exactly those
+`p-[13px]` only when no step fits, the check warns). A screen is one file by default; a feature with
+several designs, made only when you ask for them, keeps its slots in `contract.ts`, and the check makes every design take exactly those
 slots and makes `active.ts` import exactly one design, so the build gets only that one. Check what the agent wrote, together with `tsc` (with TypeScript 7, also install
 `@typescript/typescript6`: the check needs its parser API):
 
@@ -184,85 +184,6 @@ that call's configured cap and blocks later paid calls. `results.json` is atomic
 before and after calls and throughout page verification; an existing non-empty output directory is
 not reused. This protects recorded progress but does not measure whether one skill produces better
 designs than another.
-
-## UI documents (`@gunkin/uiify/ai`)
-
-A UI document is a JSON tree of UIify parts: `{ type, props, children }`, with no styling and no
-code. An agent writes it in your repository, or an LLM in your product stores it in a database;
-`UiDocument` renders it in Server Components or any SSR host, with hydration.
-
-This layer is frozen: it is kept for stored and generated UI and is not growing. Product screens
-are ordinary TSX built from the closed catalog (see [AI coding agents](#ai-coding-agents)).
-
-A document works without JavaScript when the server sends its HTML after every Suspense boundary
-has resolved: a static prerender, or `onAllReady` with `renderToPipeableStream`. When a boundary
-is streamed, an inline script reveals it, so it stays hidden without JavaScript or under a CSP
-that blocks inline scripts.
-
-By default `/uiify` writes ordinary component JSX. Ask for a document when the UI is stored or
-generated, for example `/uiify Add a status filter above the orders table at /orders as a UI document`.
-The result is an ordinary component that renders one:
-
-```tsx
-import { Suspense } from "react";
-import { UiDocument, type UiNodeInput } from "@gunkin/uiify/ai";
-
-const filter = {
-  type: "form",
-  props: { method: "get", role: "search" },
-  children: [
-    { type: "label", props: { htmlFor: "status" }, children: ["Status"] },
-    {
-      type: "NativeSelect",
-      props: { id: "status", name: "status" },
-      children: [
-        { type: "NativeSelectOption", props: { value: "open" }, children: ["Open"] },
-        { type: "NativeSelectOption", props: { value: "closed" }, children: ["Closed"] },
-      ],
-    },
-    { type: "Button", props: { type: "submit" }, children: ["Apply"] },
-  ],
-} satisfies UiNodeInput;
-
-export function OrdersFilter() {
-  return (
-    <Suspense>
-      <UiDocument node={filter} />
-    </Suspense>
-  );
-}
-```
-
-`satisfies UiNodeInput` makes TypeScript reject an unknown part, prop or value at the line that is
-wrong. For a document from a database, validate it before saving; `UiDocument` validates again
-before rendering and never renders an invalid document:
-
-```ts
-import { validateDocument } from "@gunkin/uiify/ai";
-
-const result = validateDocument(JSON.parse(body));
-if (!result.ok) return Response.json(result.issues, { status: 422 });
-// result.issues[0] for `variant: "primary"`:
-// { breadcrumb: "form › Stack › Button.props.variant",
-//   message: "\"primary\" is not allowed; use one of \"secondary\", \"outline\", …" }
-await db.pages.save(result.document);
-```
-
-Interactivity is native: links, `GET`/`POST` forms and invoker commands (`commandfor`).
-
-| Export                                                           | Use                                                                                               |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `UiDocument`                                                     | Validates and renders a document; suspends while it loads the parts it uses                       |
-| `validateDocument`                                               | Returns `{ ok, document }` or `{ ok: false, issues }`; run it before saving                       |
-| `loadDocument`                                                   | Validates a document and loads only the components it uses                                        |
-| `UiDocumentError`                                                | Thrown for an invalid document; carries the same `issues`                                         |
-| `uiDocumentSchema`                                               | JSON Schema to give your own LLM; limits and nesting rules are checked by `validateDocument` only |
-| `Box`, `Grid`, `GridItem`, `Section`, `Stack`, `Heading`, `Text` | The same layout components as `@gunkin/uiify`                                                     |
-
-Types: `UiNodeInput`, `UiDocumentData`, `UiDocumentProps`, `UiValidationIssue` and every part's
-`<Name>Props`. Parts that documents cannot use yet, with reasons, are declared as
-`uiUnavailableParts` in `dist/ai/catalog.generated.d.ts`; it is a type declaration, not a runtime
-export.
 
 Documentation: https://uiify.gunkin.dev/
 

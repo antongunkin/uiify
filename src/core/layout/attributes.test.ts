@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { layoutAttributes } from "./attributes.js";
-import { layoutPartProps, layoutResponsiveProps } from "./values.js";
+import { layoutBreakpoints, layoutPartProps, layoutResponsiveProps } from "./values.js";
 
 describe("layout domains and attributes", () => {
   it("projects finite shared geometry and typography domains", () => {
@@ -33,6 +33,21 @@ describe("layout domains and attributes", () => {
       "data-md-wrap": "false",
       "data-responsive": "viewport",
       "data-container": "true",
+    });
+  });
+  it("uses Tailwind's breakpoints, up to 2xl", () => {
+    expect(layoutBreakpoints).toEqual({
+      sm: "40rem",
+      md: "48rem",
+      lg: "64rem",
+      xl: "80rem",
+      "2xl": "96rem",
+    });
+    expect(layoutAttributes("Grid", { columns: { base: 1, xl: 3, "2xl": 4 } })).toEqual({
+      "data-ui-layout": "grid",
+      "data-columns": 1,
+      "data-xl-columns": 3,
+      "data-2xl-columns": 4,
     });
   });
   it("ignores native props and unsupported own props", () => {

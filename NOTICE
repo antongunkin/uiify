@@ -22,6 +22,8 @@ Third-party libraries referenced for research purposes (all MIT or compatible):
 - usehooks-ts     (MIT) — https://github.com/juliencrn/usehooks-ts
 - ahooks          (MIT) — https://github.com/alibaba/hooks
 - json-render     (Apache-2.0) — https://github.com/vercel-labs/json-render
+- react-colorful  (MIT) — https://github.com/omgovich/react-colorful
+- Ant Design      (MIT) — https://github.com/ant-design/ant-design
 
 uiify/hooks (Phase 1) — additional sources studied for hook APIs/behavior
 (clean-room; no code copied):
@@ -67,3 +69,39 @@ Chip — API and behavior research (clean-room; no code copied):
 - MOJ Frontend (MIT) — https://github.com/ministryofjustice/moj-frontend
 - Carbon Design System (Apache-2.0) and Mantine (MIT), listed above — Tag, Chip and Pill
 - React Aria / Spectrum (Apache-2.0), Ark UI, Zag.js and Base UI (MIT), listed above
+
+Tree and the shared reorder model — API and behavior research (clean-room; no code copied):
+- React Aria (Apache-2.0, listed above) — Tree, useDragAndDrop
+- Ark UI (MIT, listed above) — TreeView
+- headless-tree (MIT) — https://github.com/lukasbach/headless-tree
+- react-arborist (MIT) — https://github.com/brimdata/react-arborist
+- dnd-kit (MIT) — https://github.com/clauderic/dnd-kit
+- MUI X Tree View, community edition (MIT) — https://github.com/mui/mui-x
+
+Kbd — API and behavior research (clean-room; no code copied):
+- shadcn/ui and React Aria (listed above), Radix Themes, Chakra UI and Mantine (MIT, listed above)
+- HeroUI (Apache-2.0) — https://github.com/heroui-inc/heroui
+- Primer React (MIT) — https://github.com/primer/react
+
+Code — API and styling research (clean-room; no code copied):
+- Primer CSS (MIT) — https://github.com/primer/css — Markdown inline code
+- Tailwind CSS Typography (MIT) — https://github.com/tailwindlabs/tailwindcss-typography
+- HeroUI (MIT) — https://github.com/heroui-inc/heroui
+- Ant Design (MIT) — https://github.com/ant-design/ant-design — Typography
+- Radix Themes, Chakra UI, Mantine, Carbon Design System, shadcn/ui and Bootstrap, listed above
+
+ColorPicker (editable mode) — behavior research (clean-room; no code copied):
+- React Aria ColorField (Apache-2.0), Ark UI and Zag.js ColorPicker (MIT), Mantine ColorInput (MIT), react-colorful HexColorInput (MIT) and Ant Design ColorPicker (MIT), listed above
+
+Sidebar — API and behavior research; implementation informed by studying (clean-room; no code copied):
+- shadcn/ui (MIT, listed above) — Sidebar
+- Primer React (MIT) — https://github.com/primer/react
+- Mantine (MIT, listed above) — https://github.com/mantinedev/mantine
+- MUI (MIT) and Material Web (Apache-2.0), listed above
+- daisyUI (MIT) — https://github.com/saadeghi/daisyui
+
+Resizable — API and behavior research (clean-room; no code copied):
+- react-resizable-panels (MIT) — https://github.com/bvaughn/react-resizable-panels
+- zag-js / Ark UI Splitter (MIT) — https://github.com/chakra-ui/zag, https://github.com/chakra-ui/ark
+- allotment (MIT) — https://github.com/johnwalley/allotment
+- Primer React (MIT) and React Aria (Apache-2.0), listed above

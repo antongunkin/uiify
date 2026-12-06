@@ -25,9 +25,9 @@
  * a top-level import would place them after `utilities` and let behavior beat every `className`.
  */
 @layer theme, base, components, utilities;
-@layer components.ui, components.uiify, components.layout, components.app;
 
 /* stylelint-disable import-notation -- Tailwind resolves these relative to this file. */
+@import "./layer-order.css";
 @import "../components/behavior.css" layer(components);
 @import "./themes/basic.css" layer(theme);
 @import "./layout.generated.css" layer(components);

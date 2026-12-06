@@ -47,12 +47,11 @@ Use this precedence: explicit brief or reference → existing project → select
 
 When images or typography shape the composition, read `references/guides/assets.md` before choosing material.
 
-## Choose the output form
+## Write the page
 
-Always describe the page as a UI tree first (`references/guides/document.md`): it is short, checked against the real parts, and cheap to fix. Then choose what it becomes, from the request and the project, without asking.
+Write the page as components: ordinary JSX importing `@gunkin/uiify/components/<name>`, written into the project's own files. Read each selected component's `agents/reference/components/<folder>.md` once for its exports, props and allowed values, plus its recipe from the Index; layout parts are in `agents/reference/components/layout.md`. Details and carried-over rules: `references/guides/components.md`.
 
-- **Components** (default): ordinary JSX importing `@gunkin/uiify/components/<name>`, written into the project's own files. A second pass turns the validated tree into JSX (`references/guides/components.md`); give it to a separate agent when the host can run one, with only the tree, the brief and that guide.
-- **Document**: the tree itself, rendered by `UiDocument` from `@gunkin/uiify/ai`. Use it only when the request or project says the UI is stored or generated rather than written once: a database, CMS, server-driven or LLM-produced page, an explicit "document" or JSON, or code that already imports `@gunkin/uiify/ai`.
+Tier 2 pieces (state, handlers) are ordinary components in the project; keep them client-side only where needed. A request for stored, generated or JSON-described UI gets: store the data and render it with components. UIify has no document renderer; say so in the answer.
 
 ## Select knowledge for the page
 
@@ -88,7 +87,7 @@ Do not add an unrelated marketing hero or make every field group an equally prom
 
 ## Verification guidance
 
-Finish the edits first, then verify the stable result once: the project's typecheck (`tsc`), build and tests, `validateDocument` on the tree, and html-validate and axe-core on the rendered HTML, using the project's tooling. On failure, fix related findings together, diagnose with focused checks, then rerun the required gate. For these steps and the optional static lint and its limits, read `references/guides/verification.md`.
+Finish the edits first, then verify the stable result once: the project's typecheck (`tsc`), build and tests, and html-validate and axe-core on the rendered HTML, using the project's tooling. On failure, fix related findings together, diagnose with focused checks, then rerun the required gate. For these steps and the optional static lint and its limits, read `references/guides/verification.md`.
 
 Reuse existing browser and accessibility tooling for responsive layouts, keyboard access and requested interactions. Before installing missing Playwright or axe-core tooling, html-validate or browser binaries, notify the user what is needed and why. This is a notification, not a confirmation question; follow project rules, its package manager and development dependencies. Use Playwright for browser checks.
 
@@ -140,6 +139,7 @@ input|text-input|input|references/elements/input.md
 input-group|input-prefix-suffix|input-group|references/elements/input-group.md
 input-otp|otp-input,pin-input,one-time-code|input-otp|references/elements/input-otp.md
 item|list-item|item|references/elements/item.md
+kbd|keyboard-key,keyboard-shortcut,shortcut-hint,keycap,hotkey|kbd|references/elements/kbd.md
 layout|layout-primitives,page-layout|layout|references/elements/layout.md
 line-chart|sparkline|line-chart|references/elements/line-chart.md
 logo-wall|logo-cloud,customer-logos|gap|references/elements/logo-wall.md
@@ -153,11 +153,12 @@ pricing-table|pricing,plan-cards,pricing-plans|gap|references/elements/pricing-t
 progress-bar|progress,linear-progress|progress|references/elements/progress-bar.md
 radio-group|radio|radio-group|references/elements/radio-group.md
 rating|star-rating|rating|references/elements/rating.md
+resizable|resizable panels,split view,splitter,pane resizer|resizable|references/elements/resizable.md
 scroller|horizontal-scroll,overflow-row,scrollable-row|scroller|references/elements/scroller.md
 search-input|search-box|gap|references/elements/search-input.md
 segmented-control||segmented-control|references/elements/segmented-control.md
 separator|divider,rule|separator|references/elements/separator.md
-sidebar|sidebar-nav,side-nav|gap|references/elements/sidebar.md
+sidebar|sidebar-nav,side-nav,app-sidebar,side-panel|sidebar|references/elements/sidebar.md
 skeleton|skeleton-loader|skeleton|references/elements/skeleton.md
 skip-link|skip-to-content,skip-navigation,bypass-blocks|skip-link|references/elements/skip-link.md
 slider|range-slider|slider|references/elements/slider.md
@@ -177,7 +178,8 @@ toggle|toggle-button|toggle|references/elements/toggle.md
 toggle-group|button-group|toggle-group|references/elements/toggle-group.md
 toolbar||toolbar|references/elements/toolbar.md
 tooltip||tooltip|references/elements/tooltip.md
-typography|text-hierarchy,text-roles|typography|references/elements/typography.md
+tree|tree-view,sortable-list,file-tree,layers-panel|tree|references/elements/tree.md
+typography|text-hierarchy,text-roles,inline-code|typography|references/elements/typography.md
 virtual-scroll|virtualized-list|virtual-scroll|references/elements/virtual-scroll.md
 ```
 

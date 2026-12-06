@@ -10,7 +10,7 @@ A genuinely large list or grid needs to render only the visible range and nearby
 
 ## Avoid when
 
-Do not virtualize short lists. Avoid it when users need browser find-in-page, a complete static/print view, or reliable access to all rows without JavaScript unless you provide an alternative.
+Do not virtualize short lists. Avoid it when users need browser find-in-page, a complete static/print view, or reliable access to all rows without JavaScript unless you provide an alternative. For a hierarchy or a reorderable list, use `Tree`.
 
 ## Structure
 

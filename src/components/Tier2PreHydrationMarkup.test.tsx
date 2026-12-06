@@ -5,7 +5,9 @@ import { Combobox } from "./combobox/index.js";
 import { ContextMenu } from "./context-menu/index.js";
 import { DropdownMenu } from "./dropdown-menu/index.js";
 import { InputOTP, InputOTPHiddenInput, InputOTPSlot } from "./input-otp/index.js";
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "./resizable/index.js";
 import { TagsInput } from "./tags-input/index.js";
+import { Tree, TreeItem, TreeItemIndicator, TreeItemLabel } from "./tree/index.js";
 
 describe("Tier 2 pre-hydration SSR markup", () => {
   it("links dropdown trigger and menu with native popover invokers", () => {
@@ -71,5 +73,44 @@ describe("Tier 2 pre-hydration SSR markup", () => {
     expect((screen.getByRole("textbox", { name: "One-time code" }) as HTMLInputElement).value).toBe(
       "12",
     );
+  });
+
+  it("renders the resizable layout and an inert handle before hydration", () => {
+    const html = renderToStaticMarkup(
+      <ResizablePanelGroup>
+        <ResizablePanel id="pages" defaultSize="16rem" minSize="12rem" maxSize="40%">
+          Pages
+        </ResizablePanel>
+        <ResizableHandle aria-label="Resize pages panel" />
+        <ResizablePanel id="canvas">Canvas</ResizablePanel>
+      </ResizablePanelGroup>,
+    );
+    expect(html).toContain("--uiify-resizable-base-size:16rem");
+    expect(html).toMatch(
+      /class="uiify-resizable-handle"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="uiify-resizable-handle"/,
+    );
+    expect(html).not.toContain('role="separator"');
+    expect(html).not.toContain("tabindex");
+  });
+
+  it("renders the tree as nested lists with native branches and a live region", () => {
+    const items = [
+      { id: "faq", textValue: "FAQ", href: "/faq" },
+      { id: "guides", textValue: "Guides", children: [{ id: "start", textValue: "Start" }] },
+    ];
+    const html = renderToStaticMarkup(
+      <Tree aria-label="Layers" items={items} onMove={() => {}}>
+        {(item) => (
+          <TreeItem id={item.id} href={"href" in item ? item.href : undefined}>
+            <TreeItemIndicator />
+            <TreeItemLabel>{item.textValue}</TreeItemLabel>
+          </TreeItem>
+        )}
+      </Tree>,
+    );
+    expect(html).toMatch(/<details[^>]*><summary[^>]*data-key="guides"/);
+    expect(html).toContain('href="/faq"');
+    expect(html).not.toMatch(/role="(tree|treeitem)"|tabindex="0"|draggable/);
+    expect(html).toMatch(/<span role="status" aria-live="polite" aria-atomic="true"[^>]*><\/span>/);
   });
 });

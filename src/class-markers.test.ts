@@ -75,9 +75,12 @@ describe("component identity classes", () => {
           ? ["tabs", "dialog", "drawer"]
           : own === "checkbox"
             ? [own, "checkbox-group", ...SHARED_IDENTITIES]
-            : own && own !== "internal"
-              ? [own, ...SHARED_IDENTITIES]
-              : folders;
+            : // Code lives in the typography folder but has its own docs slug and recipe `code`.
+              own === "typography"
+              ? [own, "code", ...SHARED_IDENTITIES]
+              : own && own !== "internal"
+                ? [own, ...SHARED_IDENTITIES]
+                : folders;
       return codeStrings(source)
         .flatMap((text) => text.match(UIIFY_CLASS) ?? [])
         .filter((className) => !isValidClass(className, allowed))

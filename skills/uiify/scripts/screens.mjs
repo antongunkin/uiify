@@ -229,6 +229,15 @@ export function screenFindings(file, source, typescript, options = {}) {
     }
   };
 
+  // The Combobox's form control lists only the selected option, so the browser's tool cannot set
+  // any other value. Measured in Chrome 158 (benchmarks/AGENT-BRIDGE.md): given a tool that covers
+  // part of a form, an agent stops using the tool.
+  const checkToolForm = (form) => {
+    for (const control of descendants(form, (el) => /^Combobox(?:\.Root)?$/.test(nameOf(el)))) {
+      report(control, "screen-tool-form", `<${nameOf(control)}> inside a <${nameOf(form)}> with toolname: an agent's tool cannot set a Combobox; use NativeSelect for this field`);
+    }
+  };
+
   const checkLabel = (label) => {
     for (const block of descendants(label, (el) => NOT_IN_LABEL.has(nameOf(el)))) {
       report(block, "screen-label-content", `<${nameOf(block)}> inside <${nameOf(label)}> is invalid HTML: put the label inside FieldContent and keep only text in it`);
@@ -340,6 +349,7 @@ export function screenFindings(file, source, typescript, options = {}) {
       if (RADIO_GROUP.has(name)) checkRadioGroup(node);
       if (name === "Tabs") checkTabs(node);
       if (name === "Accordion") checkAccordion(node);
+      if (name === "Form" && attr(node, "toolname")) checkToolForm(node);
       if (FIELD.has(name)) checkField(node);
       if (FIELD_LABEL.has(name)) checkLabel(node);
     }

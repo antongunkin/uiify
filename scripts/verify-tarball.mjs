@@ -21,7 +21,7 @@ const textExtensions = new Set([
 ]);
 
 const allowedPath =
-  /^(?:README\.md|LICENSE|package\.json|bin\/uiify\.mjs|(?:dist|agents)\/.+|skills\/uiify\/(?:SKILL\.md|version\.json|scripts\/(?:lint|static|agents-section|check-screens|screens|project-css|sync-agents|project-catalog)\.mjs|references\/(?:(?:agents-rules|claude-rules|editor-lint)\.md|(?:elements|laws|compositions|guides)\/[a-z0-9-]+\.md)))$/;
+  /^(?:README\.md|LICENSE|package\.json|bin\/(?:uiify|init-canvas)\.mjs|(?:dist|agents)\/.+|skills\/uiify\/(?:SKILL\.md|version\.json|scripts\/(?:lint|static|agents-section|check-screens|screens|project-css|sync-agents|project-catalog)\.mjs|references\/(?:(?:agents-rules|claude-rules|editor-lint)\.md|(?:elements|laws|compositions|guides)\/[a-z0-9-]+\.md)))$/;
 const credentialLike = [
   /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/i,
   /\bnpm_[A-Za-z0-9]{8,}\b/,
@@ -217,13 +217,13 @@ async function main() {
       execFileAsync("npx", ["--no-install", "uiify", ...args], { cwd: consumerDirectory });
     await assert.rejects(uiify("bogus"), (error) => {
       assert.equal(error.code, 2);
-      assert.match(error.stderr, /usage: npx @gunkin\/uiify init \[--force\]/);
+      assert.match(error.stderr, /usage: npx @gunkin\/uiify <command>/);
       return true;
     });
     await assert.rejects(readFile(join(consumerDirectory, "AGENTS.md"), "utf8"), {
       code: "ENOENT",
     });
-    await uiify("init");
+    await uiify("init", "--no-install");
     const shippedSkill = await readFile(
       join(consumerDirectory, "node_modules/@gunkin/uiify/skills/uiify/SKILL.md"),
     );
@@ -235,9 +235,14 @@ async function main() {
       );
     }
     assert.match(await readFile(join(consumerDirectory, "AGENTS.md"), "utf8"), /uiify:start/);
-    const again = await uiify("init");
+    const again = await uiify("init", "--no-install");
+    // `--no-install` leaves the canvas package out, and init says so on every run.
     for (const line of again.stdout.trim().split("\n"))
-      assert.match(line, /: (?:current|imports AGENTS\.md)$/, line);
+      assert.match(
+        line,
+        /: (?:current|imports AGENTS\.md)$|^uiify: skill: @gunkin\/uiify-canvas is not installed yet/,
+        line,
+      );
 
     console.log(
       JSON.stringify(

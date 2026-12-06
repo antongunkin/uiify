@@ -277,12 +277,12 @@ export function resolveLayoutDeclarations(
   kind: LayoutPart,
   props: Readonly<Record<string, unknown>>,
 ): ResolvedLayoutDeclarations {
-  const result: ResolvedLayoutDeclarations = {
-    base: { ...layoutDefaultDeclarations[kind] },
-    sm: {},
-    md: {},
-    lg: {},
-  };
+  const result = Object.fromEntries(
+    layoutConditions.map((condition) => [
+      condition,
+      condition === "base" ? { ...layoutDefaultDeclarations[kind] } : {},
+    ]),
+  ) as ResolvedLayoutDeclarations;
   for (const condition of layoutConditions) {
     for (const [prop, values] of Object.entries(layoutDeclarations[kind])) {
       const source = props[prop];

@@ -1,2 +1,2 @@
-export { Text, Heading } from "./Typography.js";
+export { Text, Heading, Code } from "./Typography.js";
 export type * from "./types.js";

@@ -134,10 +134,20 @@
     content: "";
   }
 
+  /* KbdGroup: keys keep press order (Ctrl + Shift + K) inside right-to-left text. CSS instead of a
+     `dir` attribute, so the library writes no `dir`; a consumer `dir` on the group still wins. Layout
+     margins written on the group resolve left to right, so they belong on a wrapper. */
+  .uiify-kbd-group:not([dir]) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
   /* Closed popovers and dialogs stay hidden even when a recipe or `className` sets display (the
      same exception Tailwind's preflight makes for [hidden]). `!important` in this low layer beats
-     every later layer's normal and important declarations; open-state display stays the author's. */
-  [popover]:not(:popover-open) {
+     every later layer's normal and important declarations; open-state display stays the author's.
+     A Sidebar panel is the exception: closed, it is the in-flow wide-screen panel, and its own
+     state rules below hide it on narrow screens (same specificity as without the exception). */
+  [popover]:not(:popover-open, .uiify-sidebar) {
     display: none !important;
   }
 
@@ -851,4 +861,481 @@
   syntax: "<number>";
   inherits: true;
   initial-value: 1;
+}
+
+/*
+ * Sidebar. State is native: the trigger's switch (checked = expanded) collapses a panel on wide
+ * screens through `:has()` on the provider; below 48rem a collapsible panel is a `popover="auto"`
+ * sheet. The 48rem breakpoint, the 3rem rail and the sheet's maximum width are fixed here and are
+ * not consumer knobs. `var(--spacing)` is Tailwind's step; the fallback is its default (0.25rem).
+ * Rules that hide a part for a state are `!important` so a recipe or `className` display cannot
+ * reveal it (the closed-state exception above).
+ */
+@layer ui.behavior {
+  /* Layout skeleton: panels keep their width; the inset takes the rest and may shrink below its
+     content's width, so a wide main column never pushes the page sideways. */
+  .uiify-sidebar-provider {
+    display: flex;
+  }
+
+  .uiify-sidebar-inset {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  /* The panel is a column: header and footer stay put, `SidebarContent` is the only scroller. It
+     sticks to the top of a page and is as tall as the viewport, or as its provider when that has
+     a definite height. Its `display` is a normal declaration, so a consumer `className` may
+     change it; the closed popover panel stays in flow because the global closed-popover rule
+     excludes `.uiify-sidebar`. `inset: auto` first: the UA popover rule `inset: 0` would pin it to every
+     edge. The rest resets the UA popover box (margin, padding, border, colors, scroll) for both
+     presentations; the recipe draws its own. */
+  .uiify-sidebar {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    position: sticky;
+    inset: auto;
+    inset-block-start: 0;
+    block-size: 100dvb;
+    max-block-size: 100%;
+  }
+
+  .uiify-sidebar[popover] {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    color: inherit;
+    background: none;
+  }
+
+  .uiify-sidebar-header,
+  .uiify-sidebar-footer {
+    flex: none;
+  }
+
+  .uiify-sidebar-content {
+    flex: 1;
+    min-block-size: 0;
+    overflow: auto;
+  }
+
+  /* The open sheet: fixed at its edge in the top layer, full height, never wider than the
+     viewport minus a strip of scrim. It stays a sheet if the window widens while it is open. */
+  .uiify-sidebar[popover]:popover-open {
+    position: fixed;
+    inset-block: 0;
+    inset-inline: 0 auto;
+    block-size: 100dvb;
+    max-block-size: none;
+    max-inline-size: calc(100vw - var(--spacing, 0.25rem) * 12);
+  }
+
+  .uiify-sidebar[popover][data-side="end"]:popover-open {
+    inset-inline: auto 0;
+  }
+
+  /* The scrim is a hide invoker inside the open popover beside the panel: a press closes the
+     sheet and never reaches the page (a press on `::backdrop` would also activate what is under
+     it). The panel's `overflow: visible` lets it extend across the page. */
+  .uiify-sidebar-backdrop {
+    display: none;
+  }
+
+  .uiify-sidebar[popover]:popover-open > .uiify-sidebar-backdrop {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    inline-size: 100vw;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    appearance: none;
+  }
+
+  .uiify-sidebar[popover][data-side="end"]:popover-open > .uiify-sidebar-backdrop {
+    inset-inline: auto 100%;
+  }
+
+  /* `SidebarClose` only acts on an open sheet; elsewhere it would be a control that does nothing. */
+  .uiify-sidebar:not(:popover-open) .uiify-sidebar-close {
+    display: none !important;
+  }
+
+  /* The trigger's switch and narrow opener are transparent overlays of the wrapper, which shows
+     the icon and the focus indicator; one control is shown per breakpoint. */
+  .uiify-sidebar-trigger {
+    display: inline-grid;
+    position: relative;
+  }
+
+  .uiify-sidebar-trigger > :is(.uiify-sidebar-trigger-input, .uiify-sidebar-trigger-sheet) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+  }
+
+  /* The rail is a `label` for the switch, a 1rem strip across the panel's inner edge. */
+  .uiify-sidebar-rail {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(var(--spacing, 0.25rem) * -2);
+    inline-size: calc(var(--spacing, 0.25rem) * 4);
+  }
+
+  .uiify-sidebar[data-side="end"] > .uiify-sidebar-rail {
+    inset-inline: calc(var(--spacing, 0.25rem) * -2) auto;
+  }
+
+  @media (width >= 48rem) {
+    .uiify-sidebar-trigger > .uiify-sidebar-trigger-sheet {
+      display: none;
+    }
+
+    /* Collapse, per side, only for a direct-child panel of the switch's provider (a nested
+       provider is not affected) and only on wide screens, so a panel collapsed here still opens
+       as a full sheet on narrow ones. Off canvas leaves the tab order and the accessibility tree. */
+    :is(
+        .uiify-sidebar-provider:has(.uiify-sidebar-trigger-input[data-side="start"]:not(:checked))
+          > .uiify-sidebar[data-side="start"],
+        .uiify-sidebar-provider:has(.uiify-sidebar-trigger-input[data-side="end"]:not(:checked))
+          > .uiify-sidebar[data-side="end"]
+      )[data-collapsible="offcanvas"]:not(:popover-open) {
+      max-inline-size: 0;
+      margin-inline: 0;
+      padding-inline: 0;
+      border-inline-width: 0;
+      overflow: hidden;
+      visibility: hidden;
+    }
+
+    :is(
+        .uiify-sidebar-provider:has(.uiify-sidebar-trigger-input[data-side="start"]:not(:checked))
+          > .uiify-sidebar[data-side="start"],
+        .uiify-sidebar-provider:has(.uiify-sidebar-trigger-input[data-side="end"]:not(:checked))
+          > .uiify-sidebar[data-side="end"]
+      )[data-collapsible="icon"]:not(:popover-open) {
+      max-inline-size: calc(var(--spacing, 0.25rem) * 12);
+
+      /* The rail clips wide content in the scroller, not on the panel, which would cut the rail strip. */
+      & .uiify-sidebar-content {
+        /* stylelint-disable-next-line logical-css/require-logical-properties -- Safari lacks overflow-inline. */
+        overflow-x: hidden;
+      }
+
+      /* Rows become squares that clip their label and in-row badge: both stay in the row's
+         accessible name, so they are never `display: none`. */
+      & :is(.uiify-sidebar-menu-button, .uiify-sidebar-menu-trigger) {
+        inline-size: calc(var(--spacing, 0.25rem) * 8);
+        block-size: calc(var(--spacing, 0.25rem) * 8);
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      /* No rail form: labels, actions, sibling badges, sub lists, group triggers and non-menu
+         content of groups, header and footer. */
+      &
+        :is(
+          .uiify-sidebar-group-label,
+          .uiify-sidebar-group-action,
+          .uiify-sidebar-group-trigger,
+          .uiify-sidebar-menu-action,
+          .uiify-sidebar-menu-sub,
+          :is(.uiify-sidebar-menu-item, .uiify-sidebar-menu-collapsible)
+            > .uiify-sidebar-menu-badge,
+          :is(.uiify-sidebar-group-content, .uiify-sidebar-header, .uiify-sidebar-footer)
+            > :not(.uiify-sidebar-menu)
+        ) {
+        display: none !important;
+      }
+
+      /* A closed collapsible group still shows its rows in the rail (its trigger is hidden). */
+      & .uiify-sidebar-group:not([open])::details-content {
+        display: block;
+        content-visibility: visible;
+      }
+    }
+  }
+
+  @media (width < 48rem) {
+    .uiify-sidebar-trigger > .uiify-sidebar-trigger-input,
+    .uiify-sidebar-rail {
+      display: none !important;
+    }
+
+    /* A closed collapsible panel is hidden only when its provider has a trigger for that side;
+       without one, a forgotten trigger cannot hide navigation. `[popover]` keeps a `none` panel
+       out of this rule even when a nested provider's trigger sits inside its provider. */
+    .uiify-sidebar-provider:has(.uiify-sidebar-trigger[data-side="start"])
+      > .uiify-sidebar[popover][data-side="start"]:not(:popover-open),
+    .uiify-sidebar-provider:has(.uiify-sidebar-trigger[data-side="end"])
+      > .uiify-sidebar[popover][data-side="end"]:not(:popover-open) {
+      display: none !important;
+    }
+
+    /* Reflow (400% zoom): a panel that stays in flow (`none`, or no trigger for its side) stacks
+       at full width, a start panel above the inset and an end panel below it (DOM order). The
+       provider scrolls, or a bounded provider (e.g. `fixed inset-0`) would cut off the content. */
+    .uiify-sidebar-provider:has(> .uiify-sidebar[data-collapsible="none"]),
+    .uiify-sidebar-provider:not(:has(.uiify-sidebar-trigger[data-side="start"])):has(
+        > .uiify-sidebar[data-side="start"]
+      ),
+    .uiify-sidebar-provider:not(:has(.uiify-sidebar-trigger[data-side="end"])):has(
+        > .uiify-sidebar[data-side="end"]
+      ) {
+      flex-direction: column;
+      overflow: auto;
+    }
+
+    /* Full inline size through min/max, which win over the recipe's or consumer's width. */
+    .uiify-sidebar-provider > .uiify-sidebar[data-collapsible="none"],
+    .uiify-sidebar-provider:not(:has(.uiify-sidebar-trigger[data-side="start"]))
+      > .uiify-sidebar[data-side="start"]:not(:popover-open),
+    .uiify-sidebar-provider:not(:has(.uiify-sidebar-trigger[data-side="end"]))
+      > .uiify-sidebar[data-side="end"]:not(:popover-open) {
+      position: static;
+      min-inline-size: 100%;
+      max-inline-size: 100%;
+      block-size: auto;
+      max-block-size: none;
+    }
+  }
+
+  /* Resizable (Tier 2): docs/research/2026-12-05-resizable/brief.md, Layout model. */
+  .uiify-resizable-panel-group {
+    display: flex;
+    isolation: isolate;
+    overflow: auto; /* only scrolls when sizes and minimums exceed the group */
+  }
+
+  .uiify-resizable-panel-group[data-orientation="vertical"] {
+    flex-direction: column;
+  }
+
+  .uiify-resizable-panel {
+    flex: 0 0 var(--uiify-resizable-size, var(--uiify-resizable-base-size));
+    min-inline-size: var(
+      --uiify-resizable-min-size,
+      0
+    ); /* 0: an iframe's min-content must not block a fill */
+
+    max-inline-size: var(--uiify-resizable-max-size, none);
+    overflow: hidden;
+    isolation: isolate; /* content z-index cannot cover a handle's hit area */
+  }
+
+  .uiify-resizable-panel[data-orientation="vertical"] {
+    min-inline-size: 0;
+    max-inline-size: none;
+    min-block-size: var(--uiify-resizable-min-size, 0);
+    max-block-size: var(--uiify-resizable-max-size, none);
+  }
+
+  .uiify-resizable-panel[data-fill] {
+    flex: 1 1 0;
+  }
+
+  .uiify-resizable-panel-group:not(:has(> [data-fill]))
+    > .uiify-resizable-panel:nth-last-child(1 of .uiify-resizable-panel) {
+    flex-grow: 1;
+    flex-shrink: 1;
+  }
+
+  .uiify-resizable-handle {
+    flex: 0 0 auto;
+    position: relative;
+    touch-action: none;
+  }
+
+  .uiify-resizable-handle::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: -0.75rem; /* 24 px target around the line */
+    z-index: 1;
+  }
+
+  .uiify-resizable-handle[data-orientation="vertical"]::after {
+    inset-inline: 0;
+    inset-block: -0.75rem;
+  }
+
+  @media (pointer: coarse) {
+    .uiify-resizable-handle::after {
+      inset-inline: -1.25rem;
+    }
+
+    .uiify-resizable-handle[data-orientation="vertical"]::after {
+      inset-inline: 0;
+      inset-block: -1.25rem;
+    }
+  }
+
+  .uiify-resizable-handle[data-disabled]::after {
+    content: none;
+  }
+
+  .uiify-resizable-handle[role="separator"]:not([aria-disabled="true"]) {
+    cursor: col-resize;
+  }
+
+  .uiify-resizable-handle[data-orientation="vertical"][role="separator"]:not(
+      [aria-disabled="true"]
+    ) {
+    cursor: row-resize;
+  }
+
+  .uiify-resizable-panel-group[data-resizing] {
+    cursor: col-resize;
+    user-select: none;
+  }
+
+  .uiify-resizable-panel-group[data-orientation="vertical"][data-resizing] {
+    cursor: row-resize;
+  }
+
+  .uiify-resizable-panel-group[data-resizing] > .uiify-resizable-panel {
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+@layer ui.behavior {
+  /* Tree: bare lists before and after hydration; indentation from the row's level, which the row
+     carries after hydration and inherits from its structural `li` before. */
+  .uiify-tree,
+  .uiify-tree-group {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .uiify-tree-item {
+    position: relative;
+    padding-inline-start: calc(var(--uiify-tree-level) * var(--uiify-tree-indent, 1rem));
+  }
+
+  .uiify-tree summary {
+    list-style: none;
+  }
+
+  /* A draggable row starts a drag, not a text selection. */
+  .uiify-tree-item[draggable="true"] {
+    user-select: none;
+  }
+
+  /* The chevron points down when open and to the inline end when closed. */
+  .uiify-tree-item[data-state="closed"] > .uiify-tree-item-indicator,
+  .uiify-tree details:not([open]) > summary > .uiify-tree-item-indicator,
+  .uiify-tree details:not([open]) > summary.uiify-tree-item-indicator {
+    rotate: -90deg;
+  }
+
+  .uiify-tree-item[data-state="closed"] > .uiify-tree-item-indicator:dir(rtl),
+  .uiify-tree details:not([open]) > summary > .uiify-tree-item-indicator:dir(rtl),
+  .uiify-tree details:not([open]) > summary.uiify-tree-item-indicator:dir(rtl) {
+    rotate: 90deg;
+  }
+
+  /* Before hydration a link branch's named toggle sits over the link row's empty indicator box. */
+  .uiify-tree li:has(> details > summary.uiify-tree-item-indicator) {
+    position: relative;
+  }
+
+  .uiify-tree summary.uiify-tree-item-indicator {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(var(--uiify-tree-level) * var(--uiify-tree-indent, 1rem));
+  }
+
+  /* Drop line (::after) and its start mark (::before) run from the target depth to the row's
+     end; the recipe paints them. */
+  .uiify-tree-item:is([data-drop-position="before"], [data-drop-position="after"])::before,
+  .uiify-tree-item:is([data-drop-position="before"], [data-drop-position="after"])::after {
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: calc(
+      var(--uiify-tree-drop-level, var(--uiify-tree-level)) * var(--uiify-tree-indent, 1rem)
+    );
+    content: "";
+    pointer-events: none;
+  }
+
+  .uiify-tree-item:is([data-drop-position="before"], [data-drop-position="after"])::after {
+    inset-inline-end: 0;
+  }
+}
+
+@layer ui.behavior {
+  /* Tree: bare lists before and after hydration; indentation from the row's level, which the row
+     carries after hydration and inherits from its structural `li` before. */
+  .uiify-tree,
+  .uiify-tree-group {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .uiify-tree-item {
+    position: relative;
+    padding-inline-start: calc(var(--uiify-tree-level) * var(--uiify-tree-indent, 1rem));
+  }
+
+  .uiify-tree summary {
+    list-style: none;
+  }
+
+  /* A draggable row starts a drag, not a text selection. */
+  .uiify-tree-item[draggable="true"] {
+    user-select: none;
+  }
+
+  /* The chevron points down when open and to the inline end when closed. */
+  .uiify-tree-item[data-state="closed"] > .uiify-tree-item-indicator,
+  .uiify-tree details:not([open]) > summary > .uiify-tree-item-indicator,
+  .uiify-tree details:not([open]) > summary.uiify-tree-item-indicator {
+    rotate: -90deg;
+  }
+
+  .uiify-tree-item[data-state="closed"] > .uiify-tree-item-indicator:dir(rtl),
+  .uiify-tree details:not([open]) > summary > .uiify-tree-item-indicator:dir(rtl),
+  .uiify-tree details:not([open]) > summary.uiify-tree-item-indicator:dir(rtl) {
+    rotate: 90deg;
+  }
+
+  /* Before hydration a link branch's named toggle sits over the link row's empty indicator box. */
+  .uiify-tree li:has(> details > summary.uiify-tree-item-indicator) {
+    position: relative;
+  }
+
+  .uiify-tree summary.uiify-tree-item-indicator {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(var(--uiify-tree-level) * var(--uiify-tree-indent, 1rem));
+  }
+
+  /* Drop line (::after) and its start mark (::before) run from the target depth to the row's
+     end; the recipe paints them. */
+  .uiify-tree-item:is([data-drop-position="before"], [data-drop-position="after"])::before,
+  .uiify-tree-item:is([data-drop-position="before"], [data-drop-position="after"])::after {
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: calc(
+      var(--uiify-tree-drop-level, var(--uiify-tree-level)) * var(--uiify-tree-indent, 1rem)
+    );
+    content: "";
+    pointer-events: none;
+  }
+
+  .uiify-tree-item:is([data-drop-position="before"], [data-drop-position="after"])::after {
+    inset-inline-end: 0;
+  }
 }

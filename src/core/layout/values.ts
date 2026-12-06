@@ -8,8 +8,15 @@ export const layoutParts = [
   "Text",
   "Heading",
 ] as const;
-export const layoutConditions = ["base", "sm", "md", "lg"] as const;
-export const layoutBreakpoints = { sm: "30rem", md: "48rem", lg: "72rem" } as const;
+/** Tailwind's default breakpoints, so `md` in a Layout prop and `md:` in a class mean the same width. */
+export const layoutConditions = ["base", "sm", "md", "lg", "xl", "2xl"] as const;
+export const layoutBreakpoints = {
+  sm: "40rem",
+  md: "48rem",
+  lg: "64rem",
+  xl: "80rem",
+  "2xl": "96rem",
+} as const;
 export const spaceValues = ["none", "xs", "sm", "md", "lg", "xl"] as const;
 export const widthValues = ["auto", "full", "fit", "sm", "md", "lg"] as const;
 export const heightValues = ["auto", "full", "screen"] as const;

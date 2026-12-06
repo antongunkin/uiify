@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { createRef } from "react";
+import { type ComponentProps, createRef } from "react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 // jsdom does not implement the Popover API at all (no showPopover/hidePopover,
@@ -547,5 +547,42 @@ describe("Tooltip", () => {
       const tooltip = screen.getByRole("tooltip", { hidden: true });
       expect(tooltip.id).toBe("");
     });
+  });
+
+  it("hands its Button skin to a render callback, which an element with its own look drops", async () => {
+    const { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } = await loadClientTooltip();
+    render(
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger
+            render={(props) => <button {...(props as ComponentProps<"button">)}>Plain</button>}
+          />
+          <TooltipContent>Plain tip</TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger
+            className="own-row"
+            render={({ className: _button, ...props }) => (
+              <button {...(props as ComponentProps<"button">)} className="sidebar-row">
+                Row
+              </button>
+            )}
+          />
+          <TooltipContent>Row tip</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>,
+    );
+
+    expect(screen.getByRole("button", { name: "Plain" }).classList.contains("uiify-button")).toBe(
+      true,
+    );
+    const row = screen.getByRole("button", { name: "Row" });
+    expect(row.className).toBe("sidebar-row");
+    // Behaviour still comes through the props: hover opens the tip.
+    fireEvent.pointerEnter(row, { pointerType: "mouse" });
+    await act(async () => {
+      vi.runAllTimers();
+    });
+    expect(row.getAttribute("aria-describedby")).toBeTruthy();
   });
 });

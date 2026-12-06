@@ -1,0 +1,9 @@
+/*
+ * Order of the `components` sublayers for the Tailwind adapter (tailwind.css imports it first).
+ * Nested on purpose: lightningcss, which Next and Vite minify with, reorders a dotted
+ * `@layer components.ui, components.uiify, …` statement, and layout geometry then loses to recipes.
+ * A file of its own because a layer block may not precede `@import`.
+ */
+@layer components {
+  @layer ui, uiify, layout, app;
+}

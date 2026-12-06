@@ -1019,7 +1019,7 @@
     max-inline-size: revert-layer;
   }
 
-  @container (width >= 30rem) {
+  @container (width >= 40rem) {
     :is(
         [data-ui-layout="box"],
         [data-ui-layout="section"],
@@ -2041,7 +2041,7 @@
     }
   }
 
-  @media (width >= 30rem) {
+  @media (width >= 40rem) {
     :is(
         [data-ui-layout="box"],
         [data-ui-layout="section"],
@@ -5195,7 +5195,7 @@
     }
   }
 
-  @container (width >= 72rem) {
+  @container (width >= 64rem) {
     :is(
         [data-ui-layout="box"],
         [data-ui-layout="section"],
@@ -6217,7 +6217,7 @@
     }
   }
 
-  @media (width >= 72rem) {
+  @media (width >= 64rem) {
     :is(
         [data-ui-layout="box"],
         [data-ui-layout="section"],
@@ -7270,6 +7270,4182 @@
       max-inline-size: none;
     }
     [data-ui-layout="stack"][data-responsive="viewport"][data-lg-direction="inline"]
+      > :is(
+        .uiify-input,
+        .uiify-textarea,
+        .uiify-field,
+        .uiify-date-picker,
+        .uiify-input-group,
+        .uiify-file-upload,
+        .uiify-slider
+      ) {
+      max-inline-size: revert-layer;
+    }
+  }
+
+  @container (width >= 80rem) {
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding="none"] {
+      padding-inline-start: 0;
+      padding-inline-end: 0;
+      padding-block-start: 0;
+      padding-block-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding="xs"] {
+      padding-inline-start: var(--spacing);
+      padding-inline-end: var(--spacing);
+      padding-block-start: var(--spacing);
+      padding-block-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding="sm"] {
+      padding-inline-start: calc(var(--spacing) * 2);
+      padding-inline-end: calc(var(--spacing) * 2);
+      padding-block-start: calc(var(--spacing) * 2);
+      padding-block-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding="md"] {
+      padding-inline-start: calc(var(--spacing) * 3);
+      padding-inline-end: calc(var(--spacing) * 3);
+      padding-block-start: calc(var(--spacing) * 3);
+      padding-block-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding="lg"] {
+      padding-inline-start: calc(var(--spacing) * 4);
+      padding-inline-end: calc(var(--spacing) * 4);
+      padding-block-start: calc(var(--spacing) * 4);
+      padding-block-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding="xl"] {
+      padding-inline-start: calc(var(--spacing) * 6);
+      padding-inline-end: calc(var(--spacing) * 6);
+      padding-block-start: calc(var(--spacing) * 6);
+      padding-block-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-inline="none"] {
+      padding-inline-start: 0;
+      padding-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-inline="xs"] {
+      padding-inline-start: var(--spacing);
+      padding-inline-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-inline="sm"] {
+      padding-inline-start: calc(var(--spacing) * 2);
+      padding-inline-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-inline="md"] {
+      padding-inline-start: calc(var(--spacing) * 3);
+      padding-inline-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-inline="lg"] {
+      padding-inline-start: calc(var(--spacing) * 4);
+      padding-inline-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-inline="xl"] {
+      padding-inline-start: calc(var(--spacing) * 6);
+      padding-inline-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-block="none"] {
+      padding-block-start: 0;
+      padding-block-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-block="xs"] {
+      padding-block-start: var(--spacing);
+      padding-block-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-block="sm"] {
+      padding-block-start: calc(var(--spacing) * 2);
+      padding-block-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-block="md"] {
+      padding-block-start: calc(var(--spacing) * 3);
+      padding-block-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-block="lg"] {
+      padding-block-start: calc(var(--spacing) * 4);
+      padding-block-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-padding-block="xl"] {
+      padding-block-start: calc(var(--spacing) * 6);
+      padding-block-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-width="auto"] {
+      inline-size: auto;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-width="full"] {
+      inline-size: 100%;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-width="fit"] {
+      inline-size: fit-content;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-width="sm"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 120);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-width="md"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 192);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-width="lg"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 288);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-height="auto"] {
+      block-size: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-height="full"] {
+      block-size: 100%;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-height="screen"] {
+      block-size: 100dvh;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-min-width="zero"] {
+      min-inline-size: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-min-width="full"] {
+      min-inline-size: 100%;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-max-width="none"] {
+      max-inline-size: none;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-max-width="sm"] {
+      max-inline-size: calc(var(--spacing) * 120);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-max-width="md"] {
+      max-inline-size: calc(var(--spacing) * 192);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-max-width="lg"] {
+      max-inline-size: calc(var(--spacing) * 288);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-max-width="prose"] {
+      max-inline-size: 65ch;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-grow="0"] {
+      flex-grow: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-grow="1"] {
+      flex-grow: 1;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-shrink="0"] {
+      flex-shrink: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-shrink="1"] {
+      flex-shrink: 1;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-overflow="visible"] {
+      overflow: visible;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-overflow="hidden"] {
+      overflow: hidden;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-xl-overflow="auto"] {
+      overflow: auto;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-xl-direction="block"] {
+      flex-direction: column;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-xl-direction="inline"] {
+      flex-direction: row;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-gap="none"] {
+      --uiify-layout-gap: 0;
+
+      row-gap: 0;
+      column-gap: 0;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-gap="xs"] {
+      --uiify-layout-gap: var(--spacing);
+
+      row-gap: var(--spacing);
+      column-gap: var(--spacing);
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-gap="sm"] {
+      --uiify-layout-gap: calc(var(--spacing) * 2);
+
+      row-gap: calc(var(--spacing) * 2);
+      column-gap: calc(var(--spacing) * 2);
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-gap="md"] {
+      --uiify-layout-gap: calc(var(--spacing) * 3);
+
+      row-gap: calc(var(--spacing) * 3);
+      column-gap: calc(var(--spacing) * 3);
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-gap="lg"] {
+      --uiify-layout-gap: calc(var(--spacing) * 4);
+
+      row-gap: calc(var(--spacing) * 4);
+      column-gap: calc(var(--spacing) * 4);
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-gap="xl"] {
+      --uiify-layout-gap: calc(var(--spacing) * 6);
+
+      row-gap: calc(var(--spacing) * 6);
+      column-gap: calc(var(--spacing) * 6);
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-align="start"] {
+      align-items: start;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-align="center"] {
+      align-items: center;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-align="end"] {
+      align-items: end;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-align="stretch"] {
+      align-items: stretch;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-align="baseline"] {
+      align-items: baseline;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-justify="start"] {
+      justify-content: start;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-justify="center"] {
+      justify-content: center;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-justify="end"] {
+      justify-content: end;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-justify="between"] {
+      justify-content: space-between;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-justify="around"] {
+      justify-content: space-around;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-justify="evenly"] {
+      justify-content: space-evenly;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-xl-wrap="true"] {
+      flex-wrap: wrap;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-xl-wrap="false"] {
+      flex-wrap: nowrap;
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="1"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="2"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (2 - 1) * var(--uiify-layout-gap, 0%)) / 2
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="3"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (3 - 1) * var(--uiify-layout-gap, 0%)) / 3
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="4"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (4 - 1) * var(--uiify-layout-gap, 0%)) / 4
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="5"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (5 - 1) * var(--uiify-layout-gap, 0%)) / 5
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="6"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (6 - 1) * var(--uiify-layout-gap, 0%)) / 6
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="7"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (7 - 1) * var(--uiify-layout-gap, 0%)) / 7
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="8"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (8 - 1) * var(--uiify-layout-gap, 0%)) / 8
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="9"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (9 - 1) * var(--uiify-layout-gap, 0%)) / 9
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="10"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (10 - 1) * var(--uiify-layout-gap, 0%)) / 10
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="11"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (11 - 1) * var(--uiify-layout-gap, 0%)) / 11
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="12"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (12 - 1) * var(--uiify-layout-gap, 0%)) / 12
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="sidebar"] {
+      grid-template-columns: minmax(0, calc(var(--spacing) * 60)) minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="sidebar-end"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--spacing) * 60));
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="2:1"] {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="1:2"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="3:2"] {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-columns="2:3"] {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-row-gap="none"] {
+      row-gap: 0;
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-row-gap="xs"] {
+      row-gap: var(--spacing);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-row-gap="sm"] {
+      row-gap: calc(var(--spacing) * 2);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-row-gap="md"] {
+      row-gap: calc(var(--spacing) * 3);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-row-gap="lg"] {
+      row-gap: calc(var(--spacing) * 4);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-xl-row-gap="xl"] {
+      row-gap: calc(var(--spacing) * 6);
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="1"] {
+      grid-column-start: auto;
+      grid-column-end: span 1;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="2"] {
+      grid-column-start: auto;
+      grid-column-end: span 2;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="3"] {
+      grid-column-start: auto;
+      grid-column-end: span 3;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="4"] {
+      grid-column-start: auto;
+      grid-column-end: span 4;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="5"] {
+      grid-column-start: auto;
+      grid-column-end: span 5;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="6"] {
+      grid-column-start: auto;
+      grid-column-end: span 6;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="7"] {
+      grid-column-start: auto;
+      grid-column-end: span 7;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="8"] {
+      grid-column-start: auto;
+      grid-column-end: span 8;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="9"] {
+      grid-column-start: auto;
+      grid-column-end: span 9;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="10"] {
+      grid-column-start: auto;
+      grid-column-end: span 10;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="11"] {
+      grid-column-start: auto;
+      grid-column-end: span 11;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="12"] {
+      grid-column-start: auto;
+      grid-column-end: span 12;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-span="full"] {
+      grid-column-start: 1;
+      grid-column-end: -1;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="1"] {
+      grid-row-start: auto;
+      grid-row-end: span 1;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="2"] {
+      grid-row-start: auto;
+      grid-row-end: span 2;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="3"] {
+      grid-row-start: auto;
+      grid-row-end: span 3;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="4"] {
+      grid-row-start: auto;
+      grid-row-end: span 4;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="5"] {
+      grid-row-start: auto;
+      grid-row-end: span 5;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="6"] {
+      grid-row-start: auto;
+      grid-row-end: span 6;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="7"] {
+      grid-row-start: auto;
+      grid-row-end: span 7;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="8"] {
+      grid-row-start: auto;
+      grid-row-end: span 8;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="9"] {
+      grid-row-start: auto;
+      grid-row-end: span 9;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="10"] {
+      grid-row-start: auto;
+      grid-row-end: span 10;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="11"] {
+      grid-row-start: auto;
+      grid-row-end: span 11;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-row-span="12"] {
+      grid-row-start: auto;
+      grid-row-end: span 12;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="1"] {
+      grid-column-start: 1;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="2"] {
+      grid-column-start: 2;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="3"] {
+      grid-column-start: 3;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="4"] {
+      grid-column-start: 4;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="5"] {
+      grid-column-start: 5;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="6"] {
+      grid-column-start: 6;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="7"] {
+      grid-column-start: 7;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="8"] {
+      grid-column-start: 8;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="9"] {
+      grid-column-start: 9;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="10"] {
+      grid-column-start: 10;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="11"] {
+      grid-column-start: 11;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="12"] {
+      grid-column-start: 12;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-column-start="auto"] {
+      grid-column-start: auto;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-align-self="auto"] {
+      align-self: auto;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-align-self="start"] {
+      align-self: start;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-align-self="center"] {
+      align-self: center;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-align-self="end"] {
+      align-self: end;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-align-self="stretch"] {
+      align-self: stretch;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-xl-align-self="baseline"] {
+      align-self: baseline;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-size="xs"] {
+      font-size: var(--text-xs, 0.75rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-size="sm"] {
+      font-size: var(--text-sm, 0.875rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-size="base"] {
+      font-size: var(--text-base, 1rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-size="lg"] {
+      font-size: var(--text-lg, 1.125rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-size="xl"] {
+      font-size: var(--text-xl, 1.25rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-size="2xl"] {
+      font-size: var(--text-2xl, 1.5rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-size="3xl"] {
+      font-size: var(--text-3xl, 1.875rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-size="4xl"] {
+      font-size: var(--text-4xl, 2.25rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-size="5xl"] {
+      font-size: var(--text-5xl, 3rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-size="6xl"] {
+      font-size: var(--text-6xl, 3.75rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-weight="normal"] {
+      font-weight: var(--weight-normal);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-weight="medium"] {
+      font-weight: var(--weight-medium);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-weight="semibold"] {
+      font-weight: var(--weight-semibold);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-tone="default"] {
+      color: var(--foreground);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-tone="muted"] {
+      color: var(--muted-foreground);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-tone="primary"] {
+      color: var(--primary);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-tone="danger"] {
+      color: var(--destructive);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-leading="normal"] {
+      line-height: var(--leading-normal);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-leading="tight"] {
+      line-height: var(--leading-tight);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-align="start"] {
+      text-align: start;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-align="center"] {
+      text-align: center;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-align="end"] {
+      text-align: end;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-measure="none"] {
+      max-inline-size: none;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-measure="prose"] {
+      max-inline-size: 65ch;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-wrap="wrap"] {
+      text-wrap: wrap;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-wrap="balance"] {
+      text-wrap: balance;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-xl-wrap="pretty"] {
+      text-wrap: pretty;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-xl-direction="block"]
+      > :is(
+        .uiify-input,
+        .uiify-textarea,
+        .uiify-field,
+        .uiify-date-picker,
+        .uiify-input-group,
+        .uiify-file-upload,
+        .uiify-slider
+      ) {
+      max-inline-size: none;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-xl-direction="inline"]
+      > :is(
+        .uiify-input,
+        .uiify-textarea,
+        .uiify-field,
+        .uiify-date-picker,
+        .uiify-input-group,
+        .uiify-file-upload,
+        .uiify-slider
+      ) {
+      max-inline-size: revert-layer;
+    }
+  }
+
+  @media (width >= 80rem) {
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding="none"] {
+      padding-inline-start: 0;
+      padding-inline-end: 0;
+      padding-block-start: 0;
+      padding-block-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding="xs"] {
+      padding-inline-start: var(--spacing);
+      padding-inline-end: var(--spacing);
+      padding-block-start: var(--spacing);
+      padding-block-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding="sm"] {
+      padding-inline-start: calc(var(--spacing) * 2);
+      padding-inline-end: calc(var(--spacing) * 2);
+      padding-block-start: calc(var(--spacing) * 2);
+      padding-block-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding="md"] {
+      padding-inline-start: calc(var(--spacing) * 3);
+      padding-inline-end: calc(var(--spacing) * 3);
+      padding-block-start: calc(var(--spacing) * 3);
+      padding-block-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding="lg"] {
+      padding-inline-start: calc(var(--spacing) * 4);
+      padding-inline-end: calc(var(--spacing) * 4);
+      padding-block-start: calc(var(--spacing) * 4);
+      padding-block-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding="xl"] {
+      padding-inline-start: calc(var(--spacing) * 6);
+      padding-inline-end: calc(var(--spacing) * 6);
+      padding-block-start: calc(var(--spacing) * 6);
+      padding-block-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-inline="none"] {
+      padding-inline-start: 0;
+      padding-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-inline="xs"] {
+      padding-inline-start: var(--spacing);
+      padding-inline-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-inline="sm"] {
+      padding-inline-start: calc(var(--spacing) * 2);
+      padding-inline-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-inline="md"] {
+      padding-inline-start: calc(var(--spacing) * 3);
+      padding-inline-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-inline="lg"] {
+      padding-inline-start: calc(var(--spacing) * 4);
+      padding-inline-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-inline="xl"] {
+      padding-inline-start: calc(var(--spacing) * 6);
+      padding-inline-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-block="none"] {
+      padding-block-start: 0;
+      padding-block-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-block="xs"] {
+      padding-block-start: var(--spacing);
+      padding-block-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-block="sm"] {
+      padding-block-start: calc(var(--spacing) * 2);
+      padding-block-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-block="md"] {
+      padding-block-start: calc(var(--spacing) * 3);
+      padding-block-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-block="lg"] {
+      padding-block-start: calc(var(--spacing) * 4);
+      padding-block-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-padding-block="xl"] {
+      padding-block-start: calc(var(--spacing) * 6);
+      padding-block-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-width="auto"] {
+      inline-size: auto;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-width="full"] {
+      inline-size: 100%;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-width="fit"] {
+      inline-size: fit-content;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-width="sm"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 120);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-width="md"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 192);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-width="lg"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 288);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-height="auto"] {
+      block-size: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-height="full"] {
+      block-size: 100%;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-height="screen"] {
+      block-size: 100dvh;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-min-width="zero"] {
+      min-inline-size: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-min-width="full"] {
+      min-inline-size: 100%;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-max-width="none"] {
+      max-inline-size: none;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-max-width="sm"] {
+      max-inline-size: calc(var(--spacing) * 120);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-max-width="md"] {
+      max-inline-size: calc(var(--spacing) * 192);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-max-width="lg"] {
+      max-inline-size: calc(var(--spacing) * 288);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-max-width="prose"] {
+      max-inline-size: 65ch;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-grow="0"] {
+      flex-grow: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-grow="1"] {
+      flex-grow: 1;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-shrink="0"] {
+      flex-shrink: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-shrink="1"] {
+      flex-shrink: 1;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-overflow="visible"] {
+      overflow: visible;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-overflow="hidden"] {
+      overflow: hidden;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-xl-overflow="auto"] {
+      overflow: auto;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-xl-direction="block"] {
+      flex-direction: column;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-xl-direction="inline"] {
+      flex-direction: row;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-gap="none"] {
+      --uiify-layout-gap: 0;
+
+      row-gap: 0;
+      column-gap: 0;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-gap="xs"] {
+      --uiify-layout-gap: var(--spacing);
+
+      row-gap: var(--spacing);
+      column-gap: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-gap="sm"] {
+      --uiify-layout-gap: calc(var(--spacing) * 2);
+
+      row-gap: calc(var(--spacing) * 2);
+      column-gap: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-gap="md"] {
+      --uiify-layout-gap: calc(var(--spacing) * 3);
+
+      row-gap: calc(var(--spacing) * 3);
+      column-gap: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-gap="lg"] {
+      --uiify-layout-gap: calc(var(--spacing) * 4);
+
+      row-gap: calc(var(--spacing) * 4);
+      column-gap: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-gap="xl"] {
+      --uiify-layout-gap: calc(var(--spacing) * 6);
+
+      row-gap: calc(var(--spacing) * 6);
+      column-gap: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-align="start"] {
+      align-items: start;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-align="center"] {
+      align-items: center;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-align="end"] {
+      align-items: end;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-align="stretch"] {
+      align-items: stretch;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-align="baseline"] {
+      align-items: baseline;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-justify="start"] {
+      justify-content: start;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-justify="center"] {
+      justify-content: center;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-justify="end"] {
+      justify-content: end;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-justify="between"] {
+      justify-content: space-between;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-justify="around"] {
+      justify-content: space-around;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-xl-justify="evenly"] {
+      justify-content: space-evenly;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-xl-wrap="true"] {
+      flex-wrap: wrap;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-xl-wrap="false"] {
+      flex-wrap: nowrap;
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="1"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="2"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (2 - 1) * var(--uiify-layout-gap, 0%)) / 2
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="3"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (3 - 1) * var(--uiify-layout-gap, 0%)) / 3
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="4"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (4 - 1) * var(--uiify-layout-gap, 0%)) / 4
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="5"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (5 - 1) * var(--uiify-layout-gap, 0%)) / 5
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="6"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (6 - 1) * var(--uiify-layout-gap, 0%)) / 6
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="7"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (7 - 1) * var(--uiify-layout-gap, 0%)) / 7
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="8"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (8 - 1) * var(--uiify-layout-gap, 0%)) / 8
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="9"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (9 - 1) * var(--uiify-layout-gap, 0%)) / 9
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="10"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (10 - 1) * var(--uiify-layout-gap, 0%)) / 10
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="11"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (11 - 1) * var(--uiify-layout-gap, 0%)) / 11
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="12"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (12 - 1) * var(--uiify-layout-gap, 0%)) / 12
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="sidebar"] {
+      grid-template-columns: minmax(0, calc(var(--spacing) * 60)) minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="sidebar-end"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--spacing) * 60));
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="2:1"] {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="1:2"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="3:2"] {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-columns="2:3"] {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-row-gap="none"] {
+      row-gap: 0;
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-row-gap="xs"] {
+      row-gap: var(--spacing);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-row-gap="sm"] {
+      row-gap: calc(var(--spacing) * 2);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-row-gap="md"] {
+      row-gap: calc(var(--spacing) * 3);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-row-gap="lg"] {
+      row-gap: calc(var(--spacing) * 4);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-xl-row-gap="xl"] {
+      row-gap: calc(var(--spacing) * 6);
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="1"] {
+      grid-column-start: auto;
+      grid-column-end: span 1;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="2"] {
+      grid-column-start: auto;
+      grid-column-end: span 2;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="3"] {
+      grid-column-start: auto;
+      grid-column-end: span 3;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="4"] {
+      grid-column-start: auto;
+      grid-column-end: span 4;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="5"] {
+      grid-column-start: auto;
+      grid-column-end: span 5;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="6"] {
+      grid-column-start: auto;
+      grid-column-end: span 6;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="7"] {
+      grid-column-start: auto;
+      grid-column-end: span 7;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="8"] {
+      grid-column-start: auto;
+      grid-column-end: span 8;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="9"] {
+      grid-column-start: auto;
+      grid-column-end: span 9;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="10"] {
+      grid-column-start: auto;
+      grid-column-end: span 10;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="11"] {
+      grid-column-start: auto;
+      grid-column-end: span 11;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="12"] {
+      grid-column-start: auto;
+      grid-column-end: span 12;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-span="full"] {
+      grid-column-start: 1;
+      grid-column-end: -1;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="1"] {
+      grid-row-start: auto;
+      grid-row-end: span 1;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="2"] {
+      grid-row-start: auto;
+      grid-row-end: span 2;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="3"] {
+      grid-row-start: auto;
+      grid-row-end: span 3;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="4"] {
+      grid-row-start: auto;
+      grid-row-end: span 4;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="5"] {
+      grid-row-start: auto;
+      grid-row-end: span 5;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="6"] {
+      grid-row-start: auto;
+      grid-row-end: span 6;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="7"] {
+      grid-row-start: auto;
+      grid-row-end: span 7;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="8"] {
+      grid-row-start: auto;
+      grid-row-end: span 8;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="9"] {
+      grid-row-start: auto;
+      grid-row-end: span 9;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="10"] {
+      grid-row-start: auto;
+      grid-row-end: span 10;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="11"] {
+      grid-row-start: auto;
+      grid-row-end: span 11;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-row-span="12"] {
+      grid-row-start: auto;
+      grid-row-end: span 12;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="1"] {
+      grid-column-start: 1;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="2"] {
+      grid-column-start: 2;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="3"] {
+      grid-column-start: 3;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="4"] {
+      grid-column-start: 4;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="5"] {
+      grid-column-start: 5;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="6"] {
+      grid-column-start: 6;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="7"] {
+      grid-column-start: 7;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="8"] {
+      grid-column-start: 8;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="9"] {
+      grid-column-start: 9;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="10"] {
+      grid-column-start: 10;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="11"] {
+      grid-column-start: 11;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="12"] {
+      grid-column-start: 12;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-column-start="auto"] {
+      grid-column-start: auto;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-align-self="auto"] {
+      align-self: auto;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-align-self="start"] {
+      align-self: start;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-align-self="center"] {
+      align-self: center;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-align-self="end"] {
+      align-self: end;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-align-self="stretch"] {
+      align-self: stretch;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-xl-align-self="baseline"] {
+      align-self: baseline;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-size="xs"] {
+      font-size: var(--text-xs, 0.75rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-size="sm"] {
+      font-size: var(--text-sm, 0.875rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-size="base"] {
+      font-size: var(--text-base, 1rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-size="lg"] {
+      font-size: var(--text-lg, 1.125rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-size="xl"] {
+      font-size: var(--text-xl, 1.25rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-size="2xl"] {
+      font-size: var(--text-2xl, 1.5rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-size="3xl"] {
+      font-size: var(--text-3xl, 1.875rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-size="4xl"] {
+      font-size: var(--text-4xl, 2.25rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-size="5xl"] {
+      font-size: var(--text-5xl, 3rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-size="6xl"] {
+      font-size: var(--text-6xl, 3.75rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-weight="normal"] {
+      font-weight: var(--weight-normal);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-weight="medium"] {
+      font-weight: var(--weight-medium);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-weight="semibold"] {
+      font-weight: var(--weight-semibold);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-tone="default"] {
+      color: var(--foreground);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-tone="muted"] {
+      color: var(--muted-foreground);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-tone="primary"] {
+      color: var(--primary);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-tone="danger"] {
+      color: var(--destructive);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-leading="normal"] {
+      line-height: var(--leading-normal);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-leading="tight"] {
+      line-height: var(--leading-tight);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-align="start"] {
+      text-align: start;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-align="center"] {
+      text-align: center;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-align="end"] {
+      text-align: end;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-measure="none"] {
+      max-inline-size: none;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-measure="prose"] {
+      max-inline-size: 65ch;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-wrap="wrap"] {
+      text-wrap: wrap;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-wrap="balance"] {
+      text-wrap: balance;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-xl-wrap="pretty"] {
+      text-wrap: pretty;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-xl-direction="block"]
+      > :is(
+        .uiify-input,
+        .uiify-textarea,
+        .uiify-field,
+        .uiify-date-picker,
+        .uiify-input-group,
+        .uiify-file-upload,
+        .uiify-slider
+      ) {
+      max-inline-size: none;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-xl-direction="inline"]
+      > :is(
+        .uiify-input,
+        .uiify-textarea,
+        .uiify-field,
+        .uiify-date-picker,
+        .uiify-input-group,
+        .uiify-file-upload,
+        .uiify-slider
+      ) {
+      max-inline-size: revert-layer;
+    }
+  }
+
+  @container (width >= 96rem) {
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding="none"] {
+      padding-inline-start: 0;
+      padding-inline-end: 0;
+      padding-block-start: 0;
+      padding-block-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding="xs"] {
+      padding-inline-start: var(--spacing);
+      padding-inline-end: var(--spacing);
+      padding-block-start: var(--spacing);
+      padding-block-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding="sm"] {
+      padding-inline-start: calc(var(--spacing) * 2);
+      padding-inline-end: calc(var(--spacing) * 2);
+      padding-block-start: calc(var(--spacing) * 2);
+      padding-block-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding="md"] {
+      padding-inline-start: calc(var(--spacing) * 3);
+      padding-inline-end: calc(var(--spacing) * 3);
+      padding-block-start: calc(var(--spacing) * 3);
+      padding-block-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding="lg"] {
+      padding-inline-start: calc(var(--spacing) * 4);
+      padding-inline-end: calc(var(--spacing) * 4);
+      padding-block-start: calc(var(--spacing) * 4);
+      padding-block-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding="xl"] {
+      padding-inline-start: calc(var(--spacing) * 6);
+      padding-inline-end: calc(var(--spacing) * 6);
+      padding-block-start: calc(var(--spacing) * 6);
+      padding-block-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-inline="none"] {
+      padding-inline-start: 0;
+      padding-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-inline="xs"] {
+      padding-inline-start: var(--spacing);
+      padding-inline-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-inline="sm"] {
+      padding-inline-start: calc(var(--spacing) * 2);
+      padding-inline-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-inline="md"] {
+      padding-inline-start: calc(var(--spacing) * 3);
+      padding-inline-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-inline="lg"] {
+      padding-inline-start: calc(var(--spacing) * 4);
+      padding-inline-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-inline="xl"] {
+      padding-inline-start: calc(var(--spacing) * 6);
+      padding-inline-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-block="none"] {
+      padding-block-start: 0;
+      padding-block-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-block="xs"] {
+      padding-block-start: var(--spacing);
+      padding-block-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-block="sm"] {
+      padding-block-start: calc(var(--spacing) * 2);
+      padding-block-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-block="md"] {
+      padding-block-start: calc(var(--spacing) * 3);
+      padding-block-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-block="lg"] {
+      padding-block-start: calc(var(--spacing) * 4);
+      padding-block-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-padding-block="xl"] {
+      padding-block-start: calc(var(--spacing) * 6);
+      padding-block-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-width="auto"] {
+      inline-size: auto;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-width="full"] {
+      inline-size: 100%;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-width="fit"] {
+      inline-size: fit-content;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-width="sm"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 120);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-width="md"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 192);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-width="lg"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 288);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-height="auto"] {
+      block-size: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-height="full"] {
+      block-size: 100%;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-height="screen"] {
+      block-size: 100dvh;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-min-width="zero"] {
+      min-inline-size: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-min-width="full"] {
+      min-inline-size: 100%;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-max-width="none"] {
+      max-inline-size: none;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-max-width="sm"] {
+      max-inline-size: calc(var(--spacing) * 120);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-max-width="md"] {
+      max-inline-size: calc(var(--spacing) * 192);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-max-width="lg"] {
+      max-inline-size: calc(var(--spacing) * 288);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-max-width="prose"] {
+      max-inline-size: 65ch;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-grow="0"] {
+      flex-grow: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-grow="1"] {
+      flex-grow: 1;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-shrink="0"] {
+      flex-shrink: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-shrink="1"] {
+      flex-shrink: 1;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-overflow="visible"] {
+      overflow: visible;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-overflow="hidden"] {
+      overflow: hidden;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      ):not([data-responsive="viewport"])[data-2xl-overflow="auto"] {
+      overflow: auto;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-2xl-direction="block"] {
+      flex-direction: column;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-2xl-direction="inline"] {
+      flex-direction: row;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-gap="none"] {
+      --uiify-layout-gap: 0;
+
+      row-gap: 0;
+      column-gap: 0;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-gap="xs"] {
+      --uiify-layout-gap: var(--spacing);
+
+      row-gap: var(--spacing);
+      column-gap: var(--spacing);
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-gap="sm"] {
+      --uiify-layout-gap: calc(var(--spacing) * 2);
+
+      row-gap: calc(var(--spacing) * 2);
+      column-gap: calc(var(--spacing) * 2);
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-gap="md"] {
+      --uiify-layout-gap: calc(var(--spacing) * 3);
+
+      row-gap: calc(var(--spacing) * 3);
+      column-gap: calc(var(--spacing) * 3);
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-gap="lg"] {
+      --uiify-layout-gap: calc(var(--spacing) * 4);
+
+      row-gap: calc(var(--spacing) * 4);
+      column-gap: calc(var(--spacing) * 4);
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-gap="xl"] {
+      --uiify-layout-gap: calc(var(--spacing) * 6);
+
+      row-gap: calc(var(--spacing) * 6);
+      column-gap: calc(var(--spacing) * 6);
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-align="start"] {
+      align-items: start;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-align="center"] {
+      align-items: center;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-align="end"] {
+      align-items: end;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-align="stretch"] {
+      align-items: stretch;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-align="baseline"] {
+      align-items: baseline;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-justify="start"] {
+      justify-content: start;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-justify="center"] {
+      justify-content: center;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-justify="end"] {
+      justify-content: end;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-justify="between"] {
+      justify-content: space-between;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-justify="around"] {
+      justify-content: space-around;
+    }
+    :is([data-ui-layout="stack"], [data-ui-layout="grid"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-justify="evenly"] {
+      justify-content: space-evenly;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-2xl-wrap="true"] {
+      flex-wrap: wrap;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-2xl-wrap="false"] {
+      flex-wrap: nowrap;
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="1"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="2"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (2 - 1) * var(--uiify-layout-gap, 0%)) / 2
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="3"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (3 - 1) * var(--uiify-layout-gap, 0%)) / 3
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="4"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (4 - 1) * var(--uiify-layout-gap, 0%)) / 4
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="5"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (5 - 1) * var(--uiify-layout-gap, 0%)) / 5
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="6"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (6 - 1) * var(--uiify-layout-gap, 0%)) / 6
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="7"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (7 - 1) * var(--uiify-layout-gap, 0%)) / 7
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="8"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (8 - 1) * var(--uiify-layout-gap, 0%)) / 8
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="9"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (9 - 1) * var(--uiify-layout-gap, 0%)) / 9
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="10"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (10 - 1) * var(--uiify-layout-gap, 0%)) / 10
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="11"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (11 - 1) * var(--uiify-layout-gap, 0%)) / 11
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="12"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (12 - 1) * var(--uiify-layout-gap, 0%)) / 12
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="sidebar"] {
+      grid-template-columns: minmax(0, calc(var(--spacing) * 60)) minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="sidebar-end"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--spacing) * 60));
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="2:1"] {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="1:2"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="3:2"] {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-columns="2:3"] {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-row-gap="none"] {
+      row-gap: 0;
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-row-gap="xs"] {
+      row-gap: var(--spacing);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-row-gap="sm"] {
+      row-gap: calc(var(--spacing) * 2);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-row-gap="md"] {
+      row-gap: calc(var(--spacing) * 3);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-row-gap="lg"] {
+      row-gap: calc(var(--spacing) * 4);
+    }
+    [data-ui-layout="grid"]:not([data-responsive="viewport"])[data-2xl-row-gap="xl"] {
+      row-gap: calc(var(--spacing) * 6);
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="1"] {
+      grid-column-start: auto;
+      grid-column-end: span 1;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="2"] {
+      grid-column-start: auto;
+      grid-column-end: span 2;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="3"] {
+      grid-column-start: auto;
+      grid-column-end: span 3;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="4"] {
+      grid-column-start: auto;
+      grid-column-end: span 4;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="5"] {
+      grid-column-start: auto;
+      grid-column-end: span 5;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="6"] {
+      grid-column-start: auto;
+      grid-column-end: span 6;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="7"] {
+      grid-column-start: auto;
+      grid-column-end: span 7;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="8"] {
+      grid-column-start: auto;
+      grid-column-end: span 8;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="9"] {
+      grid-column-start: auto;
+      grid-column-end: span 9;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="10"] {
+      grid-column-start: auto;
+      grid-column-end: span 10;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="11"] {
+      grid-column-start: auto;
+      grid-column-end: span 11;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="12"] {
+      grid-column-start: auto;
+      grid-column-end: span 12;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-span="full"] {
+      grid-column-start: 1;
+      grid-column-end: -1;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="1"] {
+      grid-row-start: auto;
+      grid-row-end: span 1;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="2"] {
+      grid-row-start: auto;
+      grid-row-end: span 2;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="3"] {
+      grid-row-start: auto;
+      grid-row-end: span 3;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="4"] {
+      grid-row-start: auto;
+      grid-row-end: span 4;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="5"] {
+      grid-row-start: auto;
+      grid-row-end: span 5;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="6"] {
+      grid-row-start: auto;
+      grid-row-end: span 6;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="7"] {
+      grid-row-start: auto;
+      grid-row-end: span 7;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="8"] {
+      grid-row-start: auto;
+      grid-row-end: span 8;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="9"] {
+      grid-row-start: auto;
+      grid-row-end: span 9;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="10"] {
+      grid-row-start: auto;
+      grid-row-end: span 10;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="11"] {
+      grid-row-start: auto;
+      grid-row-end: span 11;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-row-span="12"] {
+      grid-row-start: auto;
+      grid-row-end: span 12;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="1"] {
+      grid-column-start: 1;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="2"] {
+      grid-column-start: 2;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="3"] {
+      grid-column-start: 3;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="4"] {
+      grid-column-start: 4;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="5"] {
+      grid-column-start: 5;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="6"] {
+      grid-column-start: 6;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="7"] {
+      grid-column-start: 7;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="8"] {
+      grid-column-start: 8;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="9"] {
+      grid-column-start: 9;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="10"] {
+      grid-column-start: 10;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="11"] {
+      grid-column-start: 11;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="12"] {
+      grid-column-start: 12;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-column-start="auto"] {
+      grid-column-start: auto;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-align-self="auto"] {
+      align-self: auto;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-align-self="start"] {
+      align-self: start;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-align-self="center"] {
+      align-self: center;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-align-self="end"] {
+      align-self: end;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-align-self="stretch"] {
+      align-self: stretch;
+    }
+    [data-ui-layout="grid-item"]:not([data-responsive="viewport"])[data-2xl-align-self="baseline"] {
+      align-self: baseline;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-size="xs"] {
+      font-size: var(--text-xs, 0.75rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-size="sm"] {
+      font-size: var(--text-sm, 0.875rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-size="base"] {
+      font-size: var(--text-base, 1rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-size="lg"] {
+      font-size: var(--text-lg, 1.125rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-size="xl"] {
+      font-size: var(--text-xl, 1.25rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-size="2xl"] {
+      font-size: var(--text-2xl, 1.5rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-size="3xl"] {
+      font-size: var(--text-3xl, 1.875rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-size="4xl"] {
+      font-size: var(--text-4xl, 2.25rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-size="5xl"] {
+      font-size: var(--text-5xl, 3rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-size="6xl"] {
+      font-size: var(--text-6xl, 3.75rem);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-weight="normal"] {
+      font-weight: var(--weight-normal);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-weight="medium"] {
+      font-weight: var(--weight-medium);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-weight="semibold"] {
+      font-weight: var(--weight-semibold);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-tone="default"] {
+      color: var(--foreground);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-tone="muted"] {
+      color: var(--muted-foreground);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-tone="primary"] {
+      color: var(--primary);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-tone="danger"] {
+      color: var(--destructive);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-leading="normal"] {
+      line-height: var(--leading-normal);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-leading="tight"] {
+      line-height: var(--leading-tight);
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-align="start"] {
+      text-align: start;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-align="center"] {
+      text-align: center;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-align="end"] {
+      text-align: end;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-measure="none"] {
+      max-inline-size: none;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-measure="prose"] {
+      max-inline-size: 65ch;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-wrap="wrap"] {
+      text-wrap: wrap;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-wrap="balance"] {
+      text-wrap: balance;
+    }
+    :is([data-ui-text="text"], [data-ui-text="heading"]):not(
+        [data-responsive="viewport"]
+      )[data-2xl-wrap="pretty"] {
+      text-wrap: pretty;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-2xl-direction="block"]
+      > :is(
+        .uiify-input,
+        .uiify-textarea,
+        .uiify-field,
+        .uiify-date-picker,
+        .uiify-input-group,
+        .uiify-file-upload,
+        .uiify-slider
+      ) {
+      max-inline-size: none;
+    }
+    [data-ui-layout="stack"]:not([data-responsive="viewport"])[data-2xl-direction="inline"]
+      > :is(
+        .uiify-input,
+        .uiify-textarea,
+        .uiify-field,
+        .uiify-date-picker,
+        .uiify-input-group,
+        .uiify-file-upload,
+        .uiify-slider
+      ) {
+      max-inline-size: revert-layer;
+    }
+  }
+
+  @media (width >= 96rem) {
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding="none"] {
+      padding-inline-start: 0;
+      padding-inline-end: 0;
+      padding-block-start: 0;
+      padding-block-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding="xs"] {
+      padding-inline-start: var(--spacing);
+      padding-inline-end: var(--spacing);
+      padding-block-start: var(--spacing);
+      padding-block-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding="sm"] {
+      padding-inline-start: calc(var(--spacing) * 2);
+      padding-inline-end: calc(var(--spacing) * 2);
+      padding-block-start: calc(var(--spacing) * 2);
+      padding-block-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding="md"] {
+      padding-inline-start: calc(var(--spacing) * 3);
+      padding-inline-end: calc(var(--spacing) * 3);
+      padding-block-start: calc(var(--spacing) * 3);
+      padding-block-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding="lg"] {
+      padding-inline-start: calc(var(--spacing) * 4);
+      padding-inline-end: calc(var(--spacing) * 4);
+      padding-block-start: calc(var(--spacing) * 4);
+      padding-block-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding="xl"] {
+      padding-inline-start: calc(var(--spacing) * 6);
+      padding-inline-end: calc(var(--spacing) * 6);
+      padding-block-start: calc(var(--spacing) * 6);
+      padding-block-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-inline="none"] {
+      padding-inline-start: 0;
+      padding-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-inline="xs"] {
+      padding-inline-start: var(--spacing);
+      padding-inline-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-inline="sm"] {
+      padding-inline-start: calc(var(--spacing) * 2);
+      padding-inline-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-inline="md"] {
+      padding-inline-start: calc(var(--spacing) * 3);
+      padding-inline-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-inline="lg"] {
+      padding-inline-start: calc(var(--spacing) * 4);
+      padding-inline-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-inline="xl"] {
+      padding-inline-start: calc(var(--spacing) * 6);
+      padding-inline-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-block="none"] {
+      padding-block-start: 0;
+      padding-block-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-block="xs"] {
+      padding-block-start: var(--spacing);
+      padding-block-end: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-block="sm"] {
+      padding-block-start: calc(var(--spacing) * 2);
+      padding-block-end: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-block="md"] {
+      padding-block-start: calc(var(--spacing) * 3);
+      padding-block-end: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-block="lg"] {
+      padding-block-start: calc(var(--spacing) * 4);
+      padding-block-end: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-padding-block="xl"] {
+      padding-block-start: calc(var(--spacing) * 6);
+      padding-block-end: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-width="auto"] {
+      inline-size: auto;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-width="full"] {
+      inline-size: 100%;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-width="fit"] {
+      inline-size: fit-content;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-width="sm"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 120);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-width="md"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 192);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-width="lg"] {
+      inline-size: 100%;
+      max-inline-size: calc(var(--spacing) * 288);
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-height="auto"] {
+      block-size: auto;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-height="full"] {
+      block-size: 100%;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-height="screen"] {
+      block-size: 100dvh;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-min-width="zero"] {
+      min-inline-size: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-min-width="full"] {
+      min-inline-size: 100%;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-max-width="none"] {
+      max-inline-size: none;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-max-width="sm"] {
+      max-inline-size: calc(var(--spacing) * 120);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-max-width="md"] {
+      max-inline-size: calc(var(--spacing) * 192);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-max-width="lg"] {
+      max-inline-size: calc(var(--spacing) * 288);
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-max-width="prose"] {
+      max-inline-size: 65ch;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-grow="0"] {
+      flex-grow: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-grow="1"] {
+      flex-grow: 1;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-shrink="0"] {
+      flex-shrink: 0;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-shrink="1"] {
+      flex-shrink: 1;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-overflow="visible"] {
+      overflow: visible;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-overflow="hidden"] {
+      overflow: hidden;
+    }
+    :is(
+        [data-ui-layout="box"],
+        [data-ui-layout="section"],
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"],
+        [data-ui-layout="grid-item"]
+      )[data-responsive="viewport"][data-2xl-overflow="auto"] {
+      overflow: auto;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-2xl-direction="block"] {
+      flex-direction: column;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-2xl-direction="inline"] {
+      flex-direction: row;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-gap="none"] {
+      --uiify-layout-gap: 0;
+
+      row-gap: 0;
+      column-gap: 0;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-gap="xs"] {
+      --uiify-layout-gap: var(--spacing);
+
+      row-gap: var(--spacing);
+      column-gap: var(--spacing);
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-gap="sm"] {
+      --uiify-layout-gap: calc(var(--spacing) * 2);
+
+      row-gap: calc(var(--spacing) * 2);
+      column-gap: calc(var(--spacing) * 2);
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-gap="md"] {
+      --uiify-layout-gap: calc(var(--spacing) * 3);
+
+      row-gap: calc(var(--spacing) * 3);
+      column-gap: calc(var(--spacing) * 3);
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-gap="lg"] {
+      --uiify-layout-gap: calc(var(--spacing) * 4);
+
+      row-gap: calc(var(--spacing) * 4);
+      column-gap: calc(var(--spacing) * 4);
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-gap="xl"] {
+      --uiify-layout-gap: calc(var(--spacing) * 6);
+
+      row-gap: calc(var(--spacing) * 6);
+      column-gap: calc(var(--spacing) * 6);
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-align="start"] {
+      align-items: start;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-align="center"] {
+      align-items: center;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-align="end"] {
+      align-items: end;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-align="stretch"] {
+      align-items: stretch;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-align="baseline"] {
+      align-items: baseline;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-justify="start"] {
+      justify-content: start;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-justify="center"] {
+      justify-content: center;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-justify="end"] {
+      justify-content: end;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-justify="between"] {
+      justify-content: space-between;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-justify="around"] {
+      justify-content: space-around;
+    }
+    :is(
+        [data-ui-layout="stack"],
+        [data-ui-layout="grid"]
+      )[data-responsive="viewport"][data-2xl-justify="evenly"] {
+      justify-content: space-evenly;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-2xl-wrap="true"] {
+      flex-wrap: wrap;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-2xl-wrap="false"] {
+      flex-wrap: nowrap;
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="1"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="2"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (2 - 1) * var(--uiify-layout-gap, 0%)) / 2
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="3"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (3 - 1) * var(--uiify-layout-gap, 0%)) / 3
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="4"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (4 - 1) * var(--uiify-layout-gap, 0%)) / 4
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="5"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (5 - 1) * var(--uiify-layout-gap, 0%)) / 5
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="6"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (6 - 1) * var(--uiify-layout-gap, 0%)) / 6
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="7"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (7 - 1) * var(--uiify-layout-gap, 0%)) / 7
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="8"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (8 - 1) * var(--uiify-layout-gap, 0%)) / 8
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="9"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (9 - 1) * var(--uiify-layout-gap, 0%)) / 9
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="10"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (10 - 1) * var(--uiify-layout-gap, 0%)) / 10
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="11"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (11 - 1) * var(--uiify-layout-gap, 0%)) / 11
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="12"] {
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          max(
+            min(100%, calc(var(--spacing) * 48)),
+            (100% - (12 - 1) * var(--uiify-layout-gap, 0%)) / 12
+          ),
+          1fr
+        )
+      );
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="sidebar"] {
+      grid-template-columns: minmax(0, calc(var(--spacing) * 60)) minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="sidebar-end"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--spacing) * 60));
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="2:1"] {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="1:2"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="3:2"] {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-columns="2:3"] {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-row-gap="none"] {
+      row-gap: 0;
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-row-gap="xs"] {
+      row-gap: var(--spacing);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-row-gap="sm"] {
+      row-gap: calc(var(--spacing) * 2);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-row-gap="md"] {
+      row-gap: calc(var(--spacing) * 3);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-row-gap="lg"] {
+      row-gap: calc(var(--spacing) * 4);
+    }
+    [data-ui-layout="grid"][data-responsive="viewport"][data-2xl-row-gap="xl"] {
+      row-gap: calc(var(--spacing) * 6);
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="1"] {
+      grid-column-start: auto;
+      grid-column-end: span 1;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="2"] {
+      grid-column-start: auto;
+      grid-column-end: span 2;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="3"] {
+      grid-column-start: auto;
+      grid-column-end: span 3;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="4"] {
+      grid-column-start: auto;
+      grid-column-end: span 4;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="5"] {
+      grid-column-start: auto;
+      grid-column-end: span 5;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="6"] {
+      grid-column-start: auto;
+      grid-column-end: span 6;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="7"] {
+      grid-column-start: auto;
+      grid-column-end: span 7;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="8"] {
+      grid-column-start: auto;
+      grid-column-end: span 8;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="9"] {
+      grid-column-start: auto;
+      grid-column-end: span 9;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="10"] {
+      grid-column-start: auto;
+      grid-column-end: span 10;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="11"] {
+      grid-column-start: auto;
+      grid-column-end: span 11;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="12"] {
+      grid-column-start: auto;
+      grid-column-end: span 12;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-span="full"] {
+      grid-column-start: 1;
+      grid-column-end: -1;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="1"] {
+      grid-row-start: auto;
+      grid-row-end: span 1;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="2"] {
+      grid-row-start: auto;
+      grid-row-end: span 2;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="3"] {
+      grid-row-start: auto;
+      grid-row-end: span 3;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="4"] {
+      grid-row-start: auto;
+      grid-row-end: span 4;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="5"] {
+      grid-row-start: auto;
+      grid-row-end: span 5;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="6"] {
+      grid-row-start: auto;
+      grid-row-end: span 6;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="7"] {
+      grid-row-start: auto;
+      grid-row-end: span 7;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="8"] {
+      grid-row-start: auto;
+      grid-row-end: span 8;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="9"] {
+      grid-row-start: auto;
+      grid-row-end: span 9;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="10"] {
+      grid-row-start: auto;
+      grid-row-end: span 10;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="11"] {
+      grid-row-start: auto;
+      grid-row-end: span 11;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-row-span="12"] {
+      grid-row-start: auto;
+      grid-row-end: span 12;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="1"] {
+      grid-column-start: 1;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="2"] {
+      grid-column-start: 2;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="3"] {
+      grid-column-start: 3;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="4"] {
+      grid-column-start: 4;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="5"] {
+      grid-column-start: 5;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="6"] {
+      grid-column-start: 6;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="7"] {
+      grid-column-start: 7;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="8"] {
+      grid-column-start: 8;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="9"] {
+      grid-column-start: 9;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="10"] {
+      grid-column-start: 10;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="11"] {
+      grid-column-start: 11;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="12"] {
+      grid-column-start: 12;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-column-start="auto"] {
+      grid-column-start: auto;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-align-self="auto"] {
+      align-self: auto;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-align-self="start"] {
+      align-self: start;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-align-self="center"] {
+      align-self: center;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-align-self="end"] {
+      align-self: end;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-align-self="stretch"] {
+      align-self: stretch;
+    }
+    [data-ui-layout="grid-item"][data-responsive="viewport"][data-2xl-align-self="baseline"] {
+      align-self: baseline;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-size="xs"] {
+      font-size: var(--text-xs, 0.75rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-size="sm"] {
+      font-size: var(--text-sm, 0.875rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-size="base"] {
+      font-size: var(--text-base, 1rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-size="lg"] {
+      font-size: var(--text-lg, 1.125rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-size="xl"] {
+      font-size: var(--text-xl, 1.25rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-size="2xl"] {
+      font-size: var(--text-2xl, 1.5rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-size="3xl"] {
+      font-size: var(--text-3xl, 1.875rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-size="4xl"] {
+      font-size: var(--text-4xl, 2.25rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-size="5xl"] {
+      font-size: var(--text-5xl, 3rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-size="6xl"] {
+      font-size: var(--text-6xl, 3.75rem);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-weight="normal"] {
+      font-weight: var(--weight-normal);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-weight="medium"] {
+      font-weight: var(--weight-medium);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-weight="semibold"] {
+      font-weight: var(--weight-semibold);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-tone="default"] {
+      color: var(--foreground);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-tone="muted"] {
+      color: var(--muted-foreground);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-tone="primary"] {
+      color: var(--primary);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-tone="danger"] {
+      color: var(--destructive);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-leading="normal"] {
+      line-height: var(--leading-normal);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-leading="tight"] {
+      line-height: var(--leading-tight);
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-align="start"] {
+      text-align: start;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-align="center"] {
+      text-align: center;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-align="end"] {
+      text-align: end;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-measure="none"] {
+      max-inline-size: none;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-measure="prose"] {
+      max-inline-size: 65ch;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-wrap="wrap"] {
+      text-wrap: wrap;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-wrap="balance"] {
+      text-wrap: balance;
+    }
+    :is(
+        [data-ui-text="text"],
+        [data-ui-text="heading"]
+      )[data-responsive="viewport"][data-2xl-wrap="pretty"] {
+      text-wrap: pretty;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-2xl-direction="block"]
+      > :is(
+        .uiify-input,
+        .uiify-textarea,
+        .uiify-field,
+        .uiify-date-picker,
+        .uiify-input-group,
+        .uiify-file-upload,
+        .uiify-slider
+      ) {
+      max-inline-size: none;
+    }
+    [data-ui-layout="stack"][data-responsive="viewport"][data-2xl-direction="inline"]
       > :is(
         .uiify-input,
         .uiify-textarea,

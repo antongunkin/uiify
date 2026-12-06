@@ -4,8 +4,6 @@
 Rules and anti-patterns: [index.md](./index.md). Each entry links to a generated reference with
 its exports, props and shapes; exact types are in the `.d.ts` file listed in the Types column.
 
-UI documents (`@gunkin/uiify/ai`) use many of these components as parts; the part types are in `dist/ai/catalog.generated.d.ts`.
-
 ## Tiers
 
 | Tier | Meaning | Client JavaScript | Without JavaScript |
@@ -27,7 +25,7 @@ UI documents (`@gunkin/uiify/ai`) use many of these components as parts; the par
 | Component | Import | Tier | State | Native element | Types | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | [layout](./reference/components/layout.md) | `@gunkin/uiify/components/layout` | 0 | none | `div/section` | `dist/components/layout.d.ts` | Stateless public Box, Section, Stack, Grid and GridItem. Static layout stylesheet owns geometry; no client entry. Status: pending. |
-| [typography](./reference/components/typography.md) | `@gunkin/uiify/components/typography` | 0 | none | `p/h1-h6` | `dist/components/typography.d.ts` | Stateless Text and Heading; semantic tag independent of token-based optional appearance. Status: pending. |
+| [typography](./reference/components/typography.md) | `@gunkin/uiify/components/typography` | 0 | none | `p/h1-h6/code` | `dist/components/typography.d.ts` | Stateless Text and Heading, and Code (inline `code`); semantic tag independent of token-based optional appearance. Status: pending. |
 | [accordion](./reference/components/accordion.md) | `@gunkin/uiify/components/accordion` | 0 | S1 | `details[name]` | `dist/components/accordion.d.ts` | Compound native details/summary disclosure; the same name on every AccordionItem makes it single-open. Built on @gunkin/uiify/elements/native-details. |
 | [alert-dialog](./reference/components/alert-dialog.md) | `@gunkin/uiify/components/alert-dialog` | 0 | S1 | `dialog[role=alertdialog] + command=show-modal` | `dist/components/alert-dialog.d.ts` | Native modal alertdialog via show-modal; Cancel/Action are request-close invokers. Baseline Chrome 139 / Firefox 147 / Safari 26.2; below it UIEnhance's invoker fallback runs the command after hydration. |
 | [breadcrumb](./reference/components/breadcrumb.md) | `@gunkin/uiify/components/breadcrumb` | 0 | none | `nav>ol` | `dist/components/breadcrumb.d.ts` | Ellipsis expand/collapse is a native details/summary disclosure, built on @gunkin/uiify/elements/native-details. |
@@ -70,13 +68,16 @@ UI documents (`@gunkin/uiify/ai`) use many of these components as parts; the par
 | [context-menu](./reference/components/context-menu.md) | `@gunkin/uiify/components/context-menu` | 2 | S2 | `[popover]` | `dist/components/context-menu.d.ts` |  |
 | [tags-input](./reference/components/tags-input.md) | `@gunkin/uiify/components/tags-input` | 2 | none | `input` | `dist/components/tags-input.d.ts` |  |
 | [input-otp](./reference/components/input-otp.md) | `@gunkin/uiify/components/input-otp` | 2 | none | `input` | `dist/components/input-otp.d.ts` |  |
-| [color-picker](./reference/components/color-picker.md) | `@gunkin/uiify/components/color-picker` | 1 | S1 | `input[type=color]` | `dist/components/color-picker.d.ts` |  |
+| [color-picker](./reference/components/color-picker.md) | `@gunkin/uiify/components/color-picker` | 1 | S1 | `input[type=text] + input[type=color]` | `dist/components/color-picker.d.ts` |  |
 | [virtual-scroll](./reference/components/virtual-scroll.md) | `@gunkin/uiify/components/virtual-scroll` | 2 | none | `div[overflow]` | `dist/components/virtual-scroll.d.ts` |  |
 | [table-of-contents](./reference/components/table-of-contents.md) | `@gunkin/uiify/components/table-of-contents` | 2 | S1 | `nav + button[popovertarget] + [popover] + a[href]` | `dist/components/table-of-contents.d.ts` | Base entry is a server-pure native navigation shell; /client adds enhancements. Native links and popover invocation/dismissal work without JavaScript. |
 | [navigation-menu](./reference/components/navigation-menu.md) | `@gunkin/uiify/components/navigation-menu` | 1 | S1 | `nav + button[popovertarget] + [popover] + a[href]` | `dist/components/navigation-menu.d.ts` | Root entry is a server-pure native shell (open, Escape, outside press, one open, Tab order work without JavaScript); /client adds focus-out and SPA-navigation close, aria-expanded sync and opt-in openOnHover. |
 | [scroller](./reference/components/scroller.md) | `@gunkin/uiify/components/scroller` | 0 | none | `div > div[overflow-inline:auto]` | `dist/components/scroller.d.ts` | Root entry is server-pure: native inline scrolling, scroll-driven edge shades, bleed and snap are CSS; a name makes the viewport a focusable region. /client adds optional named previous/next buttons (hidden until hydration, tabindex -1), focus clearance and keep-current-in-view. |
+| [sidebar](./reference/components/sidebar.md) | `@gunkin/uiify/components/sidebar` | 0 | S1 | `nav + input[type=checkbox][role=switch] + [popover] + details` | `dist/components/sidebar.d.ts` |  |
 | [aspect-ratio](./reference/components/aspect-ratio.md) | `@gunkin/uiify/components/aspect-ratio` | 0 | none | `div` | `dist/components/aspect-ratio.d.ts` | Static layout component; native CSS aspect-ratio isolates child intrinsic sizing. |
 | [badge](./reference/components/badge.md) | `@gunkin/uiify/components/badge` | 0 | none | `span` | `dist/components/badge.d.ts` |  |
+| [kbd](./reference/components/kbd.md) | `@gunkin/uiify/components/kbd` | 0 | none | `kbd > kbd` | `dist/components/kbd.d.ts` |  |
+| [resizable](./reference/components/resizable.md) | `@gunkin/uiify/components/resizable` | 2 | none | `div[flex] > div[panel] + div[handle: role=separator after hydration]` | `dist/components/resizable.d.ts` | Status: pending. |
 | [chip](./reference/components/chip.md) | `@gunkin/uiify/components/chip` | 0 | S1 | `ul > li > span + button \| a[href] \| label > input[type=checkbox]` | `dist/components/chip.d.ts` | Server-pure ChipGroup, Chip, ChipRemove and ChipCheckbox: removal by link or form submit and toggling a checkbox chip work without JavaScript. ChipGroupClient in the /client entry restores focus after a client-side removal. Status: pending. |
 | [separator](./reference/components/separator.md) | `@gunkin/uiify/components/separator` | 0 | none | `hr` | `dist/components/separator.d.ts` | Native hr; FieldSeparator (components/field) adds a labelled divider with two decorative hr lines around a text span. |
 | [card](./reference/components/card.md) | `@gunkin/uiify/components/card` | 0 | none | `div` | `dist/components/card.d.ts` | Static markup: CardHeader, CardTitle, CardDescription, CardAction, CardContent and CardFooter are polymorphic div parts; size="sm" is data-size, and the CardAction column is plain CSS grid. |
@@ -89,6 +90,7 @@ UI documents (`@gunkin/uiify/ai`) use many of these components as parts; the par
 | [date-picker](./reference/components/date-picker.md) | `@gunkin/uiify/components/date-picker` | 0 | native | `input[type=date]` | `dist/components/date-picker.d.ts` | Native date picker; stylesheet styles the outer input only. |
 | [form-error-summary](./reference/components/form-error-summary.md) | `@gunkin/uiify/components/form-error-summary` | 0 | none | `section + heading + ul + links` | `dist/components/form-error-summary.d.ts` | Static server-rendered error links; no alert or focus script. |
 | [description-list](./reference/components/description-list.md) | `@gunkin/uiify/components/description-list` | 0 | none | `dl + dt + dd` | `dist/components/description-list.d.ts` |  |
+| [tree](./reference/components/tree.md) | `@gunkin/uiify/components/tree` | 2 | S1 | `ul > li > details/summary (SSR) → ul[role=tree] > li[role=treeitem] (client)` | `dist/components/tree.d.ts` | Before hydration nested lists with native details branches expand and links work without JavaScript; selection, arrows and reordering need hydration. |
 
 ## Elements
 

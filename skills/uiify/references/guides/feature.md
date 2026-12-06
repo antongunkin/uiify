@@ -1,5 +1,7 @@
 # A feature for the PM
 
+The file rules of a feature are in `designs.md` next to this file; read it first.
+
 Work without stopping for approval. A gap in the request goes into the brief as `?` and into your report.
 
 ## Zone

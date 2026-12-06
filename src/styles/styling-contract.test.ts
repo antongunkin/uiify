@@ -60,7 +60,6 @@ describe("strict styling contract", () => {
     const migratedSources = [
       "base.css",
       "components/dialog-surface.css",
-      "tailwind-legacy.css",
       "uiify/effects.css",
       "layout/declarations.ts",
     ]

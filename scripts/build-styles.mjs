@@ -37,6 +37,10 @@ for (const style of styles) {
 // The adapter and themes are consumer Tailwind input: copied raw, at the same relative paths.
 await copyFile(resolve(root, "src/styles/tailwind.css"), resolve(root, "dist/styles/tailwind.css"));
 await copyFile(
+  resolve(root, "src/styles/layer-order.css"),
+  resolve(root, "dist/styles/layer-order.css"),
+);
+await copyFile(
   resolve(root, "src/styles/layout.generated.css"),
   resolve(root, "dist/styles/layout.generated.css"),
 );

@@ -48,3 +48,24 @@ export type HeadingProps<TAs extends ElementType = "h2"> = RenderableProps<
   Record<string, never>,
   HTMLElement
 >;
+export interface CodeOwnProps {
+  /** The path, file name or identifier shown as code. */
+  readonly children?: ReactNode;
+  /**
+   * Text direction of the code. Code reads left to right, so it keeps that order inside
+   * right-to-left text; pass `"auto"` or `"rtl"` to change it, or `undefined` to omit it.
+   * @default "ltr"
+   */
+  readonly dir?: string | undefined;
+  /**
+   * Whether page translation may change the code; `"no"` keeps paths and names as written.
+   * @default "no"
+   */
+  readonly translate?: "yes" | "no" | undefined;
+}
+export type CodeProps<TAs extends ElementType = "code"> = RenderableProps<
+  TAs,
+  CodeOwnProps,
+  Record<string, never>,
+  HTMLElement
+>;

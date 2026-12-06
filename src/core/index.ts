@@ -19,5 +19,6 @@ export * from "./render.js";
 export * from "./roving-focus.js";
 export * from "./split-ref.js";
 export * from "./text-direction.js";
+export * from "./typeahead.js";
 export * from "./tabbable.js";
 export * from "./visually-hidden.js";

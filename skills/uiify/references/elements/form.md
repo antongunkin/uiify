@@ -14,7 +14,7 @@ Do not make a form for a collection of unrelated actions or for navigation alone
 
 ## Structure
 
-`Form` renders a native `<form>` and uses browser validation by default. Label every control; group related choices with `fieldset` and `legend`. Put one clearly named submit action after the fields. `validationBehavior="aria"` sets `noValidate`, so the page must provide its own accessible validation.
+`Form` renders a native `<form>` and uses browser validation by default. Label every control; group related choices with `fieldset` and `legend`. Put one clearly named submit action after the fields. `validationBehavior="aria"` sets `noValidate`, so the page must provide its own accessible validation. `toolname` with `tooldescription` makes the form a WebMCP tool for browser agents: each named field becomes a parameter and its label the description, so use `NativeSelect`, not `Combobox`, in such a form.
 
 ## Responsive
 

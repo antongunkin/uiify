@@ -48,6 +48,15 @@ describe("behavior.css", () => {
     );
   });
 
+  it("keeps a closed Sidebar panel in flow with a display consumers can override", () => {
+    expect(behaviorLayer()).toContain(
+      "[popover]:not(:popover-open, .uiify-sidebar) { display: none !important; }",
+    );
+    const css = normalizeCss(behaviorSource);
+    expect(css).toMatch(/\.uiify-sidebar \{ display: flex; flex-direction: column;/);
+    expect(css).not.toMatch(/\.uiify-sidebar[^{,]*\{[^}]*display: (?:flex|block)[^;]*!important/);
+  });
+
   it("hides closed dialogs even when author CSS sets display", () => {
     expect(behaviorLayer()).toContain("dialog:not([open]) { display: none !important; }");
   });

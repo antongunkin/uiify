@@ -10,7 +10,7 @@ People need to read or copy source text while preserving whitespace and line bre
 
 ## Avoid when
 
-Do not put prose in preformatted code or make copying the only way to access the content. Avoid horizontal overflow that hides important lines without an intentional scroll container.
+Do not put prose in preformatted code or make copying the only way to access the content. Avoid horizontal overflow that hides important lines without an intentional scroll container. For a single path or identifier in a sentence use `Code` instead.
 
 ## Structure
 

@@ -7,6 +7,9 @@ import { button } from "./button.js";
 import { tabs } from "./tabs.js";
 import { lineChart } from "./line-chart.js";
 import { badge } from "./badge.js";
+import { code } from "./code.js";
+import { kbd, kbdGroup } from "./kbd.js";
+import { resizableHandle, resizablePanelGroup } from "./resizable.js";
 import { chip, chipGroup } from "./chip.js";
 import { separator } from "./separator.js";
 import { fieldSeparator } from "./field-separator.js";
@@ -57,9 +60,11 @@ import { table } from "./table.js";
 import { tableOfContents } from "./table-of-contents.js";
 import { navigationMenu } from "./navigation-menu.js";
 import { scroller } from "./scroller.js";
+import { sidebar } from "./sidebar.js";
 import { combobox } from "./combobox.js";
 import { carousel } from "./carousel.js";
 import { candleChart, virtualScroll } from "./candle-chart.js";
+import { tree } from "./tree.js";
 
 /** The default UIify style. Each component family adds its recipe here as it migrates. */
 export const uiify = defineStyle("uiify", [
@@ -71,6 +76,11 @@ export const uiify = defineStyle("uiify", [
   tabs,
   lineChart,
   badge,
+  code,
+  kbd,
+  kbdGroup,
+  resizablePanelGroup,
+  resizableHandle,
   chip,
   chipGroup,
   separator,
@@ -128,8 +138,10 @@ export const uiify = defineStyle("uiify", [
   tableOfContents,
   navigationMenu,
   scroller,
+  sidebar,
   combobox,
   carousel,
   virtualScroll,
   candleChart,
+  tree,
 ]);

@@ -3,7 +3,7 @@
 Import every name from "@gunkin/uiify".
 Every part also takes the native attributes of its element (`id`, `name`, `href`, `action`, `method`,
 `required`, `aria-*`, ...). `as` changes the element (`<Stack as="form">`). `className` (theme classes) and `style` customize a part.
-Layout and text value props take `{ base, sm, md, lg }`: `size={{ base: "xl", md: "5xl" }}`; they follow
+Layout and text value props take `{ base, sm, md, lg, xl, "2xl" }` (Tailwind's breakpoints): `size={{ base: "xl", md: "5xl" }}`; they follow
 the nearest `container` ancestor, so give the outer Stack `container`.
 
 ## Layout and text
@@ -15,6 +15,7 @@ Geometry props on Box, Section, Stack, Grid, GridItem: padding?: none|xs|sm|md|l
 - GridItem: columnSpan?: 1..12|full; rowSpan?: 1..12; columnStart?: 1..12|auto; alignSelf?: auto|start|center|end|stretch|baseline
 - Text: size?: xs|sm|base|lg|xl|2xl|3xl|4xl|5xl|6xl; weight?: normal|medium|semibold; tone?: default|muted|primary|danger; leading?: normal|tight; align?: start|center|end; measure?: none|prose; wrap?: wrap|balance|pretty; responsive?: container|viewport
 - Heading: Text props; level?: 1..6
+- Code: dir?: ltr|rtl|auto; translate?: yes|no
 
 ## Components
 - Accordion
@@ -92,7 +93,7 @@ Geometry props on Box, Section, Stack, Grid, GridItem: padding?: none|xs|sm|md|l
 - FieldTitle
 - FieldLegend: variant?: label|legend
 - FieldSet
-- Form: validationBehavior?: native|aria
+- Form: validationBehavior?: native|aria; toolname?: string; tooldescription?: string; toolautosubmit?: boolean
 - FormErrorSummary: title: node; errors: { href: string; message: node }[]
 - Header: placement?: sticky|static; tone?: default|primary
 - Input: value?: string; defaultValue?: string; disabled?: boolean; readOnly?: boolean; invalid?: boolean; size?: sm|md|lg
@@ -103,6 +104,8 @@ Geometry props on Box, Section, Stack, Grid, GridItem: padding?: none|xs|sm|md|l
 - ItemContent
 - ItemMedia
 - ItemMetadata
+- Kbd: label?: string
+- KbdGroup
 - NativeSelectContent
 - NativeSelectOptGroup: label: string
 - NativeSelectOption: disabled?: boolean; value: string
@@ -123,6 +126,30 @@ Geometry props on Box, Section, Stack, Grid, GridItem: padding?: none|xs|sm|md|l
 - Scroller: aria-label?: string; aria-labelledby?: string; bleed?: ScrollerBleed; snap?: proximity|mandatory
 - SegmentedControl: id: string; items: { value: string; label: node; disabled?: boolean }[]; defaultValue?: string; disabled?: boolean; orientation?: horizontal|vertical; fullWidth?: boolean; size?: sm|md|lg
 - Separator: orientation?: horizontal|vertical
+- Sidebar: collapsible?: none|icon|offcanvas; id?: string; side?: start|end; variant?: sidebar|floating|inset
+- SidebarClose: target: string
+- SidebarContent
+- SidebarFooter
+- SidebarGroup: collapsible?: boolean; defaultOpen?: boolean
+- SidebarGroupAction
+- SidebarGroupContent
+- SidebarGroupLabel
+- SidebarGroupTrigger
+- SidebarHeader
+- SidebarInset
+- SidebarMenu
+- SidebarMenuAction: showOnHover?: boolean
+- SidebarMenuBadge
+- SidebarMenuButton: active?: boolean; disabled?: boolean; size?: sm|default|lg; type?: button|submit|reset; variant?: default|outline; href?: string
+- SidebarMenuItem: collapsible?: boolean; defaultOpen?: boolean
+- SidebarMenuSub
+- SidebarMenuSubButton: active?: boolean; disabled?: boolean; size?: sm|md; type?: button|submit|reset; href?: string
+- SidebarMenuSubItem
+- SidebarMenuTrigger: size?: sm|default|lg; variant?: default|outline
+- SidebarProvider
+- SidebarRail: target: string
+- SidebarSeparator
+- SidebarTrigger: defaultOpen?: boolean; side?: start|end; target: string
 - Skeleton: circle?: boolean; height?: string | number; loading?: boolean; variant?: pulse|shimmer|none; width?: string | number
 - SkipLink
 - SkipLinkGroup
@@ -165,4 +192,6 @@ Geometry props on Box, Section, Stack, Grid, GridItem: padding?: none|xs|sm|md|l
 - Card with header and footer: `<Card><CardHeader><CardTitle as="h2">Team plan</CardTitle><CardDescription>Billed yearly.</CardDescription><CardAction><Badge variant="outline">Popular</Badge></CardAction></CardHeader><CardContent>$12 per seat.</CardContent><CardFooter><Button>Choose plan</Button></CardFooter></Card>`
 - Link that looks like a button: `<Button href="/auth/google" variant="outline">Continue with Google</Button>`
 - Divider with text: `<FieldSeparator>or</FieldSeparator>`
+- Shortcut hint: `<Text tone="muted">Press <KbdGroup><Kbd label="Command">⌘</Kbd>+<Kbd>K</Kbd></KbdGroup> to search</Text>`
 - Form in layout: `<Stack as="form" action="/subscribe" method="post" gap="md"><Field><FieldLabel htmlFor="email">Email</FieldLabel><Input id="email" type="email" name="email" /></Field><Button type="submit">Subscribe</Button></Stack>`
+- Sidebar, trigger in the inset: `<SidebarProvider><Sidebar id="nav" aria-label="Main"><SidebarMenu><SidebarMenuItem><SidebarMenuButton href="/" active><span>Home</span></SidebarMenuButton></SidebarMenuItem></SidebarMenu></Sidebar><SidebarInset><SidebarTrigger target="nav"><svg aria-hidden="true"><path d="M2 2h12v12H2z" /></svg></SidebarTrigger></SidebarInset></SidebarProvider>`

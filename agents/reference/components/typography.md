@@ -2,10 +2,10 @@
 # typography
 
 - Import: `@gunkin/uiify/components/typography`
-- Tier 0 (RSC — zero client JavaScript); state source none; native element `p/h1-h6`
+- Tier 0 (RSC — zero client JavaScript); state source none; native element `p/h1-h6/code`
 - Without JavaScript: full
 - Types file: `dist/components/typography.d.ts`
-- Note: Stateless Text and Heading; semantic tag independent of token-based optional appearance.
+- Note: Stateless Text and Heading, and Code (inline `code`); semantic tag independent of token-based optional appearance.
 - Status: pending
 
 ## Related knowledge
@@ -14,7 +14,7 @@
 
 ## Exports
 
-- Runtime: `Text`, `Heading`
+- Runtime: `Text`, `Heading`, `Code`
 - Types: `* from "./types.js"`
 
 ## Props and shapes
@@ -41,7 +41,16 @@ Extends: `TextOwnProps`
 | --- | --- | --- | --- |
 | `level` | `HeadingLevel` | no |  |
 
+### CodeOwnProps
+
+| Member | Type | Required | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | no | The path, file name or identifier shown as code. |
+| `dir` | `string \| undefined` | no | Text direction of the code. Code reads left to right, so it keeps that order inside right-to-left text; pass `"auto"` or `"rtl"` to change it, or `undefined` to omit it. |
+| `translate` | `"yes" \| "no" \| undefined` | no | Whether page translation may change the code; `"no"` keeps paths and names as written. |
+
 ## Other types
 
 - `TextProps<TAs>`: `RenderableProps<TAs, TextOwnProps, Record<string, never>, HTMLElement>`
 - `HeadingProps<TAs>`: `RenderableProps<TAs, HeadingOwnProps, Record<string, never>, HTMLElement>`
+- `CodeProps<TAs>`: `RenderableProps<TAs, CodeOwnProps, Record<string, never>, HTMLElement>`

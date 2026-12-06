@@ -49,6 +49,7 @@ await writePublicWrappers("components", [
   "table-of-contents/client",
   "navigation-menu/client",
   "scroller/client",
+  "sidebar/client",
   "rating/client",
   "candle-chart/client",
   "line-chart/client",

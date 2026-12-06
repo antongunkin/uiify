@@ -25,9 +25,12 @@ test("value callbacks are named onValueChange, not onChange", () => {
 test("sizes use sm | md | lg", () => {
   const typeFiles = sourceFiles().filter((path) => path.endsWith("types.ts"));
   expect(violations(typeFiles, /Size\s*=\s*[^;]*"(?:small|large)"/)).toEqual([]);
-  // Button and Card follow shadcn: `default` is their unset size and renders no `data-size`.
+  // Button, Card and SidebarMenuButton follow shadcn: `default` is their unset size and renders
+  // no `data-size`.
   const shadcnSized = new Set(
-    ["button", "card"].map((name) => resolve(sourceDirectory, `components/${name}/types.ts`)),
+    ["button", "card", "sidebar"].map((name) =>
+      resolve(sourceDirectory, `components/${name}/types.ts`),
+    ),
   );
   expect(
     violations(

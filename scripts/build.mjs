@@ -1,5 +1,5 @@
 /* Bundle and minify the CSS entries for this package's .browserslistrc. */
-import { mkdir, writeFile, copyFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { browserslistToTargets } from "lightningcss";
@@ -24,12 +24,4 @@ for (const { entry, out } of entries) {
   await writeFile(resolve(root, out), bundleCss(resolve(root, entry), targets));
 }
 
-// Tailwind's @theme syntax is consumer input and must remain raw.
-await copyFile(
-  resolve(root, "src/styles/tailwind-legacy.css"),
-  resolve(root, "dist/styles/tailwind-legacy.css"),
-);
-
-console.log(
-  "@gunkin/uiify/styles built (lightningcss → dist/styles/{index,tokens,reset}.css; raw → dist/styles/tailwind-legacy.css)",
-);
+console.log("@gunkin/uiify/styles built (lightningcss → dist/styles/{index,tokens,reset}.css)");
