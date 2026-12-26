@@ -34,11 +34,7 @@ if (command === "canvas") {
     console.error("uiify canvas needs the dev package: npm i -D @gunkin/uiify-canvas");
     process.exitCode = 1;
   } else {
-    const child = spawn(
-      process.execPath,
-      [bin, ...flags],
-      { stdio: "inherit" },
-    );
+    const child = spawn(process.execPath, [bin, ...flags], { stdio: "inherit" });
     for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => child.kill(signal));
     child.on("exit", (code, signal) => {
       process.exitCode = code ?? (signal ? 1 : 0);

@@ -60,7 +60,7 @@ it("a literal shadcn/ui breadcrumb renders valid HTML with separators as list it
   expect(separators).toHaveLength(2);
   for (const separator of separators) {
     expect(separator.getAttribute("aria-hidden")).toBe("true");
-    expect(separator.getAttribute("role")).toBe("none");
+    expect(separator.hasAttribute("role")).toBe(false);
   }
   const current = root.querySelector('[aria-current="page"]');
   expect(current?.localName).toBe("span");

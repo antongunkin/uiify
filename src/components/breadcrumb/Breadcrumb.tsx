@@ -235,8 +235,7 @@ export function BreadcrumbSeparator<TAs extends ElementType = "li">(
     as,
     defaultTag: "li",
     props: {
-      // shadcn/ui writes role="presentation"; "none" is the same role in the form html-validate asks for.
-      role: "none",
+      // No role="none" (shadcn/ui writes "presentation"): aria-hidden already removes the item, and ARIA forbids both.
       "aria-hidden": true,
       ...consumerProps,
       className: cn(
