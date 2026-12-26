@@ -22,6 +22,14 @@ const COLOR_KEYWORD = /^(?:currentcolor|inherit|none|transparent)$/i;
 const HEX = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b/i;
 const COLOR_FUNCTION = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix|color|light-dark)\(/i;
 const PALETTE = /\b(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)\b/i;
+/** UIify components whose look is their variants: visual classes on them restyle the component (canvas: src/style-check.mjs). */
+const RESTYLED = new Set(["Button", "Badge", "Card", "Input", "Avatar", "Alert", "Toggle", "SegmentedControl"]);
+const VISUAL = /^(?:text-|bg-|border|rounded|shadow|ring|outline|font-|leading-|tracking-|h-|size-|p[xytrblse]?-|opacity-|underline|fill-|stroke-)/;
+const LAYOUT = /^(?:h-full|text-(?:left|center|right|start|end|justify|wrap|nowrap|balance|pretty|ellipsis|clip))$/;
+const isVisual = (token) => {
+  const utility = token.split(":").at(-1).replace(/^!/, "").replace(/^-/, "");
+  return VISUAL.test(utility) && !LAYOUT.test(utility);
+};
 /** A `#` in a URL is a fragment (`href="#add"`), not a color. */
 const URL_ATTRIBUTES = new Set(["href", "src", "action", "formAction"]);
 
@@ -190,6 +198,22 @@ export function screenFindings(file, source, typescript, options = {}) {
   };
   const TABS = new Set(["Tabs"]);
 
+  // A header is one horizontal bar: a vertical menu in it breaks the page (canvas: src/layout-check.mjs).
+  const HEADERS = new Set(["header", "Header"]);
+  const OVERLAYS = new Set(["Drawer", "DrawerContent", "Dialog", "DialogContent", "AlertDialog", "AlertDialogContent", "PopoverContent", "NavigationMenuContent", "TooltipContent", "Collapsible", "details"]);
+  const isVerticalNav = (element) => {
+    const tag = nameOf(element);
+    if (tag === "Sidebar") return true;
+    if (tag === "Stack") return literal(attr(element, "as")) === "nav" && literal(attr(element, "direction")) !== "inline";
+    return tag === "nav" && (literal(attr(element, "className"))?.split(/\s+/).includes("flex-col") ?? false);
+  };
+  const checkHeader = (header) => {
+    for (const menu of descendants(header, isVerticalNav)) {
+      const around = nearest(menu, new Set([...HEADERS, ...OVERLAYS]));
+      if (around === header) report(menu, "screen-menu-in-header", `<${nameOf(menu)}> inside a header: it is a vertical menu; put it in a column beside the content, or in a Drawer on narrow screens`, "warning");
+    }
+  };
+
   const checkTabs = (tabs) => {
     const own = (name) => descendants(tabs, (el) => nameOf(el) === name && nearest(el, TABS) === tabs);
     const triggers = own("TabsTrigger");
@@ -269,6 +293,7 @@ export function screenFindings(file, source, typescript, options = {}) {
   };
   // className customizes a part: a literal list of classes, no raw colors; Tailwind's default scale over arbitrary values.
   const checkClassName = (attribute, value) => {
+    const tag = attribute.parent.parent.tagName.getText(sf);
     if (value === undefined) {
       report(attribute, "screen-class-name", 'className must be a literal string: className="gap-4 md:p-8"');
       return;
@@ -282,10 +307,12 @@ export function screenFindings(file, source, typescript, options = {}) {
         report(attribute, "screen-uiify-selector", `"${token}": "${internalSelector}" targets UIify internals: ${PUBLIC_PATH}`);
       } else if (token.includes("[") && (HEX.test(token) || COLOR_FUNCTION.test(token))) {
         report(attribute, "screen-raw-color", `"${token}": raw colors are not allowed in screens: use a theme color (bg-primary, text-muted-foreground)`);
-      } else if (token.includes("[")) {
-        report(attribute, "screen-class-arbitrary", `"${token}": prefer Tailwind's default scale (p-3, w-64, rounded-lg); keep an arbitrary value only when no step fits`, "warning");
       } else if (PALETTE.test(token)) {
         report(attribute, "screen-raw-color", `"${token}": raw palette colors are not allowed in screens: use a theme color (bg-primary, text-muted-foreground)`);
+      } else if (token.includes("[")) {
+        report(attribute, "screen-class-arbitrary", `"${token}": prefer Tailwind's default scale (p-3, w-64, rounded-lg); keep an arbitrary value only when no step fits`, "warning");
+      } else if (RESTYLED.has(tag) && isVisual(token)) {
+        report(attribute, "screen-component-restyle", `"${token}" on <${tag}>: restyles the component: use its variant and size props; className on it is layout only`, "warning");
       }
     }
   };
@@ -348,6 +375,7 @@ export function screenFindings(file, source, typescript, options = {}) {
       }
       if (RADIO_GROUP.has(name)) checkRadioGroup(node);
       if (name === "Tabs") checkTabs(node);
+      if (HEADERS.has(name)) checkHeader(node);
       if (name === "Accordion") checkAccordion(node);
       if (name === "Form" && attr(node, "toolname")) checkToolForm(node);
       if (FIELD.has(name)) checkField(node);

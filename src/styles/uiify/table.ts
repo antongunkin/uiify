@@ -37,7 +37,8 @@ export const table = defineRecipe<
   childParts: ["header", "body", "footer", "caption"],
   requires: ["button"],
   base: {
-    root: "w-full table-auto border-separate border-spacing-0 bg-card text-card-foreground text-sm leading-normal",
+    // `wrap-break-word`: columns keep whole words where a layout part around the table sets `anywhere`.
+    root: "w-full table-auto border-separate border-spacing-0 bg-card text-card-foreground text-sm leading-normal wrap-break-word",
     header: "bg-secondary font-semibold data-[sticky]:sticky data-[sticky]:z-2",
     body: "",
     footer: "bg-secondary font-semibold data-[sticky]:sticky data-[sticky]:z-2",

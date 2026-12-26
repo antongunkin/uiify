@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // `npx @gunkin/uiify init`: copy the skill from this installed package and write the AGENTS.md section.
-// `canvas …` and `check …` belong to the dev package @gunkin/uiify-canvas: this bin runs its `uiify-canvas`.
+// `canvas …` belongs to the dev package @gunkin/uiify-canvas: this bin runs its `uiify-canvas`.
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -12,8 +12,7 @@ const USAGE = `usage: npx @gunkin/uiify <command>
                      design folder, the \`uiify-canvas\` script (npm run uiify-canvas), the .claude/launch.json preview
                      that runs it, the uiify-canvas skill (/uiify-canvas), @gunkin/uiify-canvas dev package
                      (--no-install skips the package install; --force also replaces an edited uiify-canvas skill)
-  canvas <command>   the live canvas (start [--port N], draw, stream, …), from @gunkin/uiify-canvas
-  check [args]       checks the generated views against their specs, from @gunkin/uiify-canvas`;
+  canvas <command>   the live canvas (start [--port N], draw, stream, …), from @gunkin/uiify-canvas`;
 const [command, ...flags] = process.argv.slice(2);
 
 /** The `uiify-canvas` bin of the dev package the project in this folder installed, or null. */
@@ -29,7 +28,7 @@ function canvasBin() {
   }
 }
 
-if (command === "canvas" || command === "check") {
+if (command === "canvas") {
   const bin = canvasBin();
   if (!bin) {
     console.error("uiify canvas needs the dev package: npm i -D @gunkin/uiify-canvas");
@@ -37,7 +36,7 @@ if (command === "canvas" || command === "check") {
   } else {
     const child = spawn(
       process.execPath,
-      [bin, ...(command === "check" ? ["check"] : []), ...flags],
+      [bin, ...flags],
       { stdio: "inherit" },
     );
     for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => child.kill(signal));

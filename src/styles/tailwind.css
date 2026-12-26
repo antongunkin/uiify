@@ -135,12 +135,13 @@
 }
 
 /* Chosen state of a control styled as a button: the `selected` prop, a pressed toggle, the current
-   page, or a label right after its checked native control (works with no JavaScript). */
-@custom-variant selected (&:is([data-selected], [aria-pressed="true"], [aria-current="page"], :checked + *));
+   page, or a label right after its checked native control (works with no JavaScript).
+   Only a <label> borrows its neighbour's state; `:where` keeps the selector's weight unchanged. */
+@custom-variant selected (&:is([data-selected], [aria-pressed="true"], [aria-current="page"], :checked + :where(label)));
 
 /* Not disabled — natively, by `data-disabled`, or (for a label) through its disabled control. */
-@custom-variant available (&:not(:disabled, [data-disabled], :disabled + *));
-@custom-variant unavailable (&:is(:disabled, [data-disabled], :disabled + *));
+@custom-variant available (&:not(:disabled, [data-disabled], :disabled + :where(label)));
+@custom-variant unavailable (&:is(:disabled, [data-disabled], :disabled + :where(label)));
 
 /* Parts of a native range input (Slider): each engine names them differently, so every variant
    writes one rule per engine; a selector list mixing them would be dropped whole. */

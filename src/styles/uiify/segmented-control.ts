@@ -10,9 +10,14 @@ export const segmentedControl = defineRecipe<
   childParts: ["item"],
   requires: ["button"],
   base: {
-    root: "relative inline-flex box-border items-stretch gap-0 border border-border p-1 rounded-control bg-muted",
-    item: "relative grid",
-    input: "sr-only",
+    // Narrower than its items (a card, a phone), it scrolls sideways inside its box instead of running out of it; a
+    // scroll container also lets a grid or flex parent shrink it. The padding keeps the focus outline inside.
+    root: "relative inline-flex box-border items-stretch gap-0 border border-border p-1 rounded-control bg-muted max-w-full overflow-x-auto",
+    // Items keep their size in the scrolling row: shrunk, a long label runs out of its item.
+    item: "relative grid shrink-0",
+    // Invisible over its whole item, not a 1px `sr-only` box: focus on an item out of view scrolls the whole item in
+    // (browsers do not scroll to an item that is cut at the edge).
+    input: "absolute inset-0 m-0 size-full opacity-0 pointer-events-none",
     label:
       "z-1 min-w-16 peer-checked/segmented-control:border-transparent peer-checked/segmented-control:bg-primary peer-checked/segmented-control:text-primary-foreground peer-focus-visible/segmented-control:outline-2 peer-focus-visible/segmented-control:outline-ring peer-focus-visible/segmented-control:outline-offset-2",
   },

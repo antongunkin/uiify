@@ -68,6 +68,9 @@
     ) {
     max-inline-size: none;
   }
+  :is(td, th) :is([data-ui-layout], [data-ui-text]) {
+    overflow-wrap: inherit;
+  }
   :is(
     [data-ui-layout="box"],
     [data-ui-layout="section"],

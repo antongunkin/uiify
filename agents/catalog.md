@@ -1,8 +1,8 @@
 # @gunkin/uiify screen catalog
 
 Import every name from "@gunkin/uiify".
-Every part also takes the native attributes of its element (`id`, `name`, `href`, `action`, `method`,
-`required`, `aria-*`, ...). `as` changes the element (`<Stack as="form">`). `className` (theme classes) and `style` customize a part.
+Parts take native props. Use `as` to change the element, and `className` or `style` to customize it.
+`Dialog`, `AlertDialog` and `Drawer` render the trigger button. Pass its content to `trigger` and props to `slotProps.trigger`.
 Layout and text value props take `{ base, sm, md, lg, xl, "2xl" }` (Tailwind's breakpoints): `size={{ base: "xl", md: "5xl" }}`; they follow
 the nearest `container` ancestor, so give the outer Stack `container`.
 
@@ -189,7 +189,7 @@ Geometry props on Box, Section, Stack, Grid, GridItem: padding?: none|xs|sm|md|l
 - Field with description: `<Field><FieldLabel htmlFor="email">Email</FieldLabel><Input id="email" type="email" name="email" aria-describedby="email-hint" /><FieldDescription id="email-hint">We never share it.</FieldDescription></Field>`
 - Invalid field: `<Field invalid><FieldLabel htmlFor="code">Code</FieldLabel><Input id="code" name="code" invalid aria-describedby="code-error" /><FieldError id="code-error">Enter the 6-digit code.</FieldError></Field>`
 - Single choice: `<RadioGroup aria-label="Plan"><Field orientation="horizontal"><RadioGroupItem name="plan" value="a" id="a" defaultChecked /><FieldLabel htmlFor="a">Plan A</FieldLabel></Field><Field orientation="horizontal"><RadioGroupItem name="plan" value="b" id="b" /><FieldLabel htmlFor="b">Plan B</FieldLabel></Field></RadioGroup>`
-- Card with header and footer: `<Card><CardHeader><CardTitle as="h2">Team plan</CardTitle><CardDescription>Billed yearly.</CardDescription><CardAction><Badge variant="outline">Popular</Badge></CardAction></CardHeader><CardContent>$12 per seat.</CardContent><CardFooter><Button>Choose plan</Button></CardFooter></Card>`
+- Card with header and footer: `<Card><CardHeader><CardTitle as="h2">Team plan</CardTitle><CardDescription>Billed yearly.</CardDescription><CardAction><Badge variant="outline">Popular</Badge></CardAction></CardHeader><CardContent>$12 per seat.</CardContent><CardFooter><Button href="/signup">Choose plan</Button></CardFooter></Card>`
 - Link that looks like a button: `<Button href="/auth/google" variant="outline">Continue with Google</Button>`
 - Divider with text: `<FieldSeparator>or</FieldSeparator>`
 - Shortcut hint: `<Text tone="muted">Press <KbdGroup><Kbd label="Command">⌘</Kbd>+<Kbd>K</Kbd></KbdGroup> to search</Text>`

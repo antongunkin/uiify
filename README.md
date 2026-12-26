@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://uiify.gunkin.dev/components"><strong>Components</strong></a> ·
-  <a href="https://uiify.gunkin.dev/docs">Docs</a> ·
+  <a href="https://uiify.gunkin.dev/components/docs">Docs</a> ·
   <a href="#try-it-with-your-coding-agent">Get started</a> ·
   <a href="#ai-coding-agents">AI agents</a>
 </p>
@@ -31,7 +31,7 @@ Paste this into your coding agent in a React 19.3 project with Tailwind CSS 4.1 
 "our sign-up page" with the screen you want to try:
 
 ```text
-Set up uiify in this project: install @gunkin/uiify, then run npx @gunkin/uiify init (details: https://uiify.gunkin.dev/docs/ai-agents). Then, as the PM, write a brief and three designs for our sign-up page and show me the preview.
+Set up uiify in this project: install @gunkin/uiify, then run npx @gunkin/uiify init (details: https://uiify.gunkin.dev/components/docs/ai-agents). Then, as the PM, write a brief and three designs for our sign-up page and show me the preview.
 ```
 
 1. **Write a brief.** A few lines: the problem, who sees the screen, the one number that should move
@@ -125,7 +125,7 @@ For @gunkin/uiify, read node_modules/@gunkin/uiify/agents/index.md
 ```
 
 In a monorepo with hoisted dependencies, point to the nearest `node_modules/@gunkin/uiify`.
-Full guide: https://uiify.gunkin.dev/docs/ai-agents
+Full guide: https://uiify.gunkin.dev/components/docs/ai-agents
 
 ### `/uiify` page-building skill
 
